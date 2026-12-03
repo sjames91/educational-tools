@@ -4,6 +4,8 @@ Classroom tools that run in a web browser. Each one is a single HTML file: open 
 
 ## Test Builder (`test-builder.html`)
 
+**Use it online:** https://sjames91.github.io/educational-tools/test-builder.html
+
 Build tests, worksheets and project documents, then print them or give them to students online.
 
 - **Question types:** multiple choice, select all, true or false, short answer, written response, matching, ordering, labeling a diagram, two-part, number answers, sorting, dropdowns, selecting words, graphing, clicking on a picture, drawing, spoken answers
