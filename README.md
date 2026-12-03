@@ -10,7 +10,7 @@ Build tests, worksheets and project documents, then print them or give them to s
 - **Printing:** PDF test and answer key, a large-print layout, and a braille-ready file for BrailleBlaster
 - **Accommodations:** read aloud, speech to text, translations, word bank, reading guide, text size and color settings, and extra versions with their own accommodations
 - **Exam types:** exam, practice exam and study guide, made from the same questions
-- **Giving it to students:** a page for your website, an embed for Google Sites, a single file to upload, or proctored on one computer
+- **Giving it to students:** a page for your website, a single file to upload, or proctored on one computer. Students turn in by downloading a submission file.
 - **Checking:** automatic scoring where possible, hand grading for the rest, and a spreadsheet of grades
 - **Privacy:** turned-in work is encrypted so only your teacher copy can open it, and exam copies don't contain the answer key
 
