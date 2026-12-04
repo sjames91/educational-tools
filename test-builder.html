@@ -581,6 +581,1059 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 <div id="rg" aria-hidden="true" hidden><div class="rg-top"></div><div class="rg-band"><span class="rg-handle">&#8597;</span></div><div class="rg-bot"></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script id="tbCap">window.TB_SRC=document.documentElement.outerHTML</script>
+<script id="tbDM">
+/* Double Metaphone (sound-alike codes), used by word prediction to suggest words a student spelled by sound.
+   From the "double-metaphone" package 2.0.1, https://github.com/words/double-metaphone, used unchanged except for
+   the wrapper below (OLD: "export function doubleMetaphone").
+
+   (The MIT License)
+
+   Copyright (c) 2014 Titus Wormer <tituswormer@gmail.com>
+
+   Permission is hereby granted, free of charge, to any person obtaining
+   a copy of this software and associated documentation files (the
+   'Software'), to deal in the Software without restriction, including
+   without limitation the rights to use, copy, modify, merge, publish,
+   distribute, sublicense, and/or sell copies of the Software, and to
+   permit persons to whom the Software is furnished to do so, subject to
+   the following conditions:
+
+   The above copyright notice and this permission notice shall be
+   included in all copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED 'AS IS', WITHOUT WARRANTY OF ANY KIND,
+   EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+   CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+*/
+window.doubleMetaphone=(()=>{
+// Match vowels (including `Y`).
+const vowels = /[AEIOUY]/
+
+// Match few Slavo-Germanic values.
+const slavoGermanic = /W|K|CZ|WITZ/
+
+// Match few Germanic values.
+const germanic = /^(VAN |VON |SCH)/
+
+// Match initial values of which the first character should be skipped.
+const initialExceptions = /^(GN|KN|PN|WR|PS)/
+
+// Match initial Greek-like values of which the `CH` sounds like `K`.
+const initialGreekCh = /^CH(IA|EM|OR([^E])|YM|ARAC|ARIS)/
+
+// Match Greek-like values of which the `CH` sounds like `K`.
+const greekCh = /ORCHES|ARCHIT|ORCHID/
+
+// Match values which when following `CH`, transform `CH` to sound like `K`.
+const chForKh = /[ BFHLMNRVW]/
+
+// Match values which when preceding a vowel and `UGH`, sound like `F`.
+const gForF = /[CGLRT]/
+
+// Match initial values which sound like either `K` or `J`.
+const initialGForKj = /Y[\s\S]|E[BILPRSY]|I[BELN]/
+
+// Match initial values which sound like either `K` or `J`.
+const initialAngerException = /^[DMR]ANGER/
+
+// Match values which when following `GY`, do not sound like `K` or `J`.
+const gForKj = /[EGIR]/
+
+// Match values which when following `J`, do not sound `J`.
+const jForJException = /[LTKSNMBZ]/
+
+// Match values which might sound like `L`.
+const alle = /AS|OS/
+
+// Match Germanic values preceding `SH` which sound like `S`.
+const hForS = /EIM|OEK|OLM|OLZ/
+
+// Match Dutch values following `SCH` which sound like either `X` and `SK`,
+// or `SK`.
+const dutchSch = /E[DMNR]|UY|OO/
+
+/**
+ * Get the phonetics according to the Double Metaphone algorithm from a value.
+ *
+ * @param {string} value
+ *   Value to use.
+ * @returns {[string, string]}
+ *   Double metaphone codes for `value`.
+ */
+// eslint-disable-next-line complexity
+function doubleMetaphone(value) {
+  let primary = ''
+  let secondary = ''
+  let index = 0
+  const length = value.length
+  const last = length - 1
+  const normalized = String(value).toUpperCase() + '     '
+  const isSlavoGermanic = slavoGermanic.test(normalized)
+  const isGermanic = germanic.test(normalized)
+  const characters = normalized.split('')
+
+  // Skip this at beginning of word.
+  if (initialExceptions.test(normalized)) {
+    index++
+  }
+
+  // Initial X is pronounced Z, which maps to S. Such as `Xavier`.
+  if (characters[0] === 'X') {
+    primary += 'S'
+    secondary += 'S'
+    index++
+  }
+
+  while (index < length) {
+    const previous = characters[index - 1]
+    const next = characters[index + 1]
+    const nextnext = characters[index + 2]
+    /** @type {string} */
+    let subvalue
+
+    switch (characters[index]) {
+      case 'A':
+      case 'E':
+      case 'I':
+      case 'O':
+      case 'U':
+      case 'Y':
+      case 'À':
+      case 'Ê':
+      case 'É':
+        if (index === 0) {
+          // All initial vowels now map to `A`.
+          primary += 'A'
+          secondary += 'A'
+        }
+
+        index++
+
+        break
+      case 'B':
+        primary += 'P'
+        secondary += 'P'
+
+        if (next === 'B') {
+          index++
+        }
+
+        index++
+
+        break
+      case 'Ç':
+        primary += 'S'
+        secondary += 'S'
+        index++
+
+        break
+      case 'C':
+        // Various Germanic:
+        if (
+          previous === 'A' &&
+          next === 'H' &&
+          nextnext !== 'I' &&
+          !vowels.test(characters[index - 2]) &&
+          (nextnext !== 'E' ||
+            ((subvalue = normalized.slice(index - 2, index + 4)) &&
+              (subvalue === 'BACHER' || subvalue === 'MACHER')))
+        ) {
+          primary += 'K'
+          secondary += 'K'
+          index += 2
+
+          break
+        }
+
+        // Special case for `Caesar`.
+        if (index === 0 && normalized.slice(index + 1, index + 6) === 'AESAR') {
+          primary += 'S'
+          secondary += 'S'
+          index += 2
+
+          break
+        }
+
+        // Italian `Chianti`.
+        if (normalized.slice(index + 1, index + 4) === 'HIA') {
+          primary += 'K'
+          secondary += 'K'
+          index += 2
+
+          break
+        }
+
+        if (next === 'H') {
+          // Find `Michael`.
+          if (index > 0 && nextnext === 'A' && characters[index + 3] === 'E') {
+            primary += 'K'
+            secondary += 'X'
+            index += 2
+
+            break
+          }
+
+          // Greek roots such as `chemistry`, `chorus`.
+          if (index === 0 && initialGreekCh.test(normalized)) {
+            primary += 'K'
+            secondary += 'K'
+            index += 2
+
+            break
+          }
+
+          // Germanic, Greek, or otherwise `CH` for `KH` sound.
+          if (
+            isGermanic ||
+            // Such as 'architect' but not 'arch', orchestra', 'orchid'.
+            greekCh.test(normalized.slice(index - 2, index + 4)) ||
+            nextnext === 'T' ||
+            nextnext === 'S' ||
+            ((index === 0 ||
+              previous === 'A' ||
+              previous === 'E' ||
+              previous === 'O' ||
+              previous === 'U') &&
+              // Such as `wachtler`, `weschsler`, but not `tichner`.
+              chForKh.test(nextnext))
+          ) {
+            primary += 'K'
+            secondary += 'K'
+          } else if (index === 0) {
+            primary += 'X'
+            secondary += 'X'
+            // Such as 'McHugh'.
+          } else if (normalized.slice(0, 2) === 'MC') {
+            // Bug? Why matching absolute? what about McHiccup?
+            primary += 'K'
+            secondary += 'K'
+          } else {
+            primary += 'X'
+            secondary += 'K'
+          }
+
+          index += 2
+
+          break
+        }
+
+        // Such as `Czerny`.
+        if (next === 'Z' && normalized.slice(index - 2, index) !== 'WI') {
+          primary += 'S'
+          secondary += 'X'
+          index += 2
+
+          break
+        }
+
+        // Such as `Focaccia`.
+        if (normalized.slice(index + 1, index + 4) === 'CIA') {
+          primary += 'X'
+          secondary += 'X'
+          index += 3
+
+          break
+        }
+
+        // Double `C`, but not `McClellan`.
+        if (next === 'C' && !(index === 1 && characters[0] === 'M')) {
+          // Such as `Bellocchio`, but not `Bacchus`.
+          if (
+            (nextnext === 'I' || nextnext === 'E' || nextnext === 'H') &&
+            normalized.slice(index + 2, index + 4) !== 'HU'
+          ) {
+            subvalue = normalized.slice(index - 1, index + 4)
+
+            // Such as `Accident`, `Accede`, `Succeed`.
+            if (
+              (index === 1 && previous === 'A') ||
+              subvalue === 'UCCEE' ||
+              subvalue === 'UCCES'
+            ) {
+              primary += 'KS'
+              secondary += 'KS'
+              // Such as `Bacci`, `Bertucci`, other Italian.
+            } else {
+              primary += 'X'
+              secondary += 'X'
+            }
+
+            index += 3
+
+            break
+          } else {
+            // Pierce's rule.
+            primary += 'K'
+            secondary += 'K'
+            index += 2
+
+            break
+          }
+        }
+
+        if (next === 'G' || next === 'K' || next === 'Q') {
+          primary += 'K'
+          secondary += 'K'
+          index += 2
+
+          break
+        }
+
+        // Italian.
+        if (
+          next === 'I' &&
+          // Bug: The original algorithm also calls for A (as in CIA), which is
+          // already taken care of above.
+          (nextnext === 'E' || nextnext === 'O')
+        ) {
+          primary += 'S'
+          secondary += 'X'
+          index += 2
+
+          break
+        }
+
+        if (next === 'I' || next === 'E' || next === 'Y') {
+          primary += 'S'
+          secondary += 'S'
+          index += 2
+
+          break
+        }
+
+        primary += 'K'
+        secondary += 'K'
+
+        // Skip two extra characters ahead in `Mac Caffrey`, `Mac Gregor`.
+        if (
+          next === ' ' &&
+          (nextnext === 'C' || nextnext === 'G' || nextnext === 'Q')
+        ) {
+          index += 3
+          break
+        }
+
+        // Bug: Already covered above.
+        // if (
+        //   next === 'K' ||
+        //   next === 'Q' ||
+        //   (next === 'C' && nextnext !== 'E' && nextnext !== 'I')
+        // ) {
+        //   index++;
+        // }
+
+        index++
+
+        break
+      case 'D':
+        if (next === 'G') {
+          // Such as `edge`.
+          if (nextnext === 'E' || nextnext === 'I' || nextnext === 'Y') {
+            primary += 'J'
+            secondary += 'J'
+            index += 3
+            // Such as `Edgar`.
+          } else {
+            primary += 'TK'
+            secondary += 'TK'
+            index += 2
+          }
+
+          break
+        }
+
+        if (next === 'T' || next === 'D') {
+          primary += 'T'
+          secondary += 'T'
+          index += 2
+
+          break
+        }
+
+        primary += 'T'
+        secondary += 'T'
+        index++
+
+        break
+      case 'F':
+        if (next === 'F') {
+          index++
+        }
+
+        index++
+        primary += 'F'
+        secondary += 'F'
+
+        break
+      case 'G':
+        if (next === 'H') {
+          if (index > 0 && !vowels.test(previous)) {
+            primary += 'K'
+            secondary += 'K'
+            index += 2
+
+            break
+          }
+
+          // Such as `Ghislane`, `Ghiradelli`.
+          if (index === 0) {
+            if (nextnext === 'I') {
+              primary += 'J'
+              secondary += 'J'
+            } else {
+              primary += 'K'
+              secondary += 'K'
+            }
+
+            index += 2
+
+            break
+          }
+
+          // Parker's rule (with some further refinements).
+          if (
+            // Such as `Hugh`.  The comma is not a bug.
+            ((subvalue = characters[index - 2]),
+            subvalue === 'B' || subvalue === 'H' || subvalue === 'D') ||
+            // Such as `bough`.  The comma is not a bug.
+            ((subvalue = characters[index - 3]),
+            subvalue === 'B' || subvalue === 'H' || subvalue === 'D') ||
+            // Such as `Broughton`.  The comma is not a bug.
+            ((subvalue = characters[index - 4]),
+            subvalue === 'B' || subvalue === 'H')
+          ) {
+            index += 2
+
+            break
+          }
+
+          // Such as `laugh`, `McLaughlin`, `cough`, `gough`, `rough`, `tough`.
+          if (
+            index > 2 &&
+            previous === 'U' &&
+            gForF.test(characters[index - 3])
+          ) {
+            primary += 'F'
+            secondary += 'F'
+          } else if (index > 0 && previous !== 'I') {
+            primary += 'K'
+            secondary += 'K'
+          }
+
+          index += 2
+
+          break
+        }
+
+        if (next === 'N') {
+          if (index === 1 && vowels.test(characters[0]) && !isSlavoGermanic) {
+            primary += 'KN'
+            secondary += 'N'
+            // Not like `Cagney`.
+          } else if (
+            normalized.slice(index + 2, index + 4) !== 'EY' &&
+            normalized.slice(index + 1) !== 'Y' &&
+            !isSlavoGermanic
+          ) {
+            primary += 'N'
+            secondary += 'KN'
+          } else {
+            primary += 'KN'
+            secondary += 'KN'
+          }
+
+          index += 2
+
+          break
+        }
+
+        // Such as `Tagliaro`.
+        if (
+          normalized.slice(index + 1, index + 3) === 'LI' &&
+          !isSlavoGermanic
+        ) {
+          primary += 'KL'
+          secondary += 'L'
+          index += 2
+
+          break
+        }
+
+        // -ges-, -gep-, -gel- at beginning.
+        if (index === 0 && initialGForKj.test(normalized.slice(1, 3))) {
+          primary += 'K'
+          secondary += 'J'
+          index += 2
+
+          break
+        }
+
+        // -ger-, -gy-.
+        if (
+          (normalized.slice(index + 1, index + 3) === 'ER' &&
+            previous !== 'I' &&
+            previous !== 'E' &&
+            !initialAngerException.test(normalized.slice(0, 6))) ||
+          (next === 'Y' && !gForKj.test(previous))
+        ) {
+          primary += 'K'
+          secondary += 'J'
+          index += 2
+
+          break
+        }
+
+        // Italian such as `biaggi`.
+        if (
+          next === 'E' ||
+          next === 'I' ||
+          next === 'Y' ||
+          ((previous === 'A' || previous === 'O') &&
+            next === 'G' &&
+            nextnext === 'I')
+        ) {
+          // Obvious Germanic.
+          if (normalized.slice(index + 1, index + 3) === 'ET' || isGermanic) {
+            primary += 'K'
+            secondary += 'K'
+          } else {
+            primary += 'J'
+
+            // Always soft if French ending.
+            secondary +=
+              normalized.slice(index + 1, index + 5) === 'IER ' ? 'J' : 'K'
+          }
+
+          index += 2
+
+          break
+        }
+
+        if (next === 'G') {
+          index++
+        }
+
+        index++
+
+        primary += 'K'
+        secondary += 'K'
+
+        break
+      case 'H':
+        // Only keep if first & before vowel or btw. 2 vowels.
+        if (vowels.test(next) && (index === 0 || vowels.test(previous))) {
+          primary += 'H'
+          secondary += 'H'
+
+          index++
+        }
+
+        index++
+
+        break
+      case 'J':
+        // Obvious Spanish, `jose`, `San Jacinto`.
+        if (
+          normalized.slice(index, index + 4) === 'JOSE' ||
+          normalized.slice(0, 4) === 'SAN '
+        ) {
+          if (
+            normalized.slice(0, 4) === 'SAN ' ||
+            (index === 0 && characters[index + 4] === ' ')
+          ) {
+            primary += 'H'
+            secondary += 'H'
+          } else {
+            primary += 'J'
+            secondary += 'H'
+          }
+
+          index++
+
+          break
+        }
+
+        if (
+          index === 0
+          // Bug: unreachable (see previous statement).
+          // && normalized.slice(index, index + 4) !== 'JOSE'.
+        ) {
+          primary += 'J'
+
+          // Such as `Yankelovich` or `Jankelowicz`.
+          secondary += 'A'
+          // Spanish pron. of such as `bajador`.
+        } else if (
+          !isSlavoGermanic &&
+          (next === 'A' || next === 'O') &&
+          vowels.test(previous)
+        ) {
+          primary += 'J'
+          secondary += 'H'
+        } else if (index === last) {
+          primary += 'J'
+        } else if (
+          previous !== 'S' &&
+          previous !== 'K' &&
+          previous !== 'L' &&
+          !jForJException.test(next)
+        ) {
+          primary += 'J'
+          secondary += 'J'
+          // It could happen.
+        } else if (next === 'J') {
+          index++
+        }
+
+        index++
+
+        break
+      case 'K':
+        if (next === 'K') {
+          index++
+        }
+
+        primary += 'K'
+        secondary += 'K'
+        index++
+
+        break
+      case 'L':
+        if (next === 'L') {
+          // Spanish such as `cabrillo`, `gallegos`.
+          if (
+            (index === length - 3 &&
+              ((previous === 'A' && nextnext === 'E') ||
+                (previous === 'I' &&
+                  (nextnext === 'O' || nextnext === 'A')))) ||
+            (previous === 'A' &&
+              nextnext === 'E' &&
+              (characters[last] === 'A' ||
+                characters[last] === 'O' ||
+                alle.test(normalized.slice(last - 1, length))))
+          ) {
+            primary += 'L'
+            index += 2
+
+            break
+          }
+
+          index++
+        }
+
+        primary += 'L'
+        secondary += 'L'
+        index++
+
+        break
+      case 'M':
+        if (
+          next === 'M' ||
+          // Such as `dumb`, `thumb`.
+          (previous === 'U' &&
+            next === 'B' &&
+            (index + 1 === last ||
+              normalized.slice(index + 2, index + 4) === 'ER'))
+        ) {
+          index++
+        }
+
+        index++
+        primary += 'M'
+        secondary += 'M'
+
+        break
+      case 'N':
+        if (next === 'N') {
+          index++
+        }
+
+        index++
+        primary += 'N'
+        secondary += 'N'
+
+        break
+      case 'Ñ':
+        index++
+        primary += 'N'
+        secondary += 'N'
+
+        break
+      case 'P':
+        if (next === 'H') {
+          primary += 'F'
+          secondary += 'F'
+          index += 2
+
+          break
+        }
+
+        // Also account for `campbell` and `raspberry`.
+        subvalue = next
+
+        if (subvalue === 'P' || subvalue === 'B') {
+          index++
+        }
+
+        index++
+
+        primary += 'P'
+        secondary += 'P'
+
+        break
+      case 'Q':
+        if (next === 'Q') {
+          index++
+        }
+
+        index++
+        primary += 'K'
+        secondary += 'K'
+
+        break
+      case 'R':
+        // French such as `Rogier`, but exclude `Hochmeier`.
+        if (
+          index === last &&
+          !isSlavoGermanic &&
+          previous === 'E' &&
+          characters[index - 2] === 'I' &&
+          characters[index - 4] !== 'M' &&
+          characters[index - 3] !== 'E' &&
+          characters[index - 3] !== 'A'
+        ) {
+          secondary += 'R'
+        } else {
+          primary += 'R'
+          secondary += 'R'
+        }
+
+        if (next === 'R') {
+          index++
+        }
+
+        index++
+
+        break
+      case 'S':
+        // Special cases `island`, `isle`, `carlisle`, `carlysle`.
+        if (next === 'L' && (previous === 'I' || previous === 'Y')) {
+          index++
+
+          break
+        }
+
+        // Special case `sugar-`.
+        if (index === 0 && normalized.slice(1, 5) === 'UGAR') {
+          primary += 'X'
+          secondary += 'S'
+          index++
+
+          break
+        }
+
+        if (next === 'H') {
+          // Germanic.
+          if (hForS.test(normalized.slice(index + 1, index + 5))) {
+            primary += 'S'
+            secondary += 'S'
+          } else {
+            primary += 'X'
+            secondary += 'X'
+          }
+
+          index += 2
+          break
+        }
+
+        if (
+          next === 'I' &&
+          (nextnext === 'O' || nextnext === 'A')
+          // Bug: Already covered by previous branch
+          // || normalized.slice(index, index + 4) === 'SIAN'
+        ) {
+          if (isSlavoGermanic) {
+            primary += 'S'
+            secondary += 'S'
+          } else {
+            primary += 'S'
+            secondary += 'X'
+          }
+
+          index += 3
+
+          break
+        }
+
+        // German & Anglicization's, such as `Smith` match `Schmidt`, `snider`
+        // match `Schneider`. Also, -sz- in slavic language although in
+        // hungarian it is pronounced `s`.
+        if (
+          next === 'Z' ||
+          (index === 0 &&
+            (next === 'L' || next === 'M' || next === 'N' || next === 'W'))
+        ) {
+          primary += 'S'
+          secondary += 'X'
+
+          if (next === 'Z') {
+            index++
+          }
+
+          index++
+
+          break
+        }
+
+        if (next === 'C') {
+          // Schlesinger's rule.
+          if (nextnext === 'H') {
+            subvalue = normalized.slice(index + 3, index + 5)
+
+            // Dutch origin, such as `school`, `schooner`.
+            if (dutchSch.test(subvalue)) {
+              // Such as `schermerhorn`, `schenker`.
+              if (subvalue === 'ER' || subvalue === 'EN') {
+                primary += 'X'
+                secondary += 'SK'
+              } else {
+                primary += 'SK'
+                secondary += 'SK'
+              }
+
+              index += 3
+
+              break
+            }
+
+            if (
+              index === 0 &&
+              !vowels.test(characters[3]) &&
+              characters[3] !== 'W'
+            ) {
+              primary += 'X'
+              secondary += 'S'
+            } else {
+              primary += 'X'
+              secondary += 'X'
+            }
+
+            index += 3
+
+            break
+          }
+
+          if (nextnext === 'I' || nextnext === 'E' || nextnext === 'Y') {
+            primary += 'S'
+            secondary += 'S'
+            index += 3
+            break
+          }
+
+          primary += 'SK'
+          secondary += 'SK'
+          index += 3
+
+          break
+        }
+
+        subvalue = normalized.slice(index - 2, index)
+
+        // French such as `resnais`, `artois`.
+        if (index === last && (subvalue === 'AI' || subvalue === 'OI')) {
+          secondary += 'S'
+        } else {
+          primary += 'S'
+          secondary += 'S'
+        }
+
+        if (
+          next === 'S'
+          // Bug: already taken care of by `German & Anglicization's` above:
+          // || next === 'Z'
+        ) {
+          index++
+        }
+
+        index++
+
+        break
+      case 'T':
+        if (next === 'I' && nextnext === 'O' && characters[index + 3] === 'N') {
+          primary += 'X'
+          secondary += 'X'
+          index += 3
+
+          break
+        }
+
+        subvalue = normalized.slice(index + 1, index + 3)
+
+        if (
+          (next === 'I' && nextnext === 'A') ||
+          (next === 'C' && nextnext === 'H')
+        ) {
+          primary += 'X'
+          secondary += 'X'
+          index += 3
+
+          break
+        }
+
+        if (next === 'H' || (next === 'T' && nextnext === 'H')) {
+          // Special case `Thomas`, `Thames` or Germanic.
+          if (
+            isGermanic ||
+            ((nextnext === 'O' || nextnext === 'A') &&
+              characters[index + 3] === 'M')
+          ) {
+            primary += 'T'
+            secondary += 'T'
+          } else {
+            primary += '0'
+            secondary += 'T'
+          }
+
+          index += 2
+
+          break
+        }
+
+        if (next === 'T' || next === 'D') {
+          index++
+        }
+
+        index++
+        primary += 'T'
+        secondary += 'T'
+
+        break
+      case 'V':
+        if (next === 'V') {
+          index++
+        }
+
+        primary += 'F'
+        secondary += 'F'
+        index++
+
+        break
+      case 'W':
+        // Can also be in middle of word (as already taken care of for initial).
+        if (next === 'R') {
+          primary += 'R'
+          secondary += 'R'
+          index += 2
+
+          break
+        }
+
+        if (index === 0) {
+          // `Wasserman` should match `Vasserman`.
+          if (vowels.test(next)) {
+            primary += 'A'
+            secondary += 'F'
+          } else if (next === 'H') {
+            // Need `Uomo` to match `Womo`.
+            primary += 'A'
+            secondary += 'A'
+          }
+        }
+
+        // `Arnow` should match `Arnoff`.
+        if (
+          ((previous === 'E' || previous === 'O') &&
+            next === 'S' &&
+            nextnext === 'K' &&
+            (characters[index + 3] === 'I' || characters[index + 3] === 'Y')) ||
+          // Maybe a bug? Shouldn't this be general Germanic?
+          normalized.slice(0, 3) === 'SCH' ||
+          (index === last && vowels.test(previous))
+        ) {
+          secondary += 'F'
+          index++
+
+          break
+        }
+
+        // Polish such as `Filipowicz`.
+        if (
+          next === 'I' &&
+          (nextnext === 'C' || nextnext === 'T') &&
+          characters[index + 3] === 'Z'
+        ) {
+          primary += 'TS'
+          secondary += 'FX'
+          index += 4
+
+          break
+        }
+
+        index++
+
+        break
+      case 'X':
+        // French such as `breaux`.
+        if (
+          !(
+            index === last &&
+            // Bug: IAU and EAU also match by AU
+            // (/IAU|EAU/.test(normalized.slice(index - 3, index))) ||
+            previous === 'U' &&
+            (characters[index - 2] === 'A' || characters[index - 2] === 'O')
+          )
+        ) {
+          primary += 'KS'
+          secondary += 'KS'
+        }
+
+        if (next === 'C' || next === 'X') {
+          index++
+        }
+
+        index++
+
+        break
+      case 'Z':
+        // Chinese pinyin such as `Zhao`.
+        if (next === 'H') {
+          primary += 'J'
+          secondary += 'J'
+          index += 2
+
+          break
+        } else if (
+          (next === 'Z' &&
+            (nextnext === 'A' || nextnext === 'I' || nextnext === 'O')) ||
+          (isSlavoGermanic && index > 0 && previous !== 'T')
+        ) {
+          primary += 'S'
+          secondary += 'TS'
+        } else {
+          primary += 'S'
+          secondary += 'S'
+        }
+
+        if (next === 'Z') {
+          index++
+        }
+
+        index++
+
+        break
+      default:
+        index++
+    }
+  }
+
+  return [primary, secondary]
+}
+return doubleMetaphone})();
+</script>
 <script id="tbMain">
 {
 /* Test Builder — MIT License. Copyright (c) 2026 Steven Calaway */
@@ -1760,7 +2813,8 @@ function studentPageHTML(t,kind){
   for(const id of['build','grade','tabs'])d.getElementById(id)&&d.getElementById(id).setAttribute('hidden','');
   const data=d.createElement('script');data.type='application/json';data.id='tbStudent';data.dataset.kind=kind||'web';data.textContent=JSON.stringify(t||{}).replace(/</g,'\\u003c');
   const main=d.createElement('script');main.id='tbMain';main.textContent=document.getElementById('tbMain').textContent;
-  d.body.append(data,main);d.title=t&&t.title?t.title:'Take a test';
+  const dm=d.createElement('script');dm.id='tbDM';dm.textContent=document.getElementById('tbDM').textContent;/* WHY (new): sound-alike spelling for word prediction, with its MIT notice */
+  d.body.append(data,dm,main);d.title=t&&t.title?t.title:'Take a test';/* OLD: d.body.append(data,main) */
   {const bt=d.getElementById('brandT');if(bt)bt.textContent=t&&t.title?t.title:'Test'}/* WHY (new): students see the test's title in the header, not "Exam Builder V0.1" */
   return '<!DOCTYPE html>\n<!-- Test Builder student page. MIT License. Copyright (c) 2026 Steven Calaway -->\n'+d.documentElement.outerHTML}
 function shareTest(){const v=(test.versions||[]).find(x=>x.id===$('#shareVer').value)||null,t=deriveTest(test,v,$('#shareOut').value||null);return JSON.parse(exportTest(t,t.mode!=='test'))}
@@ -2246,9 +3300,9 @@ const WP={common:null,loading:null,vocab:new WeakMap(),bar:null,box:null,hidden:
 const WP_URLS=['words/common-words.txt','https://sjames91.github.io/educational-tools/words/common-words.txt'];
 function wpLoad(){if(WP.common||WP.loading)return WP.loading;
   const parse=t=>t.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
-  try{const c=localStorage.getItem('tb-words-v1');if(c){WP.common=parse(c).map(w=>({w,l:w.toLowerCase()}));return Promise.resolve()}}catch(e){}
+  try{const c=localStorage.getItem('tb-words-v1');if(c){WP.common=parse(c).map(w=>({w,l:w.toLowerCase()}));wpWarm();return Promise.resolve()}}catch(e){}/* WHY (new): wpWarm, sound codes */
   WP.loading=(async()=>{for(const u of WP_URLS){try{const r=await fetch(u);if(!r.ok)continue;const t=await r.text();if(!/^# Common English words/.test(t))continue;
-      WP.common=parse(t).map(w=>({w,l:w.toLowerCase()}));try{localStorage.setItem('tb-words-v1',t)}catch(e){}return}catch(e){}}
+      WP.common=parse(t).map(w=>({w,l:w.toLowerCase()}));wpWarm();try{localStorage.setItem('tb-words-v1',t)}catch(e){}return}catch(e){}}/* WHY (new): wpWarm, sound codes */
     WP.common=[]})();/* no list (no internet): this test's own words still work */
   return WP.loading}
 /* Text a student can see, item by item. Each word counts once per item, so one long reading doesn't swamp the rest. */
@@ -2275,7 +3329,42 @@ function wpVocab(t){let v=WP.vocab.get(t);if(v)return v;const n=new Map();
   WP.vocab.set(t,v);return v}
 function wpSuggest(part,t){const p=part.toLowerCase(),out=[],got=new Set();
   const add=list=>{for(const e of list){if(out.length>=5)return;if(e.l.length>p.length&&e.l.startsWith(p)&&!got.has(e.l)){got.add(e.l);out.push(e.w)}}};
-  add(wpVocab(t));if(WP.common)add(WP.common);return out}
+  add(wpVocab(t));if(WP.common)add(WP.common);
+  if(!out.length)return wpSounds(p,[wpVocab(t),WP.common||[]]);/* WHY (new): nothing starts with these letters, so it's probably spelled by sound */
+  return out}
+/* ---------- spelling by sound (new) ----------
+   WHY: like Co:Writer's Flexspell. "fotosinthesis" still finds "photosynthesis".
+   Only used when no word starts with what the student typed (a correct start always wins).
+   "Distance" = edit distance: letters added, removed, changed or swapped ("teh" to "the" is 1).
+   Longer typing (5+ letters), compared with the start of each word, since the student may not be done:
+     (a) sounds the same so far (its Double Metaphone code starts with the typed code) and is close (distance 2, or
+         up to 4 in 10 letters for longer words), or
+     (b) starts with the same letter and is a typo away (distance 1, or 2 from 6 letters on).
+   Short typing (3-4 letters) has too little to go on, so it's stricter and compared with whole words:
+     the whole word must sound the same, be at least as long as what was typed, and be distance 3 or less
+     ("enuf" to "enough", "teh" to "the"). That keeps out "fan" and "fun" for "fone".
+   Ranking: smallest distance first. A whole-word sound match and this test's own words each get a one-step head start.
+   Only matches within one step of the best are shown, so one good match isn't padded out with weak ones. */
+const WPD={codes:new Map()};
+function wpCodes(l){let c=WPD.codes.get(l);if(!c){const k=window.doubleMetaphone?window.doubleMetaphone(l):['',''];c=k[1]&&k[1]!==k[0]?[k[0],k[1]]:[k[0]];WPD.codes.set(l,c)}return c}
+function wpDist(a,b){/* optimal string alignment: like Levenshtein, plus swapped neighbors ("teh") count as 1 */
+  const m=a.length,n=b.length;let p2=[],p1=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++){const s=a[i-1]===b[j-1]?0:1;c[j]=Math.min(p1[j]+1,c[j-1]+1,p1[j-1]+s);if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])c[j]=Math.min(c[j],p2[j-2]+1)}p2=p1;p1=c}
+  return p1[n]}
+const wpPrefDist=(p,w)=>{let best=99;for(let L=Math.max(1,p.length-(p.length>=6?1:0));L<=Math.min(w.length,p.length+2);L++)best=Math.min(best,wpDist(p,w.slice(0,L)));return best};/* the student may not be done typing */
+function wpSounds(p,lists){if(p.length<3)return [];
+  const short=p.length<=4,mine=wpCodes(p);
+  const pc=mine.flatMap(c=>c.length>=3?[c,c.slice(0,-1)]:[c]).filter(c=>c.length>=2);/* the last sound may not be finished yet */
+  const lim=p.length<=5?2:Math.ceil(p.length*.4),typo=p.length>=6?2:1,seen=new Set(),cand=[];
+  lists.forEach((list,tier)=>list.forEach((e,i)=>{if(seen.has(e.l)||e.l.length<3||e.w===e.w.toUpperCase())return;/* skip abbreviations like ESS */
+    const wc=wpCodes(e.l),whole=wc.some(c=>mine.includes(c)),near=e.l[0]===p[0];let d,ok=false;
+    if(short){if(!whole||e.l.length<p.length)return;d=wpDist(p,e.l);ok=d<=3}
+    else{const sound=pc.length>0&&wc.some(c=>pc.some(x=>c.startsWith(x)));if(!sound&&!near)return;d=wpPrefDist(p,e.l);ok=sound?d<=lim:d<=typo}
+    if(ok){seen.add(e.l);cand.push({w:e.w,s:d-(whole?1:0)-(tier?0:1),i:tier*1e5+i})}}));
+  cand.sort((a,b)=>a.s-b.s||a.i-b.i);
+  return cand.filter(c=>c.s<=cand[0].s+1).slice(0,5).map(c=>c.w)}
+/* Work out the sound codes for the word list a bit at a time, so the first misspelling isn't slow on a Chromebook. */
+function wpWarm(){const L=WP.common||[];let i=0;const step=()=>{const end=Math.min(L.length,i+250);for(;i<end;i++)wpCodes(L[i].l);if(i<L.length)setTimeout(step,0)};setTimeout(step,0)}
 const wpOn=()=>!!(TT&&TT.acc&&TT.acc.wpred&&T&&T.phase==='q');
 const wpBoxOK=el=>!!el&&el.matches&&el.matches('#take textarea.ans,#take input.ans[type=text]')&&!el.matches('#sName,#sTcode,.numin');
 function wpPart(el){const v=el.value.slice(0,el.selectionStart);const m=v.replace(/’/g,"'").match(/[A-Za-z][A-Za-z']*$/);return m?{s:m[0],at:el.selectionStart-m[0].length}:null}
