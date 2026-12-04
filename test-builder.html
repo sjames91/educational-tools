@@ -475,6 +475,10 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 #take.schemed .cbox label.box{background:var(--bg);color:var(--ink);border:3px solid var(--blue);box-shadow:none}
 #take.schemed .cbox label.box:has(input:checked){background:var(--blue);color:var(--onblue)}
 #take.schemed .cbox .ltr{background:transparent}
+/* WHY (new): word prediction. A row of suggested words right under the answer box being typed in. */
+.wpbar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}
+.wpbar button{font:inherit;font-weight:700;min-height:44px;padding:6px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.wpbar button:hover,.wpbar button:focus-visible{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:1px}
 </style>
 </head>
 <body>
@@ -512,7 +516,8 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
   <div class="actbar"><div class="actin" role="toolbar" aria-label="Test actions">
     <button class="act" id="newBtn">New test</button>
     <button class="act" id="loadBtn" aria-expanded="false" aria-controls="loadP">Load test</button><!-- WHY (new): open a file or a saved test -->
-    <button class="act" id="saveT" title="Saves your teacher copy, with the answer key. Keep it private. You need it to edit and to grade.">Save test</button>
+    <button class="act" id="saveT" title="Saves it in this browser. Find it again under Load.">Save test</button>
+    <button class="act" id="dlT" title="Downloads your teacher copy, with the answer key. Keep it private. Use it as a backup or on another computer.">Download test file</button><!-- OLD: Save test downloaded the teacher copy. WHY: Save saves in the browser; downloading is its own button -->
     <button class="act" id="revBtn">Review student version</button>
     <button class="act act-main" id="buildBtn">Build test</button>
     <p class="bstat" id="buildStat" role="status">Not built yet</p><!-- WHY (diagram v3): shows whether the built files match the test -->
@@ -564,11 +569,13 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 <section id="grade" class="view" aria-label="Grade submissions" hidden></section>
 </main>
 <input type="file" id="fileIn" accept=".json,application/json" hidden>
-<input type="file" id="subIn" accept=".json,application/json" multiple hidden>
+<input type="file" id="subIn" accept=".json,application/json,.zip,application/zip" multiple hidden><!-- OLD: accept=".json,application/json"  WHY: also takes a zip of submissions (Google Classroom folder) -->
 <input type="file" id="workIn" accept=".json,application/json" hidden>
 <input type="file" id="phIn" accept="image/*" hidden>
 <div id="toast" role="status" aria-live="polite"></div>
 <p id="announce" class="sr-only" aria-live="assertive"></p>
+<p id="wpLive" class="sr-only" aria-live="polite"></p><!-- WHY (new): word prediction says how many suggestions, without cutting off what the student hears while typing -->
+
 <div id="gloss" role="dialog" aria-modal="false" aria-labelledby="glossT" hidden></div>
 <aside id="notepad" aria-labelledby="npH" hidden><div class="nph"><h2 id="npH">Notepad</h2><button class="ib" id="npClose" aria-label="Close notepad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><label for="npText" class="sr-only">Notes</label><textarea id="npText" rows="7"></textarea><p class="sub">Scratch paper. Your notes are not turned in and are cleared when you turn in.</p></aside>
 <div id="rg" aria-hidden="true" hidden><div class="rg-top"></div><div class="rg-band"><span class="rg-handle">&#8597;</span></div><div class="rg-bot"></div></div>
@@ -672,11 +679,12 @@ function normAcc(a){a=a&&typeof a==='object'?a:{};const pick=(v,ok)=>ok.includes
   /* WHY (new): exam types and colors belong to each version too, so Form B can differ from Standard.
      paper/digital = which exams to make, practice/study = extra copies, pgrade = who grades practice, colors = scheme. */
   paper:a.paper!==false,digital:a.digital!==false,practice:!!a.practice,study:!!a.study,pgrade:a.pgrade==='teacher'?'teacher':'self',colors:normCol(a.colors),
-  tts:a.tts!==false,dShuf:a.dShuf!==false,pShuf:a.pShuf!==false,pSize:a.pSize==='large'?'large':'regular',guideAllow:a.guideAllow!==false,glossP:!!a.glossP,studyD:!!a.studyD,studyP:!!a.studyP,dColor:normCol(a.dColor),pColor:normCol(a.pColor)}}
+  tts:a.tts!==false,dShuf:a.dShuf!==false,pShuf:a.pShuf!==false,pSize:a.pSize==='large'?'large':'regular',guideAllow:a.guideAllow!==false,glossP:!!a.glossP,studyD:!!a.studyD,studyP:!!a.studyP,dColor:normCol(a.dColor),pColor:normCol(a.pColor),
+  spell:a.spell!==false,wpred:!!a.wpred}}/* WHY (new): word prediction, off unless the teacher turns it on *//* WHY (new): "Allow spell check", on unless the teacher turns it off for a spelling test */
 function accList(a,nOut){a=normAcc(a);const L=[];if(nOut)L.push(`Shorter test: ${nOut} question${nOut===1?'':'s'} left out`);if(a.autoRead)L.push('Read aloud starts on each question');
   const sz={'1.15':'Large text','1.4':'Larger text','1.75':'Largest text'}[a.size];if(sz)L.push(sz);if(a.theme==='hc')L.push('High contrast colors');if(a.theme==='dark')L.push('Dark colors');if(a.theme==='light')L.push('Light colors');
   if(a.trLang)L.push('Translation starts on: '+langName(a.trLang));if(a.guide)L.push('Reading guide on');if(a.layout==='one')L.push('One question at a time');if(a.layout==='all')L.push('All questions on one page');
-  if(!a.dictation)L.push('No speech to text');if(!a.translation)L.push('No translation');if(a.largePrint)L.push('Large print');if(!a.gloss)L.push('Word bank off');
+  if(!a.dictation)L.push('No speech to text');if(!a.spell)L.push('No spell check');if(a.wpred)L.push('Word prediction on');/* WHY (new): record spell check like the other settings */if(!a.translation)L.push('No translation');if(a.largePrint)L.push('Large print');if(!a.gloss)L.push('Word bank off');
   /* WHY (new): record the new settings too. OLD went straight to the "Other" line below. */
   if(!a.tts)L.push('No read aloud');if(!a.guideAllow)L.push('Reading guide off');if(a.glossP)L.push('Word bank on paper');if(a.studyD||a.studyP)L.push('Study guide included');if(a.pSize==='large')L.push('Larger printed text');
   if(a.other.trim())L.push('Other: '+a.other.trim());return L}
@@ -1220,7 +1228,7 @@ const LIBK='tb-lib';
 const libList=()=>(store.get(LIBK)||[]).filter(x=>x&&x.tid);
 let libWarned=false;
 function libSave(t){if(!t||t.sample||!t.tid)return;
-  if(!store.set('tb-lib-'+t.tid,t)){if(!libWarned){libWarned=true;toast("This browser is out of room for saved tests. Use Save test to keep a file, and remove saved tests you don't need.")}return}
+  if(!store.set('tb-lib-'+t.tid,t)){if(!libWarned){libWarned=true;toast("This browser is out of room for saved tests. Use Download test file to keep a copy, and remove saved tests you don't need.")}return}
   const meta={tid:t.tid,title:t.title||'Untitled',subject:t.subject||'',kind:t.kind||'test',n:(t.items||[]).filter(i=>i.type!=='passage').length,saved:new Date().toISOString()};
   store.set(LIBK,[meta,...libList().filter(x=>x.tid!==t.tid)])}
 /* WHY (new): every place that saved the draft now also updates the saved-tests list. OLD: store.set('tb-draft',test) in each place. */
@@ -1236,7 +1244,7 @@ const KNAME={test:['exam','exams'],worksheet:['worksheet','worksheets'],project:
 function loaderHTML(where,kind){const L=libList().filter(x=>!kind||(x.kind||'test')===kind),nm=KNAME[kind]||['test','tests'],when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};
   return `<div class="ldbox" data-where="${where}"><div class="acts" style="margin:0 0 10px"><button class="btn" data-ld="file" style="width:auto">Open ${/^[aeiou]/.test(nm[0])?'an':'a'} ${nm[0]} file</button></div>
   ${L.length?`<h3 class="vh3" style="margin-top:4px">Saved in this browser</h3><ul class="verlist ldlist">${L.map(x=>{const cur=test&&x.tid===test.tid;return `<li${cur?' class="cur"':''}><span><b>${esc(x.title)}</b><small>${esc([x.subject,x.n+' '+(x.kind==='project'?'part':'question')+(x.n===1?'':'s'),'saved '+when(x.saved)].filter(Boolean).join(' · '))}${cur?' · <b>open now</b>':''}</small></span>${cur?'':`<button class="small gbtn" data-ld="open" data-tid="${esc(x.tid)}">Load</button>`}<button class="small gbtn" data-ld="del" data-tid="${esc(x.tid)}" aria-label="Remove ${esc(x.title)} from saved ${nm[1]}">Remove</button></li>`}).join('')}</ul>
-  <p class="sub">Saved ${nm[1]} stay in this browser only. Save gives you a teacher copy file you can keep and open on any computer.</p>`:`<p class="sub">No saved ${nm[1]} yet. ${nm[1][0].toUpperCase()+nm[1].slice(1)} you work on are saved here automatically.</p>`}</div>`}
+  <p class="sub">Saved ${nm[1]} stay in this browser only. Download test file gives you a teacher copy file you can keep and open on any computer.</p>`:`<p class="sub">No saved ${nm[1]} yet. ${nm[1][0].toUpperCase()+nm[1].slice(1)} you work on are saved here automatically.</p>`}</div>`}
 function refreshLoaders(){const lp=$('#loadIn');if(lp&&!$('#loadP').hidden)lp.innerHTML=loaderHTML('build',test.kind);if(!$('#grade').hidden&&G.load)renderGrade();if(!$('#home').hidden)renderHome()}
 function hideLoaders(){const p=$('#loadP');if(p){p.hidden=true;$('#loadBtn').setAttribute('aria-expanded','false')}G.load=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ld]');if(!b)return;const box=b.closest('[data-where]'),where=box?box.dataset.where:'build';
@@ -1368,6 +1376,8 @@ function renderOpts(){const a=curAcc(),v=curV(),ed=(test.versions||[]).length?'E
      Randomize is one setting for paper and digital; it lives in Digital options, and shows here only when there's no digital exam. */
   const own=Object.keys(test.tr||{}).filter(l=>Object.keys(test.tr[l]).length);
   $('#digOpts').innerHTML=orow('Allow speech to text',yn('dictation',a,'Allow','Off','Allow speech to text'),'Turn off for spelling tests.')+
+    orow('Allow spell check (turn off for spelling tests)',yn('spell',a,'Allow','Off','Allow spell check'),"Turns off the browser's red underline in students' typed answers.")+/* WHY (new): spell check switch, per version */
+    orow('Word prediction',yn('wpred',a,'On','Off','Word prediction'),"Suggests words as students type written and short answers. This test's own words come first. Never uses words from the answer key.")+/* WHY (new): word prediction, per version */
     orow('Allow text to speech',yn('tts',a,'Allow','Off','Allow text to speech'),'Read aloud buttons on every question.')+
     orow('Allow language translation',yn('translation',a,'Allow','Off','Allow language translation')+(a.translation?`<select data-o="trLang" aria-label="Language the test starts in" style="width:auto;max-width:100%"><option value="">Starts in English</option>${own.map(l=>`<option value="${l}" ${a.trLang===l?'selected':''}>Starts with ${esc(langName(l))} (checked by you)</option>`).join('')}${CHROME_LANGS.filter(l=>!own.includes(l)).map(l=>`<option value="${l}" ${a.trLang===l?'selected':''}>Starts with ${esc(langName(l))} (automatic)</option>`).join('')}</select><button class="small" type="button" data-x="tr">Add or check translations</button>`:''),'Turn off for language tests. '+trLangsHint())+
     orow('Randomize answers',yn('dShuf',a,'Randomize','Keep my order','Randomize answers'),'Online and on paper. Each form gets its own order, and grading puts answers back in your order.')+
@@ -1547,7 +1557,7 @@ function applyKind(){const K=kd(test),k=test.kind;
   $('#modeT').textContent=k==='worksheet'?'I grade it: students turn it in and don\'t see answers or a score.':'Test: students turn in a file. They never see answers or a score.';
   $('#modeP').textContent=k==='worksheet'?'Checked automatically: when students turn it in, they see what they got right. Written answers come to you to grade.':'Practice: students check their own answers at the end.';
   {const nm=k==='test'?'Exam':K.N;document.querySelector('#tabs [data-tab=build]').textContent=nm+' builder';document.querySelector('#tabs [data-tab=grade]').textContent=nm+' checker';
-   $('#addSec').textContent=k==='project'?'+ Add section or reading':'+ Add new section';$('#revBtn').textContent=k==='test'?'Review student version':'Review as a student';$('#buildBtn').textContent='Build '+(k==='test'?'test':K.n)}
+   $('#addSec').textContent=k==='project'?'+ Add section or reading':'+ Add new section';$('#revBtn').textContent=k==='test'?'Review student version':'Review as a student';$('#buildBtn').textContent='Build '+(k==='test'?'test':K.n);$('#saveT').textContent='Save '+(k==='test'?'test':K.n);$('#dlT').textContent='Download '+(k==='test'?'test':K.n)+' file'/* WHY (new): Save/Download name what's being built */}
   $('#tDue').value=test.due||'';$('#tMat').value=test.materials||'';renderRub();renderAdds()}
 function renderRub(){if(test.kind!=='project')return;const R=test.rubric;$('#rubCount').textContent=`(${R.rows.length} row${R.rows.length===1?'':'s'}, ${rubMax(R)} points)`;
   $('#rubEd').innerHTML=`<p class="sub" style="margin:6px 0 10px">Students see this rubric while they work. You score each row in Grade. Points come from the level you choose.</p><div class="rubwrap"><table class="rubt"><thead><tr><th scope="col">Criteria</th>${R.levels.map((l,j)=>`<th scope="col"><input type="text" data-rl="n" data-j="${j}" value="${esc(l.n)}" aria-label="Level ${j+1} name"><label class="rpts">Points <input type="number" min="0" step="0.5" data-rl="p" data-j="${j}" value="${esc(l.p)}" aria-label="Level ${j+1} points"></label></th>`).join('')}<th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody>${R.rows.map((r,i)=>`<tr><td><textarea rows="3" data-rr="c" data-i="${i}" aria-label="Criteria ${i+1}">${esc(r.c)}</textarea></td>${R.levels.map((l,j)=>`<td><textarea rows="3" data-rr="d" data-i="${i}" data-j="${j}" aria-label="Criteria ${i+1}, ${esc(l.n||'level '+(j+1))}">${esc(r.d[j]||'')}</textarea></td>`).join('')}<td><button class="ib" data-rb="del" data-i="${i}" aria-label="Remove criteria ${i+1}">${IC.del}</button></td></tr>`).join('')}</tbody></table></div>${R.rows.length?'':'<p class="sub">No rows yet.</p>'}<div class="acts"><button class="small" data-rb="add">Add a row</button><button class="small" data-rb="addl">Add a level</button><button class="small" data-rb="dell" ${R.levels.length<=2?'disabled':''}>Remove the last level</button></div>`}
@@ -1738,7 +1748,11 @@ function exportTest(t,withKey){
   /* OLD: if(!withKey)for(const it of c.items){if('answer' in it)it.answer=null;if('answers' in it)it.answers=[];if('accept' in it)it.accept='';if('notes' in it)it.notes=''} */
   return JSON.stringify(c,null,1);
 }
-$('#saveT').addEventListener('click',()=>saveFile(slug(test.title)+'-TEACHER.json',exportTest(test,true),'application/json'));
+/* OLD: $('#saveT').addEventListener('click',()=>saveFile(slug(test.title)+'-TEACHER.json',exportTest(test,true),'application/json'));
+   WHY: Save now saves in this browser right away (and confirms); Download test file downloads the teacher copy. */
+$('#saveT').addEventListener('click',()=>{clearTimeout(saveT);test.sample=false;ensureKeys();ensureSeed();keepDraft();
+  const ok=libList().some(x=>x.tid===test.tid);toast(ok?'Saved in this browser. Find it under Load.':"Couldn't save in this browser. Use Download test file to keep a copy.");say(ok?'Saved.':'Not saved.')});
+$('#dlT').addEventListener('click',()=>saveFile(slug(test.title)+'-TEACHER.json',exportTest(test,true),'application/json'));
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
 function studentPageHTML(t,kind){
   const d=new DOMParser().parseFromString(window.TB_SRC||document.documentElement.outerHTML,'text/html');
@@ -2217,6 +2231,85 @@ function qHTML(it,num){
   return `<section class="tq" data-id="${id}"><div class="tqh"><h2 tabindex="-1" id="h_${id}" data-say="${kd(TT).q} ${num}.">${kd(TT).q} ${num} <span style="font-weight:400">of ${qItems().length}${TT.kind==='project'||(XT[it.type]&&XT[it.type].noPts&&!+it.points)?'':` · ${it.points} point${it.points==1?'':'s'}`}</span></h2>${flagBtn(it)}</div>${it.stage?`<p class="stage">${it.stage==='plan'?'Planning':'Reflection'}</p>`:''}${it.prompt.trim()?`<div class="qline">${sp}<p class="prompt en" id="pr_${id}" data-hlk="${id}:p" data-say="${esc(it.prompt)}">${rich(it.prompt,it.id+':p')}</p></div>`:`<p class="sr-only" id="pr_${id}">${esc(TYPES[it.type].name)}</p>`}${trB(it.id+':p')}${fig}${body}</section>`;
 }
 function numbers(){const m={};let n=0;for(const it of TT.items)if(it.type!=='passage')m[it.id]=++n;return m}
+/* WHY (new): "Allow spell check". Every typed answer box (written, short, captions, drawing notes) follows the version's setting.
+   Name, PIN and teacher code boxes aren't answers, so they're left alone. */
+function setSpell(root){const on=!(TT&&TT.acc&&TT.acc.spell===false);(root||document).querySelectorAll('textarea.ans,input.ans[type=text]:not(#sName):not(#sTcode):not(.numin)').forEach(el=>{el.spellcheck=on;el.setAttribute('spellcheck',on?'true':'false')})}
+/* ---------- word prediction (new) ----------
+   WHY: students who struggle with spelling see up to 5 words that finish the word they're typing.
+   Words come from (1) this test: questions, readings, directions, choices and the word bank, and (2) a common-words list
+   (words/common-words.txt, its own data file with its own license, not MIT). This test's words come first.
+   Only text students can already see is used. Answer keys, accepted answers and grading notes are never read,
+   even in practice tests and study guides that contain them.
+   Keyboard: Down arrow (when the cursor is at the end of the answer) moves into the suggestions; Left and Right move
+   between them; Enter picks; Escape goes back and hides them. Number keys and Tab are left alone for typing. */
+const WP={common:null,loading:null,vocab:new WeakMap(),bar:null,box:null,hidden:false,lastN:-1,sayT:0,hovT:0};
+const WP_URLS=['words/common-words.txt','https://sjames91.github.io/educational-tools/words/common-words.txt'];
+function wpLoad(){if(WP.common||WP.loading)return WP.loading;
+  const parse=t=>t.split(/\r?\n/).map(s=>s.trim()).filter(s=>s&&!s.startsWith('#'));
+  try{const c=localStorage.getItem('tb-words-v1');if(c){WP.common=parse(c).map(w=>({w,l:w.toLowerCase()}));return Promise.resolve()}}catch(e){}
+  WP.loading=(async()=>{for(const u of WP_URLS){try{const r=await fetch(u);if(!r.ok)continue;const t=await r.text();if(!/^# Common English words/.test(t))continue;
+      WP.common=parse(t).map(w=>({w,l:w.toLowerCase()}));try{localStorage.setItem('tb-words-v1',t)}catch(e){}return}catch(e){}}
+    WP.common=[]})();/* no list (no internet): this test's own words still work */
+  return WP.loading}
+/* Text a student can see, item by item. Each word counts once per item, so one long reading doesn't swamp the rest. */
+function wpTexts(t){const out=[[t.title,t.instructions]];
+  for(const it of t.items||[]){const s=[it.title,it.prompt,it.bprompt,it.unit];/* NOT: answer, answers, accept, nans, notes, banswers, regions, rows[].c */
+    for(const k of ['choices','bchoices','cols'])if(Array.isArray(it[k]))s.push(...it[k]);
+    if(Array.isArray(it.pairs))it.pairs.forEach(p=>s.push(p.l,p.r));
+    if(Array.isArray(it.rows))it.rows.forEach(r=>s.push(r&&r.t));
+    if(Array.isArray(it.steps))it.steps.forEach(x=>s.push(typeof x==='string'?x:x&&x.t));
+    if(it.gx)s.push(it.gx.label,it.gy&&it.gy.label);
+    if(it.itext)s.push(String(it.itext).replace(/[\[\]|]/g,' '));/* every dropdown choice is shown, so all of them */
+    if(it.htext)s.push(String(it.htext).replace(/\[\[\*?|\]\]/g,' '));/* the stars that mark right answers are dropped */
+    out.push(s)}
+  (t.glossary||[]).forEach(g=>out.push([g.t,g.d]));
+  return out}
+function wpVocab(t){let v=WP.vocab.get(t);if(v)return v;const n=new Map();
+  for(const grp of wpTexts(t)){const seen=new Set();
+    for(const str of grp){if(!str)continue;const text=String(str).replace(/’/g,"'");const re=/[A-Za-z][A-Za-z'-]*[A-Za-z]/g;let m;
+      while((m=re.exec(text))){const before=text.slice(0,m.index),start=!before.trim()||/([.!?:]|\n)\s*$/.test(before);/* a capital here is just the start of a sentence */
+        for(let w of [m[0],...(m[0].includes('-')?m[0].split('-'):[])]){w=w.replace(/'s$/i,'');if(w.length<3)continue;const l=w.toLowerCase();
+          const e=n.get(l)||{w,l,c:0,low:0,cap:0};if(!seen.has(l)){e.c++;seen.add(l)}
+          if(w===l)e.low++;else if(!start||w===w.toUpperCase()){e.cap++;e.w=w}n.set(l,e)}}}}
+  v=[...n.values()].map(e=>({w:e.cap&&!e.low?e.w:e.l,l:e.l,c:e.c})).sort((a,b)=>b.c-a.c||a.l.length-b.l.length||(a.l<b.l?-1:1));
+  WP.vocab.set(t,v);return v}
+function wpSuggest(part,t){const p=part.toLowerCase(),out=[],got=new Set();
+  const add=list=>{for(const e of list){if(out.length>=5)return;if(e.l.length>p.length&&e.l.startsWith(p)&&!got.has(e.l)){got.add(e.l);out.push(e.w)}}};
+  add(wpVocab(t));if(WP.common)add(WP.common);return out}
+const wpOn=()=>!!(TT&&TT.acc&&TT.acc.wpred&&T&&T.phase==='q');
+const wpBoxOK=el=>!!el&&el.matches&&el.matches('#take textarea.ans,#take input.ans[type=text]')&&!el.matches('#sName,#sTcode,.numin');
+function wpPart(el){const v=el.value.slice(0,el.selectionStart);const m=v.replace(/’/g,"'").match(/[A-Za-z][A-Za-z']*$/);return m?{s:m[0],at:el.selectionStart-m[0].length}:null}
+function wpHide(){if(WP.bar){WP.bar.remove();WP.bar=null}clearTimeout(WP.sayT);WP.lastN=-1}
+function wpUpdate(el){if(!wpOn()||!wpBoxOK(el)||WP.hidden){wpHide();return}
+  const p=wpPart(el),list=p&&el.selectionStart===el.selectionEnd?wpSuggest(p.s,TT):[];
+  if(!list.length){wpHide();return}
+  const cap=/^[A-Z]/.test(p.s),shown=list.map(w=>cap&&w===w.toLowerCase()?w[0].toUpperCase()+w.slice(1):w);
+  if(!WP.bar||!WP.bar.isConnected||WP.box!==el){wpHide();WP.bar=document.createElement('div');WP.bar.className='wpbar';WP.bar.setAttribute('role','group');WP.bar.setAttribute('aria-label','Word suggestions');el.after(WP.bar)}
+  WP.box=el;WP.bar.innerHTML=shown.map((w,i)=>`<button type="button" data-wp="${esc(w)}" data-say="${esc(w)}" tabindex="-1">${esc(w)}</button>`).join('');
+  if(shown.length!==WP.lastN){WP.lastN=shown.length;clearTimeout(WP.sayT);/* wait for a pause in typing, then say it once */
+    WP.sayT=setTimeout(()=>{if(!WP.bar)return;$('#wpLive').textContent=`${WP.lastN} word suggestion${WP.lastN===1?'':'s'}.`+(WP.told?'':' Press down arrow to choose.');WP.told=true},700)}}/* the how-to is said once */
+function wpPick(word){const el=WP.box;if(!el||!el.isConnected)return;const p=wpPart(el);if(!p)return;
+  const after=el.value.slice(el.selectionStart);el.focus();el.setRangeText(word+(/^\s/.test(after)?'':' '),p.at,el.selectionStart,'end');
+  el.dispatchEvent(new Event('input',{bubbles:true}));useTool('Word prediction');wpHide();say(word)}
+$('#take').addEventListener('input',e=>{if(e.target===WP.box||wpBoxOK(e.target)){WP.hidden=false;wpUpdate(e.target)}});
+$('#take').addEventListener('focusin',e=>{if(wpBoxOK(e.target)){if(WP.box!==e.target)WP.hidden=false;if(e.target.value)wpUpdate(e.target)}});
+$('#take').addEventListener('focusout',e=>{setTimeout(()=>{const a=document.activeElement;if(WP.bar&&!(WP.bar.contains(a)||a===WP.box))wpHide()},0)});
+$('#take').addEventListener('click',e=>{const el=e.target;if(wpBoxOK(el)&&WP.bar)wpUpdate(el)});/* clicking elsewhere in the text moves the cursor */
+$('#take').addEventListener('keydown',e=>{const el=e.target;
+  if(WP.bar&&el===WP.box){
+    if(e.key==='Escape'){wpHide();WP.hidden=true;e.preventDefault();e.stopPropagation();return}
+    if(e.key==='ArrowDown'&&!e.altKey&&!e.shiftKey&&el.selectionStart===el.value.length){const b=WP.bar.querySelector('button');if(b){b.tabIndex=0;b.focus();e.preventDefault()}}
+    return}
+  if(WP.bar&&WP.bar.contains(el)&&el.dataset.wp!=null){const bs=[...WP.bar.querySelectorAll('button')],i=bs.indexOf(el);
+    const go=j=>{const b=bs[(j+bs.length)%bs.length];bs.forEach(x=>x.tabIndex=-1);b.tabIndex=0;b.focus();e.preventDefault()};
+    if(e.key==='ArrowRight'||e.key==='ArrowDown')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(bs.length-1);
+    else if(e.key==='ArrowUp'||e.key==='Escape'){e.preventDefault();e.stopPropagation();const box=WP.box;if(e.key==='Escape'){wpHide();WP.hidden=true}box&&box.focus()}}},true);
+$('#take').addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('.wpbar'))e.preventDefault()});/* keep the cursor in the answer box */
+$('#take').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.wpbar button');if(b){e.stopPropagation();wpPick(b.dataset.wp)}},true);
+/* hover or keyboard focus reads the word aloud, using the test's own read aloud */
+const wpRead=b=>{if(canSpeak())speak([b],null,'Read aloud')};
+$('#take').addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.closest('.wpbar button');clearTimeout(WP.hovT);if(b)WP.hovT=setTimeout(()=>wpRead(b),250)});
+$('#take').addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.wpbar button'))wpRead(e.target)});
 function renderTake(focus){
   stopSpeak();stopDict();closeGloss(false);if(T){T.sel=null;ensureT()}applyPrefs();const tk=$('#take');
   if(!TT){tk.innerHTML=`<div class="wrap tk"><div class="card"><h1>${studentMode?'Open your work':'Nothing open'}</h1><p>${studentMode?'Download the file your teacher gave you, then open it here.':'Open a file to begin.'}</p><button class="btn" data-act="openTake">Open a test file</button></div></div>`;return}
@@ -2279,6 +2372,8 @@ function renderTake(focus){
     }
   }
   tk.innerHTML=h+'</div>';
+  setSpell(tk);/* WHY (new): spell check on or off for every typed answer box */
+  WP.bar=null;WP.box=null;if(wpOn())wpLoad();/* WHY (new): word prediction. The page was redrawn, so any old suggestion row is gone. */
   initWidgets(tk);
   tk.classList.toggle('hlon',!!tool.hl&&T.phase==='q');guideShow();
   sndStatus();
@@ -2634,7 +2729,7 @@ function renderGrade(){
   {const pk=Object.keys(G.pend||{});if(pk.length)h+=`<div class="card warnc" role="alert"><h2 style="margin:0;font-size:18px">Not added: these belong to a different test</h2><ul>${pk.map(tid=>{const m=libList().find(x=>x.tid===tid),n=G.pend[tid].length,first=G.pend[tid][0][0],nm=m?m.title:(first&&first.test)||'another test';
     return `<li><b>${n} submission${n===1?'':'s'}</b> for "${esc(nm)}": ${esc(G.pend[tid].map(x=>x[1]).join(', '))}<br>${m?`<button class="small gbtn" data-g="pendgo" data-tid="${esc(tid)}" style="margin-top:6px">Switch to "${esc(m.title)}" and add ${n===1?'it':'them'}</button>`:`<span class="sub" style="margin:0">That test isn't saved in this browser. Use Load a different test to open its teacher copy, then add ${n===1?'it':'them'} again.</span>`}</li>`}).join('')}</ul><button class="btn ghost gbtn" data-g="pendx">Dismiss</button></div>`}
   /* REMOVED: the 'Paste turn-in codes' box. */
-  if(!G.subs.length)h+=`<div class="empty" style="margin-top:18px">No submissions yet. Students download a submission file when they turn in the test. Add those files here.</div>`;
+  if(!G.subs.length)h+=`<div class="empty" style="margin-top:18px">No submissions yet. Students download a submission file when they turn in the test. Add those files here, or a whole Google Classroom folder downloaded as one zip file.</div>`;/* OLD: ...Add those files here.  WHY (new): zip files work too */
   else{
     h+=`<table class="gt stack"><thead><tr><th>Student</th><th>Turned in</th><th>${test.kind==='project'?'Steps done':'Checked automatically'}</th><th>${test.kind==='project'?'Rubric':'Graded by hand'}</th><th>Total</th><th>Notes</th><th><span class="sr-only">Open</span></th></tr></thead><tbody>`+
     G.subs.map(sub=>{const t=gTotals(sub);return `<tr><td data-l="Student"><b>${esc(sub.name)}</b></td><td data-l="Turned in">${esc(sub.turnedIn?new Date(sub.turnedIn).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'')}</td><td class="num" data-l="${test.kind==='project'?'Steps done':'Automatic'}">${test.kind==='project'?esc(stepsDone(sub)):`${fmtN(t.auto)} / ${t.autoP}`}</td><td class="num" data-l="By hand">${t.handP?(t.need?`<span class="flag">${t.need} to grade</span>`:fmtN(t.hand)+' / '+t.handP):'none'}</td><td class="num" data-l="Total"><b>${fmtN(t.tot)} / ${t.poss}</b></td><td data-l="Notes">${gFlags(sub).map(([f,c])=>`<span class="flag ${c}">${esc(f)}</span>`).join('')}</td><td><button class="small gbtn" data-g="open" data-sid="${esc(sub.sid)}">${G.open===sub.sid?'Close':'Open'}</button></td></tr>`}).join('')+`</tbody></table>`;
@@ -2741,8 +2836,19 @@ $('#grade').addEventListener('input',e=>{const el=e.target;
   const row=[...$('#grade').querySelectorAll('tbody tr')][G.subs.indexOf(sub)];if(row){const t=gTotals(sub),c=row.children;c[2].textContent=`${fmtN(t.auto)} / ${t.autoP}`;c[3].innerHTML=t.handP?(t.need?`<span class="flag">${t.need} to grade</span>`:esc(fmtN(t.hand)+' / '+t.handP)):'none';c[4].innerHTML=`<b>${esc(fmtN(t.tot)+' / '+t.poss)}</b>`}});
 $('#subIn').addEventListener('change',async e=>{
   const files=[...e.target.files];e.target.value='';const list=[],bad=[];
-  for(const f of files){try{list.push([JSON.parse(await f.text()),f.name])}catch(err){bad.push(f.name+' (could not be read)')}}
+  for(const f of files){
+    if(/\.zip$/i.test(f.name)||/zip/.test(f.type)){await readSubZip(f,list,bad);continue}/* WHY (new): a Google Classroom folder downloaded as one zip */
+    try{list.push([JSON.parse(await f.text()),f.name])}catch(err){bad.push(f.name+' (could not be read)')}}
   ingest(list,bad)});
+/* WHY (new): read every .json file in a zip, subfolders too. Anything else (photos, docs, Mac "__MACOSX" copies) is skipped and listed.
+   Names are shown as "folder/file.json" so you can tell two students' files apart. */
+async function readSubZip(f,list,bad){let z;
+  try{const JSZip=await loadZip();z=await JSZip.loadAsync(f)}catch(err){bad.push(f.name+' (could not open the zip file)');return}
+  const ents=Object.values(z.files).filter(e=>!e.dir);if(!ents.length){bad.push(f.name+' (the zip file is empty)');return}
+  for(const e of ents){const nm=e.name,base=nm.split('/').pop();
+    if(/(^|\/)__MACOSX\//.test(nm)||base.startsWith('.'))continue;/* hidden copies a Mac adds; not worth listing */
+    if(!/\.json$/i.test(base)){bad.push(nm+' (not a submission)');continue}
+    try{list.push([JSON.parse(await e.async('string')),nm])}catch(err){bad.push(nm+' (could not be read)')}}}
   /* OLD (last edit): unlocked and added each file here, then addSubs(objs,bad).
      WHY: ingest() does that now, and also sets aside files that belong to a different test. */
 /* WHY (new): submissions no longer carry the version name or accommodations. Look them up in the teacher copy open in Build.

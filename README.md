@@ -21,3 +21,5 @@ Status: V0.1, still being refined.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+The word prediction list, [words/common-words.txt](words/common-words.txt), is data with its own terms, not MIT: Dolch sight words (public domain) and SCOWL by Kevin Atkinson. SCOWL's notice is in [words/SCOWL-LICENSE.txt](words/SCOWL-LICENSE.txt) and must stay with the list.
