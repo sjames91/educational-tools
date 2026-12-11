@@ -25915,9 +25915,10 @@ function speak(els,btn,label){
       /* Chrome's Google voices stop after ~14 seconds of one utterance, so speak sentence by sentence */
       /* WHY: a choice letter ("A.") used to be glued to its answer and read too fast ("a evaporation"). Now a lone letter
          or number label is its own part, read as "Choice A" or "1", followed by a pause (pause = ms before the next part).
-         Parts are spoken one after another, so the pause can happen. OLD: merged short bits and queued all parts at once. */
+         Parts are spoken one after another, so the pause can happen. OLD: merged short bits and queued all parts at once.
+         OLD: pause:300 after "Choice A."  WHY (new): still a touch too long, so cut in half to 150. */
       const parts=[];list.forEach(s=>{const bits=(s.text.match(/[^.!?;:\n]+[.!?;:]*\s*|\n+/g)||[s.text]).map(t=>t.trim()).filter(Boolean);const out=[];
-        bits.forEach(t=>{const last=out[out.length-1];if(/^[A-J]\.$/.test(t)&&!out.length){out.push({text:'Choice '+t[0]+'.',pause:300});return}if(/^\d{1,2}\.$/.test(t)&&!out.length){out.push({text:t,pause:250});return}
+        bits.forEach(t=>{const last=out[out.length-1];if(/^[A-J]\.$/.test(t)&&!out.length){out.push({text:'Choice '+t[0]+'.',pause:150});return}if(/^\d{1,2}\.$/.test(t)&&!out.length){out.push({text:t,pause:250});return}
           if(last&&!last.pause&&last.text.length<=4)last.text+=' '+t;else out.push({text:t,pause:120})});out.forEach(o=>parts.push({el:s.el,text:o.text,pause:o.pause}))});
       const sayPart=i=>{if(my!==speakId)return;const s=parts[i];const u=new SpeechSynthesisUtterance(s.text);u.rate=rate;const lg=langOf(s.el);if(lg==='en'){u.lang='en-US';if(v){try{u.voice=v;u.lang=v.lang}catch(e){}}}else{u.lang=lg;const lv=voices().filter(x=>x.lang.toLowerCase().replace('_','-').startsWith(lg.toLowerCase().split('-')[0])).sort((a,b)=>vScore(b)-vScore(a))[0];if(lv){try{u.voice=lv}catch(e){}}}
         u.onstart=()=>{started=true;note('browser voice started');if(my===speakId)hi(s.el)};
