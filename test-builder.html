@@ -23871,7 +23871,9 @@ function deriveTest(t,v,out,medium){medium=medium==='paper'?'paper':'digital';co
   if(c.out==='practice')c.items=JSON.parse(JSON.stringify(itemsFor(t,vid,'practice')));
   /* WHY (new): the study guide is the teacher's concept boxes, not the questions. The exam carries it too (digital only)
      for students with "Include study guide", so they can open it from inside the test. Nothing else gets the boxes. */
-  if(c.out==='study'||(c.out==='exam'&&medium==='digital'&&a.studyD)){c.sguide=sgFor(t,vid);if(c.out==='exam')c.sgWords=(t.glossary||[]).filter(g=>g.t.trim())}/* sgWords: the study guide's word bank inside the exam, even when the exam's own word bank is off */
+  /* OLD: if(c.out==='study'||(c.out==='exam'&&medium==='digital'&&a.studyD)){
+     WHY: the printed exam carries it too for "Include study guide: Paper"; each section's part prints after its questions. */
+  if(c.out==='study'||(c.out==='exam'&&((medium==='digital'&&a.studyD)||(medium==='paper'&&a.studyP)))){c.sguide=sgFor(t,vid);if(c.out==='exam')c.sgWords=(t.glossary||[]).filter(g=>g.t.trim())}/* sgWords: the study guide's word bank inside the exam, even when the exam's own word bank is off */
   c.items.forEach(i=>{delete i.sg});delete c.pracs;
   if(c.out==='study'){c.items=[];c.instructions=''}/* (new) and no test directions.  WHY (new): the study guide shows concepts only, so its copy carries no questions or answer keys at all */
   /* OLD: const wb=medium==='paper'?a.glossP:a.gloss;  WHY (new): the study guide always has the word bank, with definitions */
@@ -23881,9 +23883,13 @@ function deriveTest(t,v,out,medium){medium=medium==='paper'?'paper':'digital';co
   return c}
 /* WHY (new): the study guide's content. One group per section (h = section title), each with the concept boxes of
    the questions in that section, in test order. A version's alternate question uses the original question's box. */
-function sgFor(t,vid){const G=[];let cur={h:'',list:[]};
-  for(const it of itemsFor(t,vid)){if(it.type==='passage'){if(it.sec){if(cur.list.length)G.push(cur);cur={h:it.title||'',list:[]}}continue}
-    const src=it.altOf?(t.items.find(x=>x.id===it.altOf)||it):it,s=src.sg;if(s&&(s.c+s.k+s.x+s.w).trim())cur.list.push({c:s.c,k:s.k,x:s.x,w:s.w})}
+/* OLD: cur={h:'',list:[]} and cur={h:it.title||'',list:[]}. WHY: sid = the section's id, so each group can print or show with its own section */
+/* OLD: for(const it of itemsFor(t,vid)){...}  (only the questions this version includes)
+   WHY: a shortened version still studies every concept. A left-out question's study box stays, as long as its section
+   is in this version. A version leaves out a whole section (like Vocab without multiple choice): that section's boxes go. */
+function sgFor(t,vid){const G=[],v=(t.versions||[]).find(x=>x.id===vid),out=new Set(v?v.excl:[]);let cur={h:'',sid:'',list:[]},skip=false;
+  for(const it of t.items){if(it.type==='passage'){if(it.sec){if(cur.list.length)G.push(cur);cur={h:it.title||'',sid:it.id,list:[]};skip=out.has(it.id)}continue}
+    const s=!skip&&it.sg;if(s&&(s.c+s.k+s.x+s.w).trim())cur.list.push({c:s.c,k:s.k,x:s.x,w:s.w})}
   if(cur.list.length)G.push(cur);return G}
 const sgHas=t=>!!(t&&t.sguide&&t.sguide.length);
 function normTr(o){const out={};if(!o||typeof o!=='object')return out;for(const [lg,m] of Object.entries(o)){if(!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lg)||!m||typeof m!=='object')continue;out[lg]={};for(const [k,v] of Object.entries(m)){if(v&&typeof v==='object'&&typeof v.t==='string')out[lg][k]={t:v.t,en:String(v.en||'')}}}return out}
@@ -23907,7 +23913,7 @@ function normalize(t){
   const out={format:'test-builder',version:1,keys:normKeys(t.keys),vid:String(t.vid||''),vname:String(t.vname||''),acc:normAcc(la),versions:(Array.isArray(t.versions)?t.versions:[]).map(v=>({id:String(v&&v.id||uid()),name:String(v&&v.name||'Version'),desc:String(v&&v.desc||''),excl:(Array.isArray(v&&v.excl)?v.excl:[]).map(String),acc:normAcc(Object.assign({},stdTy,v&&v.acc))})/* OLD: acc:normAcc(v&&v.acc)  WHY: a version without its own exam types starts with Standard's */),
     ovr:typeof t.ovr==='string'?t.ovr:'',/* WHY (new): keep the teacher-code check in student copies */
     /* OLD (diagram v3): colors:normCol(...) for the whole test.  WHY: colors are per version now (acc.colors). */
-    subject:String(t.subject||''),media:{paper:!(t.media&&t.media.paper===false),digital:!(t.media&&t.media.digital===false)},pgrade:t.pgrade==='teacher'?'teacher':'self',alts:[],pracs:[],/* WHY (new): practice questions */tid:typeof t.tid==='string'&&t.tid?t.tid:'i'+fnv((t.items||[]).map(i=>i&&i.id).join(',')),kind:['worksheet','project'].includes(t.kind)?t.kind:'test',due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',materials:String(t.materials||''),rubric:normRub(t.rubric),outs:normOuts(t),seed:typeof t.seed==='string'?t.seed:'',shuffle:!!t.shuffle,mix:t.mix&&typeof t.mix==='object'?{c:!!t.mix.c,x:!!t.mix.x}:null,/* WHY (new): keep the mixing settings when a file is opened */glossOn:t.glossOn!=null?!!t.glossOn:Array.isArray(t.glossary)&&t.glossary.length>0,out:['exam','practice','study'].includes(t.out)?t.out:'',mode:t.mode==='practice'?'practice':t.mode==='study'?'study':'test',title:String(t.title||'Untitled'),instructions:String(t.instructions||''),dictation:t.dictation!==false,allowTr:t.allowTr!==false,tr:normTr(t.tr),keyIncluded:t.keyIncluded!==false,glossary:(Array.isArray(t.glossary)?t.glossary:[]).map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})),wpWords:String(t.wpWords||''),sgWords:Array.isArray(t.sgWords)?t.sgWords.map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})):undefined,sguide:Array.isArray(t.sguide)?t.sguide.map(g=>({h:String(g&&g.h||''),list:(Array.isArray(g&&g.list)?g.list:[]).map(x=>({c:String(x&&x.c||''),k:String(x&&x.k||''),x:String(x&&x.x||''),w:String(x&&x.w||'')}))})).filter(g=>g.list.length):undefined/* WHY (new): a study guide built into a student copy *//* WHY (new): the teacher's own words for word prediction. Not secret: students see them as suggestions */,items:[]};
+    subject:String(t.subject||''),media:{paper:!(t.media&&t.media.paper===false),digital:!(t.media&&t.media.digital===false)},pgrade:t.pgrade==='teacher'?'teacher':'self',alts:[],pracs:[],/* WHY (new): practice questions */tid:typeof t.tid==='string'&&t.tid?t.tid:'i'+fnv((t.items||[]).map(i=>i&&i.id).join(',')),kind:['worksheet','project'].includes(t.kind)?t.kind:'test',due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',materials:String(t.materials||''),rubric:normRub(t.rubric),outs:normOuts(t),seed:typeof t.seed==='string'?t.seed:'',shuffle:!!t.shuffle,mix:t.mix&&typeof t.mix==='object'?{c:!!t.mix.c,x:!!t.mix.x}:null,/* WHY (new): keep the mixing settings when a file is opened */glossOn:t.glossOn!=null?!!t.glossOn:Array.isArray(t.glossary)&&t.glossary.length>0,out:['exam','practice','study'].includes(t.out)?t.out:'',mode:t.mode==='practice'?'practice':t.mode==='study'?'study':'test',title:String(t.title||'Untitled'),instructions:String(t.instructions||''),dictation:t.dictation!==false,allowTr:t.allowTr!==false,tr:normTr(t.tr),keyIncluded:t.keyIncluded!==false,glossary:(Array.isArray(t.glossary)?t.glossary:[]).map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})),wpWords:String(t.wpWords||''),sgWords:Array.isArray(t.sgWords)?t.sgWords.map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})):undefined,sguide:Array.isArray(t.sguide)?t.sguide.map(g=>({h:String(g&&g.h||''),sid:String(g&&g.sid||''),list:(Array.isArray(g&&g.list)?g.list:[]).map(x=>({c:String(x&&x.c||''),k:String(x&&x.k||''),x:String(x&&x.x||''),w:String(x&&x.w||'')}))})).filter(g=>g.list.length):undefined/* WHY (new): a study guide built into a student copy *//* WHY (new): the teacher's own words for word prediction. Not secret: students see them as suggestions */,items:[]};
   /* WHY: the per-question cleanup is now a function, so alternate questions (t.alts) get the same cleanup.
      OLD: for(const r of t.items){ if(!r||!TYPES[r.type])continue; const b=blank(r.type); ... out.items.push(b); } */
   const normItem=r=>{
@@ -24691,9 +24697,12 @@ async function buildAll(){const btn=$('#buildBtn');if(btn.disabled)return;const 
     const boxes=[],base=slug(test.title);
     for(const v of [null,...test.versions]){const a=normAcc(v?v.acc:test.acc),vid=v?v.id:'std',F=formNo(vid),pre=base+(F?'-form-'+F.toLowerCase():''),box={vid,title:(F?'Form '+F+' · ':'')+(v?v.name:'Standard'),paper:[],digital:[]};
       const media=mediaOf(v);if(!media.paper&&!media.digital&&!a.studyD&&!a.studyP)continue;
-      const kinds=isT?['exam'].concat(a.practice?['practice']:[],(a.study||a.studyD||a.studyP)?['study']:[]):[null];
+      /* OLD: (a.study||a.studyD||a.studyP)?['study']:[]  and  wantP=...(a.study&&media.paper)||a.studyP, wantD=...(a.study&&media.digital)||a.studyD
+         WHY: "Include study guide" puts it inside the exam now (paper: after each section; digital: the Study guide button),
+         so it no longer makes separate study guide files. The Study guide exam type still does. */
+      const kinds=isT?['exam'].concat(a.practice?['practice']:[],a.study?['study']:[]):[null];
       for(const k of kinds){const kn=!isT?kd(test).N:k==='exam'?'Exam':OUTN[k],suf=k==='practice'?'-practice':k==='study'?'-study-guide':'';
-        const wantP=k==='study'?(a.study&&media.paper)||a.studyP:media.paper,wantD=k==='study'?(a.study&&media.digital)||a.studyD:media.digital;
+        const wantP=k==='study'?a.study&&media.paper:media.paper,wantD=k==='study'?a.study&&media.digital:media.digital;
         if(wantP){const t=deriveTest(test,v,k,'paper');
           tick();const pdf=await pdfBlob(false,t,false);if(pdf)box.paper.push({grp:kn,label:k==='study'?'Print study guide':k==='practice'?'Print practice test':'Print '+(isT?'test':kd(test).n),name:pre+suf+'.pdf',data:pdf,type:'application/pdf'});
           if(a.largePrint){tick();const lp=await pdfBlob(false,t,true);if(lp)box.paper.push({grp:kn,label:'Print large print version',name:pre+suf+'-large-print.pdf',data:lp,type:'application/pdf'})}
@@ -25212,15 +25221,17 @@ function pdfDoc(large,measure,size){
 async function makePDF(key){const t=deriveTest(test,null,$('#pdfOut').value||null);t.versions=test.versions;const b=await pdfBlob(key,t,$('#large').checked);if(b)saveFile(slug(t.title)+(key&&t.mode!=='study'?'-answer-key':'')+'.pdf',b,'application/pdf')}
 /* WHY (new): the printed study guide. Under each section heading, each concept with what to know, an example and
    where to review. Then the whole word bank with definitions, always. */
+/* WHY (new): draws a list of study guide concepts. Used by the study guide and by the exam with "Include study guide". */
+function pdfSgList(P,list,M,CW){const {lh,fs}=P;
+  for(const x of list){P.need(lh*3);P.font('bold',fs+.5);P.lines(P.wrap(x.c.trim()||'Concept',CW),M);P.font();
+    if(x.k.trim())P.lines(P.wrap(x.k,CW-14),M+14);
+    if(x.x.trim()){P.need(lh*2);P.font('bold');P.lines(['Example'],M+14);P.font();P.lines(P.wrap(x.x,CW-28),M+28)}
+    if(x.w.trim()){P.need(lh);P.font(P.ital);P.lines(P.wrap('Where to review: '+x.w,CW-14),M+14);P.font()}
+    P.y+=lh*.5}}
 function pdfStudy(P,t){const {d,fs,lh,M,CW}=P,G=t.sguide||[];
   const head=s=>{P.need(lh*3);P.y+=lh*.3;P.font('bold',fs+2);d.setTextColor(P.cm);P.lines(P.wrap(s,CW),M);d.setTextColor(0);d.setDrawColor(P.cs);d.setLineWidth(1.2);d.line(M,P.y,M+CW,P.y);d.setDrawColor(0);d.setLineWidth(.6);P.y+=lh*.4;P.font()};
   if(!G.length){P.font(P.ital);P.lines(P.wrap('No concepts have been added to this study guide yet.',CW),M);P.font()}
-  for(const g of G){if(g.h)head(g.h);
-    for(const x of g.list){P.need(lh*3);P.font('bold',fs+.5);P.lines(P.wrap(x.c.trim()||'Concept',CW),M);P.font();
-      if(x.k.trim())P.lines(P.wrap(x.k,CW-14),M+14);
-      if(x.x.trim()){P.need(lh*2);P.font('bold');P.lines(['Example'],M+14);P.font();P.lines(P.wrap(x.x,CW-28),M+28)}
-      if(x.w.trim()){P.need(lh);P.font(P.ital);P.lines(P.wrap('Where to review: '+x.w,CW-14),M+14);P.font()}
-      P.y+=lh*.5}}
+  for(const g of G){if(g.h)head(g.h);pdfSgList(P,g.list,M,CW)}/* OLD: the concept drawing was here; it's pdfSgList now, so the exam can use it too */
   const gl=(t.glossary||[]).filter(g=>g.t.trim());
   if(gl.length){head('Word bank');for(const g of gl){P.need(lh*2);P.font('bold');P.lines(P.wrap(g.t,CW),M);P.font();if(g.d.trim())P.lines(P.wrap(g.d,CW-20),M+20);P.y+=lh*.2}}}
 async function pdfBlob(key,t,large){const study=t.mode==='study';if(study)key=true;
@@ -25307,13 +25318,20 @@ async function pdfBlob(key,t,large){const study=t.mode==='study';if(study)key=tr
   const GS=glossSecs(t),secGloss=(Q,ix)=>{const L=GS.by.get(ix);if(!L||!L.length)return;Q.y+=lh*.2;Q.font('bold',fs);Q.lines(['Word bank'],M);
     for(const g of L){Q.font('bold');const tl=Q.wrap(g.t+':',CW-20);Q.need(lh*2);Q.lines(tl,M+20);Q.font();if(g.d.trim())Q.lines(Q.wrap(g.d,CW-40),M+40)}Q.font();Q.y+=lh*.3};
   const measure=(it,num,ix)=>{const m=pdfDoc(large,true,psz);/* OLD: pdfDoc(large,true) */m.study=study;drawItem(m,it,num);secGloss(m,ix);return m.y-m.M};
-  const room=P.H-P.M-14-P.M;
+  const room=P.H-P.M-14-P.M;let curSid='';/* WHY (new): the section being drawn, for its study guide */
   t.items.forEach((it,ix)=>{const num=it.type==='passage'?0:++n;let h=measure(it,num,ix);
     const nx=t.items[ix+1];if(it.type==='passage'&&nx&&h<room*.25){const h2=h+measure(nx,nx.type==='passage'?0:n+1,ix+1);h=h2<=room?h2:h+room*.3}
     /* OLD: ...if(h2<=room)h=h2}  WHY: when the next question is longer than a page, the heading was left alone at the
        bottom of a page. Now a heading needs room for itself plus a good start (30% of a page) of what follows. */
     const left=P.H-P.M-14-P.y;if(h>left&&P.y>P.M&&(h<=room||left<room*.4)){d.addPage();P.y=P.M}
-    drawItem(P,it,num);secGloss(P,ix)});
+    drawItem(P,it,num);secGloss(P,ix);
+    /* WHY (new): "Include study guide: Paper". After a section's last question, that section's study guide.
+       Answer keys leave it out. */
+    if(isSec(it))curSid=it.id;
+    if(!key&&t.sguide&&(ix===t.items.length-1||isSec(t.items[ix+1]))){const g=t.sguide.find(x=>x.sid===curSid);
+      if(g&&g.list.length){P.need(lh*4);P.font('bold',fs+1);d.setTextColor(P.cm);P.lines(P.wrap('Study guide'+(g.h?': '+g.h:''),CW),M);d.setTextColor(0);
+        d.setDrawColor(P.cs);d.setLineWidth(1);d.line(M,P.y,M+CW,P.y);d.setDrawColor(0);d.setLineWidth(.6);P.y+=lh*.4;P.font();pdfSgList(P,g.list,M+12,CW-12);P.y+=lh*.4}}});
+  /* OLD: drawItem(P,it,num);secGloss(P,ix)}); */
   const gl=GS.rest;/* OLD: const gl=(t.glossary||[]).filter(g=>g.t.trim()); */
   if(gl.length){P.need(lh*4);P.y+=lh*.3;P.font('bold',fs+1.5);P.lines(['Word bank'],M);/* OLD: 'Word help'. WHY: matches the builder's name */for(const g of gl){P.font('bold');const tl=P.wrap(g.t+':',CW);P.need(lh*2);P.lines(tl,M);P.font();P.lines(P.wrap(g.d,CW-20),M+20)}}
   /* WHY (new): large-print rubric is a list, one criterion at a time with each level under it. A 5-column table at
@@ -25751,7 +25769,7 @@ function renderTake(focus){
     const pages=TT.items,cur=Math.min(T.idx,pages.length-1);
     /* WHY (new): a study guide is one page of concepts and the word bank, with no questions to answer */
     if(TT.mode==='study'){h+=`${!studentMode&&!proctor?pvPickHTML():""}<div class="tkbar"><div class="tkrow"><h1 class="qtitle">${esc(TT.title)}</h1></div>${toolsHTML()}</div>${ui.set?settingsHTML():''}<div class="sgpage">${studyHTML()}</div><div class="nav"><button class="btn" data-act="review">Finish</button></div>`}else{
-    h+=`${!studentMode&&!proctor?pvPickHTML():""}<div class="tkbar"><div class="tkrow"><h1 class="qtitle">${esc(TT.title)}</h1><span class="qprog">${done} of ${qs.length} ${TT.kind==='project'?'done':'answered'}</span></div><div class="bar" aria-hidden="true"><i style="width:${qs.length?done/qs.length*100:0}%"></i></div>${toolsHTML()}</div>${ui.nav?qnavHTML(cur):''}${ui.set?settingsHTML():''}${ui.sv?saveHTML():''}${ui.sg&&sgHas(TT)?`<section class="setp" id="sgp" aria-labelledby="sgH"><div class="seth"><h2 id="sgH" tabindex="-1">Study guide</h2><button class="tool" data-act="sgv">Done</button></div>${studyHTML()}</section>`:''}<!-- WHY (new): the study guide inside the test -->${ui.rub&&TT.kind==='project'?`<section class="setp" id="rubp" aria-labelledby="rubH"><div class="seth"><h2 id="rubH" tabindex="-1">Rubric</h2><button class="tool" data-act="rubv">Done</button></div>${rubricHTML(TT.rubric)}</section>`:''}`;
+    h+=`${!studentMode&&!proctor?pvPickHTML():""}<div class="tkbar"><div class="tkrow"><h1 class="qtitle">${esc(TT.title)}</h1><span class="qprog">${done} of ${qs.length} ${TT.kind==='project'?'done':'answered'}</span></div><div class="bar" aria-hidden="true"><i style="width:${qs.length?done/qs.length*100:0}%"></i></div>${toolsHTML()}</div>${ui.nav?qnavHTML(cur):''}${ui.set?settingsHTML():''}${ui.sv?saveHTML():''}${ui.sg&&sgHas(TT)?`<section class="setp" id="sgp" aria-labelledby="sgH"><div class="seth"><h2 id="sgH" tabindex="-1">Study guide${(()=>{const s=TT.items.find(x=>x.id===ui.sgSec);return s&&s.title?': '+esc(s.title):''})()}</h2><button class="tool" data-act="sgv">Done</button></div>${studyHTML(ui.sgSec||'')}</section><!-- OLD: <h2 ...>Study guide</h2>...${studyHTML()} WHY: only the section the student is on -->`:''}<!-- WHY (new): the study guide inside the test -->${ui.rub&&TT.kind==='project'?`<section class="setp" id="rubp" aria-labelledby="rubH"><div class="seth"><h2 id="rubH" tabindex="-1">Rubric</h2><button class="tool" data-act="rubv">Done</button></div>${rubricHTML(TT.rubric)}</section>`:''}`;
     if(prefs.layout==='one'){
       h+=qHTML(pages[cur],N[pages[cur].id]);
       h+=`<div class="nav"><button class="btn ghost" data-act="prev" ${cur===0?'disabled style="visibility:hidden"':''}>Previous</button>${cur<pages.length-1?'<button class="btn" data-act="next">Next</button>':`<button class="btn" data-act="review">${TT.mode==='study'?'Finish':'Review and turn in'}</button>`}</div>`;
@@ -25845,7 +25863,8 @@ $('#take').addEventListener('click',e=>{
   if(a==='next'||a==='prev'){T.idx+=a==='next'?1:-1;persist();renderTake('.tq h2');window.scrollTo(0,0);autoRead();return}
   if(a==='qnav'){ui.nav=!ui.nav;ui.set=false;renderTake(ui.nav?'#qnavp [aria-current=step]':'[data-act=qnav]');return}
   if(a==='saveui'){ui.sv=!ui.sv;ui.set=false;ui.nav=false;ui.rub=false;renderTake(ui.sv?'#svH':'[data-act=saveui]');return}
-  if(a==='sgv'){ui.sg=!ui.sg;ui.rub=false;ui.sv=false;ui.set=false;ui.nav=false;if(ui.sg)useTool('Study guide');renderTake(ui.sg?'#sgH':'[data-act=sgv]');return}/* WHY (new): study guide panel inside the test */
+  /* OLD: if(a==='sgv'){ui.sg=!ui.sg;  WHY (new): remember which section the student is on before the page redraws */
+  if(a==='sgv'){if(!ui.sg)ui.sgSec=curSecId();ui.sg=!ui.sg;ui.rub=false;ui.sv=false;ui.set=false;ui.nav=false;if(ui.sg)useTool('Study guide');renderTake(ui.sg?'#sgH':'[data-act=sgv]');return}/* WHY (new): study guide panel inside the test */
   if(a==='sgread'){if(b.classList.contains('on')){stopSpeak();return}const box=b.closest('.sgc')||b.parentNode;speak([...(b.closest('.sgc')?box.querySelectorAll('[data-say]'):box.querySelectorAll('.sgwb [data-say]'))],b);return}
   if(a==='rubv'){ui.rub=!ui.rub;ui.sv=false;ui.set=false;ui.nav=false;renderTake(ui.rub?'#rubH':'[data-act=rubv]');return}
   if(a==='workdl'){useTool('Saved work to a file');saveFile(slug(T.name||'my')+'-'+slug(TT.title)+'-my-work.json',JSON.stringify(workObj()),'application/json');return}
@@ -25963,8 +25982,18 @@ function qnavHTML(cur){return `<nav class="qnavp" id="qnavp" aria-label="All que
 function toolsHTML(){const any=[...Object.keys(T.hl||{})].some(k=>(T.hl[k]||[]).length),q=T.phase==='q';
   return `<div class="tools" role="group" aria-label="Test tools">${q?`<button class="tool" data-act="qnav" aria-expanded="${ui.nav}" aria-controls="qnavp">${IC.list}<span>${TT&&TT.kind==='project'?'All parts':'All questions'}</span></button><button class="tool" data-act="hltool" aria-pressed="${tool.hl}">${IC.hl}<span>Highlighter</span></button>${any?'<button class="tool" data-act="hlclear">Clear highlights</button>':''}${guideOK()?`<button class="tool" data-act="guide" aria-pressed="${!!prefs.guideOn}">${IC.guide}<span>Reading guide</span></button>`:''}<button class="tool" data-act="notes" aria-pressed="${!$('#notepad').hidden}">${IC.note}<span>Notepad</span></button>${wbList().length?`<button class="tool" data-act="wbank" aria-expanded="${!$('#gloss').hidden&&$('#gloss').dataset.src==='wbank'}" aria-controls="gloss">${IC.book}<span>Word bank</span></button>`:''}<!-- WHY (new): opens a small box with every word bank word -->`:''}${trPick()}${sgHas(TT)&&TT.mode!=="study"&&q?`<button class="tool" data-act="sgv" aria-expanded="${!!ui.sg}" aria-controls="sgp">${IC.book}<span>Study guide</span></button>`:""}<!-- WHY (new): students with Include study guide open it from inside the test -->${TT&&TT.kind==='project'&&TT.rubric&&TT.rubric.rows.length&&q?`<button class="tool" data-act="rubv" aria-expanded="${!!ui.rub}" aria-controls="rubp"><span>Rubric</span></button>`:''}${q?`<button class="tool" data-act="saveui" aria-expanded="${!!ui.sv}" aria-controls="svp"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h8V3M8 21v-7h8v7"/></svg><span>Save my work</span></button>`:''}<button class="tool" data-act="settings" aria-expanded="${ui.set}" aria-controls="setp">${IC.gear}<span>Settings</span></button></div>${tool.hl&&q?'<p class="toolhint">Select words in a question or reading to highlight them. Select a highlight to remove it.</p>':''}`}
 /* WHY (new): the study guide on screen: concepts under their section headings, each with Read aloud, then the word bank. */
-function studyHTML(){const G=TT.sguide||[],gl=(TT.sgWords||TT.glossary||[]).filter(g=>g.t.trim()),rd=canSpeak();
-  let h=G.length?'':'<p>No concepts have been added to this study guide yet.</p>';
+/* OLD: function studyHTML(){const G=TT.sguide||[],gl=(TT.sgWords||TT.glossary||[]).filter(g=>g.t.trim()),rd=canSpeak();
+     let h=G.length?'':'<p>No concepts have been added to this study guide yet.</p>';
+   WHY (new): inside an exam (sid given), show only that section's concepts and that section's words, to keep it simple.
+   The study guide page itself (no sid) still shows everything. */
+/* WHY (new): the section the student is on. One question at a time: the current question. All on one page: the
+   question at the top of the screen. Returns '' when the test has no sections. */
+function curSecId(){let i=Math.min(T.idx||0,TT.items.length-1);
+  if(prefs.layout!=='one'){const qs=[...document.querySelectorAll('#take .tq')];let at=qs[0];for(const q of qs){if(q.getBoundingClientRect().top<=140)at=q;else break}if(at)i=TT.items.findIndex(x=>x.id===at.dataset.id)}
+  for(;i>=0;i--)if(isSec(TT.items[i]))return TT.items[i].id;return ''}
+function studyHTML(sid){let G=TT.sguide||[],gl=(TT.sgWords||TT.glossary||[]).filter(g=>g.t.trim());const rd=canSpeak();
+  if(sid!=null){G=G.filter(g=>g.sid===sid).map(g=>Object.assign({},g,{h:''}));const si=TT.items.findIndex(x=>x.id===sid);gl=si<0?[]:(glossSecs({items:TT.items,glossary:gl}).by.get(si)||[])}
+  let h=G.length?'':sid!=null?'<p>There is no study guide for this section.</p>':'<p>No concepts have been added to this study guide yet.</p>';
   for(const g of G){if(g.h)h+=`<h2 class="sgh">${esc(g.h)}</h2>`;
     for(const x of g.list)h+=`<div class="sgc"><h3 data-say="${esc(x.c||'Concept')}.">${esc(x.c||'Concept')}</h3>${x.k.trim()?`<p data-say="${esc(x.k)}">${esc(x.k)}</p>`:''}${x.x.trim()?`<p data-say="Example: ${esc(x.x)}"><b>Example:</b> ${esc(x.x)}</p>`:''}${x.w.trim()?`<p class="sub" data-say="Where to review: ${esc(x.w)}">Where to review: ${esc(x.w)}</p>`:''}${rd?`<button class="speak" data-act="sgread">${IC.spk}<span>Read aloud</span></button>`:''}</div>`}
   if(gl.length)h+=`<h2 class="sgh">Word bank</h2><dl class="wbl sgwb">${gl.map(g=>`<dt data-say="${esc(g.t)}.">${esc(g.t)}</dt>${g.d.trim()?`<dd data-say="${esc(g.d)}">${esc(g.d)}</dd>`:''}`).join('')}</dl>${rd?`<button class="speak" data-act="sgread">${IC.spk}<span>Read the word bank</span></button>`:''}`;
