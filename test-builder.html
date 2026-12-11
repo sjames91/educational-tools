@@ -447,6 +447,8 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 .q.vout{opacity:.55}.q.alt{border:2px solid var(--blue);margin-left:28px}.qinc{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;margin:0}.qinc input{width:20px;height:20px}
 .altnote{font-size:13px;font-weight:700;color:var(--blue);margin:0}
 /* sections */
+/* WHY (new): collapsible sections. The arrow turns sideways and the body hides while a section is collapsed. */
+.q.sec>.qh .sect svg{transition:transform .15s}.q.sec.shut>.qh .sect svg{transform:rotate(-90deg)}.q.sec.shut>:not(.qh){display:none}.secsum{font-weight:600}
 .q.sec{border:2px solid var(--blue)}.q.sec>.qh{background:var(--blue);color:var(--onblue)}.q.sec>.qh .ib{color:var(--onblue)}.q.sec>.qh .ib:hover{background:transparent;border-color:var(--onblue)}
 .secadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--bg)}
 .secadd .small{border-style:solid;background:var(--panel);display:inline-flex;align-items:center;gap:6px}.secadd .small svg{width:20px;height:20px}
@@ -24455,7 +24457,9 @@ function card(it,num,ctx){ctx=ctx||{};const t=it.type,id=it.id,b=cardBody(it);/*
   const v=ctx.v,inc=!v||!v.excl.includes(id),secLock=ctx.first?'disabled title="The first section always stays first."':'';
   if(ctx.alt)return `<article class="q alt" data-id="${esc(id)}"><header class="qh"><span class="qn">Alternate question</span><span class="altnote">Replaces ${kd(test).q.toLowerCase()} ${num} in ${esc(vLabel(v))} only</span><div class="qa"><button class="ib" data-act="delalt" aria-label="Remove this alternate question">${IC.del}</button></div></header><div class="qb">${b}</div></article>`;
   const vbits=v?`<label class="qinc"><input type="checkbox" data-act="vinc" ${inc?'checked':''}> Included in this version</label>${t!=='passage'&&inc&&!ctx.hasAlt?`<button class="small gbtn" data-act="addalt">Add alternate question</button>`:''}${ctx.hasAlt?`<span class="altnote">${esc(vLabel(v))} uses the alternate below</span>`:''}`:'';
-  if(ctx.secNo)return `<article class="q sec${inc?'':' vout'}" data-id="${esc(id)}"><header class="qh"><span class="qn">Section ${ctx.secNo}</span>${vbits}<div class="qa"><button class="ib" data-act="up" aria-label="Move section up" ${secLock}>${IC.up}</button><button class="ib" data-act="down" aria-label="Move section down">${IC.down}</button>${ctx.first?'':`<button class="ib" data-act="del" aria-label="Delete section. Its questions join the section above.">${IC.del}</button>`}</div></header><div class="qb">${b}</div></article>`;
+  /* OLD: <article class="q sec..."><header class="qh"><span class="qn">Section ${ctx.secNo}</span>${vbits}...  WHY (new): a button to collapse the section, and a count while it's collapsed */
+  const qw=kd(test).q.toLowerCase(),cnt=`${ctx.cnt} ${qw}${ctx.cnt===1?'':'s'}`;
+  if(ctx.secNo)return `<article class="q sec${inc?'':' vout'}${ctx.shut?' shut':''}" data-id="${esc(id)}"><header class="qh"><button class="ib sect" data-act="sect" aria-expanded="${ctx.shut?'false':'true'}" aria-label="${ctx.shut?'Show':'Hide'} section ${ctx.secNo} and its ${cnt}">${IC.down}</button><span class="qn">Section ${ctx.secNo}</span>${ctx.shut?`<span class="secsum">${esc(it.title||'')}${it.title?' · ':''}${cnt} hidden</span>`:''}${vbits}<div class="qa"><button class="ib" data-act="up" aria-label="Move section up" ${secLock}>${IC.up}</button><button class="ib" data-act="down" aria-label="Move section down">${IC.down}</button>${ctx.first?'':`<button class="ib" data-act="del" aria-label="Delete section. Its questions join the section above.">${IC.del}</button>`}</div></header><div class="qb">${b}</div></article>`;
   if(v)return `<article class="q${t==='passage'?' pass':''}${inc&&!ctx.hasAlt?'':' vout'}" data-id="${esc(id)}"><header class="qh"><span class="qn">${num?kd(test).q+' '+num:'Text block'}</span>${num?`<span class="qt">${TYPES[t].name}</span>`:''}${vbits}<div class="qa"><button class="ib" data-act="up" aria-label="Move up">${IC.up}</button><button class="ib" data-act="down" aria-label="Move down">${IC.down}</button><button class="ib" data-act="dup" aria-label="Duplicate">${IC.dup}</button><button class="ib" data-act="del" aria-label="Delete">${IC.del}</button></div></header>${qBody(it,b)}</article>`;/* OLD: <div class="qb">${b}</div></article> WHY (new): the exam / practice / study guide bar */
   return `<article class="q${t==='passage'?' pass':''}" data-id="${esc(id)}"><header class="qh"><span class="qn">${num?kd(test).q+' '+num:test.kind==='project'?'Section':'Text block'}</span>${num?`<span class="qt">${it.stage==='plan'?'Planning prompt':it.stage==='reflect'?'Reflection prompt':TYPES[t].name}</span>`:''}${(test.versions||[]).filter(v=>v.excl.includes(it.id)).length?`<span class="qv">Left out of: ${esc(test.versions.filter(v=>v.excl.includes(it.id)).map(v=>v.name).join(', '))}</span>`:''}<div class="qa"><button class="ib" data-act="up" aria-label="Move up">${IC.up}</button><button class="ib" data-act="down" aria-label="Move down">${IC.down}</button><button class="ib" data-act="dup" aria-label="Duplicate">${IC.dup}</button><button class="ib" data-act="del" aria-label="Delete">${IC.del}</button></div></header>${qBody(it,b)}</article>`;/* OLD: <div class="qb">${b}</div></article> WHY (new): the exam / practice / study guide bar */
 }
@@ -24648,14 +24652,27 @@ $('#list').addEventListener('click',e=>{const b=e.target.closest('[data-addq],[d
   if(b.dataset.addsec!=null){addSection();return}const s=b.closest('[data-sec]');s&&addToSec(s.dataset.sec,b.dataset.addq)});
 $('#list').addEventListener('change',e=>{const el=e.target;if(el.dataset.addmore==null||!el.value)return;const s=el.closest('[data-sec]');s&&addToSec(s.dataset.sec,el.value)});
 /* Draws the question list. Exams: sections, an add row at the end of each section, version checkboxes and alternates. */
+/* WHY (new): sections can be collapsed in the builder so a long test isn't one endless column.
+   SECC holds the ids of collapsed sections (only while the page is open). */
+var SECC=new Set();
+/* how many questions (not reading passages) sit under the section at index i */
+function secCount(i){let c=0;for(let j=i+1;j<test.items.length&&!isSec(test.items[j]);j++)if(test.items[j].type!=='passage')c++;return c}
+/* the section an item belongs to, so jumping to a question opens its section */
+function secOf(id){let cur=null;for(const x of test.items){if(isSec(x))cur=x;if(x.id===id)return cur}
+  const a=(test.alts||[]).find(x=>x.id===id)||(test.pracs||[]).find(x=>x.id===id);return a?secOf(a.altOf||a.pracOf):null}
 function renderList(){
   /* OLD: worksheets and projects drew a flat list here and returned.  WHY (multi-builder): every builder uses sections now. */
   ensureFirstSection();const v=curV();let n=0,s=0,cur=null,h='';
+  /* WHY (new): a collapsed section shows only its header. Its questions and add bar are skipped, but the numbering still counts them. */
+  const shut=()=>!!cur&&SECC.has(cur.id);
   test.items.forEach((it,i)=>{
-    if(isSec(it)){if(cur)h+=secAdd(cur);cur=it;h+=card(it,0,{secNo:++s,first:i===0,v});return}
+    /* OLD: if(isSec(it)){if(cur)h+=secAdd(cur);cur=it;h+=card(it,0,{secNo:++s,first:i===0,v});return} */
+    if(isSec(it)){if(cur&&!shut())h+=secAdd(cur);cur=it;h+=card(it,0,{secNo:++s,first:i===0,v,shut:shut(),cnt:secCount(i)});return}
     const num=it.type==='passage'?0:++n,alt=v&&(test.alts||[]).find(a=>a.altOf===it.id&&a.altV===v.id);
+    if(shut())return;
     h+=card(it,num,{v,hasAlt:!!alt});if(alt)h+=card(alt,num,{v,alt:true})});
-  if(cur)h+=secAdd(cur);
+  /* OLD: if(cur)h+=secAdd(cur); */
+  if(cur&&!shut())h+=secAdd(cur);
   $('#list').innerHTML=h+`<button class="btn ghost addsec" data-addsec style="width:auto">+ Add new section</button>`}
 
 /* ----- Build test: makes every selected test, then shows a results row ----- */
@@ -24748,6 +24765,8 @@ $('#tMat').addEventListener('input',e=>{test.materials=e.target.value;saveDraft(
 function renderBuild(focusId){
   applyKind();if(editV&&!curV())editV='';
   $('#tTitle').value=test.title;$('#tSubj').value=test.subject||'';$('#tInstr').value=test.instructions;document.querySelectorAll('[name=tMode]').forEach(r=>{r.checked=r.value===test.mode});
+  /* WHY (new): jumping to a question inside a collapsed section opens that section first */
+  if(focusId){const sc=secOf(focusId);if(sc)SECC.delete(sc.id)}
   renderSetup();renderList();summary();
   if(focusId){const el=document.querySelector(`.q[data-id="${CSS.escape(focusId)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const f=el.querySelector('textarea,input[type=text]');f&&f.focus({preventScroll:true})}}
 }
@@ -24840,6 +24859,8 @@ $('#list').addEventListener('click',e=>{
   /* WHY: it=...||byId(id) so alternate questions (kept in test.alts, not test.items) work too. OLD: it=test.items[idx] */
   const id=q.dataset.id,idx=test.items.findIndex(x=>x.id===id),it=test.items[idx]||byId(id),a=b.dataset.act,i=+b.dataset.i;
   if(!it)return;const snap=JSON.stringify(test);
+  /* WHY (new): collapse or open a section. Only the list redraws, then focus returns to the same button. */
+  if(a==='sect'){SECC.has(id)?SECC.delete(id):SECC.add(id);renderList();const nb=document.querySelector(`.q[data-id="${CSS.escape(id)}"] [data-act="sect"]`);nb&&nb.focus();return}
   /* WHY (new): alternate questions for the version being edited */
   if(a==='addalt'){const v=curV();if(!v)return;const c=JSON.parse(JSON.stringify(it));c.id=uid();c.altOf=it.id;c.altV=v.id;test.alts=test.alts||[];test.alts.push(c);test.sample=false;saveDraft();renderBuild(c.id);return}
   if(a==='delalt'){test.alts=(test.alts||[]).filter(x=>x!==it);saveDraft();renderBuild();toast('Alternate question removed.',snap);return}
@@ -24872,6 +24893,8 @@ $('#list').addEventListener('click',e=>{
   else if(a==='delrow'){if(it.chart.rows.length<=1){toast('Keep at least one row.');return}it.chart.rows.splice(i,1)}
   else if(a==='noimg'){it.img=null}
   else return;
+  /* WHY (new): a question moved into a collapsed section would vanish, so that section opens */
+  if((a==='up'||a==='down')&&!isSec(it)){const sc=secOf(id);if(sc)SECC.delete(sc.id)}
   test.sample=false;saveDraft();renderBuild();
   const back=document.querySelector(`.q[data-id="${CSS.escape(id)}"] [data-act="${a}"]`);back&&back.focus({preventScroll:a!=='up'&&a!=='down'});
   if(a==='up'||a==='down'){const el=document.querySelector(`.q[data-id="${CSS.escape(id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
