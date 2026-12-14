@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test Builder</title>
+<title>Educational Resources Tool</title><!-- OLD: Test Builder -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -364,7 +364,12 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 /* WHY (new): New and Open buttons inside each home card. The card itself is no longer a button. */
 .hk{cursor:default}.hk:hover,.hk:active{transform:none;box-shadow:0 5px 0 #0003}
 .hkacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:12px}.hkb{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid #fff;background:#fff;color:#14161b;cursor:pointer}.hkb.hko{background:transparent;color:#fff;border-color:#fff}.hkb:hover{transform:translateY(-1px)}
-.hopen{margin:18px 0 0}
+.hopen{margin:0 0 18px}/* OLD: margin:18px 0 0 */
+/* WHY (new): a home column = card, Keep working button, saved list. The rows line up across columns. */
+.hcol{display:grid;grid-row:span 3;grid-template-rows:subgrid;gap:12px;min-width:0}
+.hkeep .btn{margin:0;white-space:normal;overflow-wrap:anywhere;text-align:left;justify-content:flex-start}
+.hsaved{margin:0;padding:14px}.hsaved .vh3{margin-top:0}
+.ldlist .ib{width:40px;height:40px;flex:none}.ldlist .ib svg{width:20px;height:20px}.ldsure{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ldsure b{flex:1 1 100%}
 .homemore{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.homemore .btn{width:auto}
 :root[data-theme=hc] .hk,html.hc .hk{background:#000;border-color:#fff}
 /* steps + photos + rubric */
@@ -398,7 +403,7 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 .optt{font-weight:700;font-size:1.08em}
 .optin{padding:0 16px 16px;display:grid;gap:18px}
 .optsec{border-top:1px solid var(--edge);padding-top:14px}.optsec h2{margin:0 0 6px;font-size:1.02em}
-.wbt{margin-top:12px;align-items:flex-start}.wbt input{margin-top:4px}#glossWrap{margin:6px 0 0 34px}
+.wbt{margin-top:12px;align-items:flex-start}.wbt input{margin-top:4px}#glossWrap{margin:6px 0 0 34px}.wbbox{margin:12px 0 0}.wbdef{display:grid;gap:2px;min-width:0}.wbdef input{margin:0}.wbsrc{font-size:12px;color:var(--muted);padding-left:4px}.wbai{min-height:40px!important;font-size:14px}.wbtools{border-bottom:1px solid var(--edge);padding:0 0 12px;margin:0 0 12px}.wbadd{margin:0 0 8px}.wbbtns{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wbbtns select{width:auto;margin:0;min-height:40px}
 /* WHY (layout, new): top action bar, full-width panels, and the add-question row. Replaces the .bgrid / .side column. */
 .actbar{position:sticky;top:0;z-index:6;background:var(--page);border-bottom:1px solid var(--edge);padding:8px max(5vw,16px);box-shadow:0 2px 8px light-dark(rgba(20,30,50,.06),rgba(0,0,0,.35))}
 .actin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
@@ -450,6 +455,28 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 /* WHY (new): collapsible sections. The arrow turns sideways and the body hides while a section is collapsed. */
 .q.sec>.qh .sect svg{transition:transform .15s}.q.sec.shut>.qh .sect svg{transform:rotate(-90deg)}.q.sec.shut>:not(.qh){display:none}.secsum{font-weight:600}
 .q.sec{border:2px solid var(--blue)}.q.sec>.qh{background:var(--blue);color:var(--onblue)}.q.sec>.qh .ib{color:var(--onblue)}.q.sec>.qh .ib:hover{background:transparent;border-color:var(--onblue)}
+/* WHY (layout v4): section tabs, collapsed questions, preview and the More question types list */
+.addsec{width:100%!important;margin:0!important}
+.sectabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:12px 0 14px}
+.sectab{min-height:52px;padding:6px 12px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;text-align:left;line-height:1.2}/* WHY (new): the tab is a box holding the section button and its trash can */
+.binlist{margin:0 0 12px}.binlist .ib{width:40px;height:40px;flex:none}
+.secpill{display:flex;align-items:stretch;min-width:0;border-radius:10px 10px 0 0;border:2px solid color-mix(in srgb,var(--cs) 40%,transparent);border-bottom:0;color:var(--ink)}
+.secpill .sectab{flex:1;min-width:0;border:0!important;background:transparent!important;color:inherit!important}
+.secpill:has(.sectab[aria-pressed=true]){background:var(--cs);border-color:var(--cs);color:var(--oncs)}.secpill.vout{opacity:.55}
+.secdel{align-self:center;width:36px!important;height:36px!important;flex:none;color:inherit!important}.secdel svg{width:18px;height:18px}.secpill:has(.vsure){border-color:var(--cs)}.secpill .vsure{border:0;border-radius:0;font-size:14px}
+.sectab .secno{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;opacity:.8}/* WHY: the section number, then its title */
+.sectab small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
+.sectab[aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:var(--onblue)}.sectab[aria-pressed=true] small{color:inherit;opacity:.85}.sectab.vout{opacity:.55}
+.pvbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}.pvclose{width:auto!important;margin:0!important;background:var(--panel)!important;border:2px solid transparent!important;color:var(--ink)!important}
+.pvbtns{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pvtog{width:auto!important;margin:0!important}.pvtog[aria-pressed=true]{background:var(--blue);color:var(--onblue);border-color:var(--blue)}
+iframe.pvpdf{width:100%;height:min(1100px,90vh);border:0;border-radius:8px;background:#fff}/* OLD: .pvtog{...justify-self:start;margin:14px 0} */.pvq{border:2px dashed var(--line);border-radius:14px;padding:18px;background:var(--bg);font-size:17px}
+.q.qc.shut>:not(.qh){display:none}.q.qc>.qh{cursor:pointer}.q.qc>.qh .qtog svg{transition:transform .15s}.q.qc.shut>.qh .qtog svg{transform:rotate(-90deg)}
+.q.sec>.qh .qsum{color:inherit;opacity:.85}/* WHY: readable on the blue section bar */
+.q.qc:not(.shut) .qsum{display:none}
+/* WHY (new): a closed question shows its text on its own line, in a box, at reading size. OLD: small gray text on the bar's line */
+.q.qc:not(.sec)>.qh .qsum{order:10;flex:1 1 100%;font-size:16px;line-height:1.4;color:var(--ink);white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;background:var(--bg);border:1px solid var(--edge);border-radius:8px;padding:8px 12px;margin:2px 0 4px}.q.qc:not(.sec)>.qh .qsum:empty{display:none}.q.qc:not(.sec):not(.shut)>.qh .qsum{display:none}/* WHY: the summary shows only while closed */
+.qsum{flex:1 1 220px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:14px}
+#list>.q{margin-bottom:10px}.moreq2{display:contents}.morel{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px}.morel[hidden]{display:none}
 .secadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:var(--bg)}
 .secadd .small{border-style:solid;background:var(--panel);display:inline-flex;align-items:center;gap:6px}.secadd .small svg{width:20px;height:20px}
 .secadd select{width:auto;margin:0;min-height:40px}.secadd .lbl{font-weight:700;font-size:14px;color:var(--muted);margin-right:4px}
@@ -460,6 +487,16 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 .builtrow .panel h2{font-size:16px}.builtrow .panel button{margin:0 0 6px;min-height:40px;padding:6px 12px}
 .builtrow .panel .grp{font-size:13px;font-weight:700;color:var(--muted);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
 /* diagram v3: build status next to the Build button, and results in two columns (print | digital) */
+/* WHY (layout v3): the action area scrolls with the page, the status is a button, the exam types are boxes and the options are tabs. OLD: .actbar was position:sticky. */
+.actbar{position:static!important}.actin{display:grid!important;grid-template-columns:1fr!important;gap:8px}
+.actrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button.bstat{width:100%;font:inherit;font-weight:700;background:var(--bg);cursor:pointer}button.bstat:disabled{cursor:default}button.bstat.ok{border-color:var(--blue);color:var(--ink)}button.bstat[aria-expanded=true]{background:var(--blue);color:var(--onblue)}
+.tyh{margin:14px 0 6px}.tyrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 6px}
+.tybox{display:flex;align-items:center;gap:10px;margin:0;border:2px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px;font-weight:700;cursor:pointer}.tybox input{width:20px;height:20px;flex:none}.tybox:has(input:checked){border-color:var(--blue);background:var(--panel)}
+#metaSetup .verbar{border-top:1px solid var(--edge);padding-top:14px;margin:14px 0 0}
+.opttabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:16px 0 8px}
+.otab{min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:6px 10px;line-height:1.2}.otab:hover{border-color:var(--blue)}.otab[aria-expanded=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.optpanel{margin:0 0 16px}.optpanel .optin{padding:0}.bclose{margin:14px 0 0!important}
 .bstat{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:4px 10px;border-radius:10px;border:2px solid var(--line);font-size:14px;font-weight:700;line-height:1.25;color:var(--muted)}
 .bstat.ok{border-color:var(--good);color:var(--good)}.bstat.stale{border-color:var(--bad);color:var(--bad)}
 .bgrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}@media(max-width:800px){.bgrid2{grid-template-columns:minmax(0,1fr)}}
@@ -500,11 +537,80 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 .wpbar.wpfloat{position:absolute;z-index:40;margin:0;padding:6px;background:var(--bg);border:2px solid var(--ink);border-radius:14px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
 .wpbar.wpcol{flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px}
 .wpbar.wpcol button{text-align:left;border-radius:10px;min-height:40px}
+/* WHY (home v3) */
+.homesec{margin:0 0 34px}.homesec .seth{margin:0 0 10px}.homesec .homeh2{margin:0 0 12px}.homesec .seth .homeh2{margin:0}.hfile{width:auto!important;margin:0!important}
+.reclist{list-style:none;margin:0;padding:0;display:grid;gap:6px}.recrow{display:flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--edge);border-radius:12px;padding:4px 6px 4px 4px}.recrow.cur{border-color:var(--blue)}
+.recopen{flex:1;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit;cursor:pointer}.recopen:hover{background:var(--panel)}
+.rectx{min-width:0}.rectx b{display:block;font-size:17px}.rectx small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kdot{width:14px;height:14px;border-radius:50%;flex:none}.kd-test{background:#1f5fd1}.kd-worksheet{background:#13804a}.kd-project{background:#6b3fc4}
+.recrow .ldsure{padding:8px 10px}#homeRecent [data-home=all]{margin-top:8px}
+.homeg .hk{min-height:0;padding:20px;gap:6px}.homeg .hk b{font-size:1.3em}.homeg .hkacts{padding-top:8px}
+.resrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px}.restext{flex:1 1 320px;display:grid;gap:2px}.restext b{font-size:18px}.resrow .btn{width:auto;margin:0}
+/* WHY (new): secondary buttons in the built files had a dark fill on a dark panel and faded away. Now a solid lighter fill. */
+.builtrow .panel button.ghost{background:light-dark(#e3e7ee,#353c48)!important;border-color:transparent!important;color:var(--ink)!important}.builtrow .panel button.ghost:hover{border-color:var(--line)!important}
+/* (new) Writing tool and the Resources area */
+.homeres{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}.rescard h3{margin:0 0 6px;font-size:20px}.rescard .acts{margin-top:12px}
+.wdoc{min-height:50vh;line-height:1.7!important}.wopts{display:flex;flex-wrap:wrap;gap:0 22px;margin:4px 0 6px;font-size:16px;letter-spacing:0;word-spacing:0;line-height:1.3}
+.wtr{margin-top:18px;border:2px solid var(--line);border-radius:12px;padding:0 14px}.wtr summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}.wtrin{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 0 14px}#wTrOut{flex-basis:100%}.wtrtext{white-space:pre-wrap;border-left:4px solid var(--blue);padding-left:12px;margin:8px 0}
+/* ===== RESTYLE (new): one look per kind of control, one color per level =====
+   - Builder color (home card): exams blue, worksheets green, projects purple. Header stripe, Build button, zone marks.
+   - Actions: solid buttons. Build is the main one, in the builder color; New/Open/Upload/Download/preview/Close are gray.
+   - "+ Add" buttons: dashed outline.
+   - Forms: amber pills. Sections: teal tabs on a teal line, and a teal section bar. Options: one connected bar.
+   - Questions: plain cards with a type badge. The selected options tab and question tab use the blue. */
+body{--kc:light-dark(#1f5fd1,#7aa2ff);--onkc:light-dark(#fff,#0d1430);--cf:light-dark(#b45309,#fbbf24);--oncf:light-dark(#fff,#1d1400);--cs:light-dark(#0f766e,#2dd4bf);--oncs:light-dark(#fff,#04201d)}
+body[data-kind=worksheet]{--kc:light-dark(#13804a,#5fd394);--onkc:light-dark(#fff,#04210f)}
+body[data-kind=project]{--kc:light-dark(#6b3fc4,#b79cff);--onkc:light-dark(#fff,#1b0d3a)}
+body[data-kind=test] .top,body[data-kind=worksheet] .top,body[data-kind=project] .top{border-bottom:5px solid var(--kc)}
+/* zones */
+.zone{margin:0 0 30px}.zh{display:flex;align-items:center;gap:10px;font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:6px 0 10px}
+.zbtn{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:4px 6px 4px 0;min-height:44px;color:inherit;font:inherit;text-transform:inherit;letter-spacing:inherit;cursor:pointer}.zbtn:hover{color:var(--ink)}
+.zchev{width:20px;height:20px;transition:transform .15s}.zone.zshut .zchev{transform:rotate(-90deg)}.zone.zshut>:not(.zh){display:none!important}.zone.zshut{margin-bottom:6px}
+.zinfo{font-size:13px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted);margin-left:4px}.zinfo:empty{display:none}
+.zh::before{content:'';width:6px;height:22px;border-radius:3px;background:var(--kc)}
+#ovH,#verH{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}/* the zone headings say it now */
+.zcard{padding:18px}
+/* actions */
+.actrow .act,#examSetup .bclose,#builtRow .bclose,.pvtog,.bstat.ok{background:var(--panel)!important;border:2px solid transparent!important;color:var(--ink)!important}
+.actrow .act:hover,.pvtog:hover,.bclose:hover{border-color:var(--line)!important}
+#buildBtn.act-main{background:var(--kc)!important;color:var(--onkc)!important;border:0!important;min-height:54px;font-size:17px;box-shadow:0 3px 0 color-mix(in srgb,var(--kc) 55%,#000)}
+button.bstat:disabled{border:0!important;background:transparent!important;color:var(--muted)!important;font-weight:400;font-style:italic;min-height:30px}
+button.bstat.stale:disabled{color:var(--bad)!important;font-style:normal;font-weight:700}
+button.bstat[aria-expanded=true]{background:var(--blue)!important;color:var(--onblue)!important}
+.pvtog[aria-pressed=true]{background:var(--blue)!important;color:var(--onblue)!important}
+/* "+ Add" buttons */
+.addsec{border:2px dashed var(--cs)!important;color:var(--cs)!important;background:transparent!important}
+.vtab.vadd{border:2px dashed var(--cf)!important;color:var(--cf)!important;background:transparent!important}
+/* exam types: pill toggles */
+.tybox{border-radius:999px;border:2px solid var(--line);background:transparent}.tybox:has(input:checked){border-color:var(--kc);background:color-mix(in srgb,var(--kc) 16%,transparent)}.tybox input{accent-color:var(--kc)}
+/* forms: amber pills */
+#verBar{margin:0 0 6px}#verBar .vtabs{gap:8px}
+.vtab{border-radius:999px;border:2px solid color-mix(in srgb,var(--cf) 45%,transparent);padding:6px 16px}.vtab:hover{border-color:var(--cf)}
+/* WHY: the trash can sits inside the form's pill (OLD: next to it) */.vpill{display:inline-flex;align-items:center;gap:0;border:2px solid color-mix(in srgb,var(--cf) 45%,transparent);border-radius:999px;padding-right:4px;color:var(--ink)}.vpill:hover{border-color:var(--cf)}.vpill .vtab{border:0!important;background:transparent!important;color:inherit!important;padding-right:6px}.vpill:has(.vtab[aria-pressed=true]){background:var(--cf);border-color:var(--cf);color:var(--oncf)}.vpill .vdel{color:inherit!important}.vpill:has(.vsure){border:0;padding:0}.vdel{width:38px!important;height:38px!important}.vdel svg{width:18px;height:18px}.vsure{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:6px 10px;border:2px solid var(--cf);border-radius:999px}
+.vtab[aria-pressed=true]{background:var(--cf);border-color:var(--cf);color:var(--oncf)}
+.vnote{border-left:4px solid var(--cf)}
+/* options: one connected bar */
+.opttabs{gap:0!important;border:2px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0 8px}
+.otab{border:0!important;border-radius:0!important;border-right:1px solid var(--line)!important;background:transparent}.otab:last-child{border-right:0!important}
+.otab[aria-expanded=true]{background:var(--blue)!important;color:var(--onblue)!important}
+/* sections: teal tabs on a teal line, and a teal bar */
+.sectabs{gap:4px!important;align-items:end;border-bottom:3px solid var(--cs);padding:0;margin:0 0 12px!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.sectab{border-radius:10px 10px 0 0!important;border:2px solid color-mix(in srgb,var(--cs) 40%,transparent)!important;border-bottom:0!important;background:transparent}
+.sectab[aria-pressed=true]{background:var(--cs)!important;color:var(--oncs)!important;border-color:var(--cs)!important}
+.q.sec{border:2px solid var(--cs)!important}.q.sec>.qh{background:var(--cs)!important;color:var(--oncs)!important}.q.sec>.qh .ib{color:var(--oncs)!important}
+/* questions: type badge */
+.qt{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--edge);color:var(--ink)!important;font-size:13px!important;font-weight:700}.qt svg{width:18px;height:18px;flex:none}
+.q.qc:not(.sec)>.qh{border-left:5px solid var(--edge)}.q.qc:not(.sec):not(.shut)>.qh{border-left-color:var(--blue)}
+/* question tabs: one connected bar */
+.qtabs{gap:0!important}.qtab{border-radius:0!important;border-width:0 1px 0 0!important;border-color:var(--edge)!important}.qtab:first-child{border-radius:10px 0 0 10px!important}.qtab:last-child{border-radius:0 10px 10px 0!important;border-right:0!important}
+.qtabs{border:2px solid var(--edge);border-radius:12px;padding:0!important;margin:10px 16px 14px;overflow:hidden}
+/* word bank: a fold-open row, not a text box */
+.wbbox>summary{list-style:none}.wbbox>summary::-webkit-details-marker{display:none}.wbbox>summary::before{content:'';width:9px;height:9px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);margin-right:6px;transition:transform .15s}.wbbox[open]>summary::before{transform:rotate(45deg)}.wbbox{background:var(--panel);border-color:transparent}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><button class="homeb" id="homeBtn" aria-label="Home: choose what to make"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#ffd23f"/><circle cx="15" cy="15" r="12" fill="none" stroke="#fff" stroke-width="2"/></svg><span id="brandT">Test Builder V0.1</span></button><button class="ghost small homeback" id="homeBack" hidden>← Home</button></div><!-- OLD: <span>Test Builder</span>, then "Exam Builder V0.1".
+  <div class="brand"><button class="homeb" id="homeBtn" aria-label="Home: choose what to make"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="#ffd23f"/><circle cx="15" cy="15" r="12" fill="none" stroke="#fff" stroke-width="2"/></svg><span id="brandT">Educational Resources Tool V0.1</span></button><button class="ghost small homeback" id="homeBack" hidden>← Home</button></div><!-- OLD: <span>Test Builder</span>, then "Exam Builder V0.1".
      WHY: the header names whichever builder you're in (set by setHeader); the home screen shows the app name. "← Home" backs out of a builder. -->
   <nav class="tabs" id="tabs" aria-label="Mode">
     <!-- WHY (layout): two modes, builder and checker. "Take test" is now the "Review student version" button in the builder.
@@ -517,18 +623,20 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
 <main>
 <section id="home" class="view" aria-labelledby="homeH" hidden>
   <div class="wrap home">
-    <h1 id="homeH">What are you making?</h1>
+    <!-- WHY (home v3): three parts, each with one job: Recent (open what you worked on), Make something new, Resources.
+         OLD (home v2): per kind, a card with New and Open, a Keep working button and a saved list with its own file button,
+         so each kind had four ways to open the same thing. See git (714d395 and later). -->
+    <h1 id="homeH" class="sr-only">Home</h1>
+    <section class="card hopen" id="homeOpen" aria-labelledby="hoH" hidden></section><!-- no longer used; kept so old code finds it -->
+    <section class="homesec" aria-labelledby="recH"><div class="seth"><h2 id="recH" class="homeh2">Recent</h2><button class="btn ghost hfile" data-home="open">Open a file</button></div><div id="homeRecent"></div></section>
+    <section class="homesec" aria-labelledby="newH"><h2 id="newH" class="homeh2">Make something new</h2>
     <div class="homeg">
-      <div class="hk k-test"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="18" height="22" rx="2"/><path d="M9 9h10M9 14h10M9 19h6"/></svg></span><b>Build an exam</b><span>Check what students know. Answers and scores stay hidden. Versions, proctoring and accommodations.</span><!-- OLD: Build a test --><div class="hkacts"><button class="hkb" data-new="test">New exam</button><button class="hkb hko" data-hopen="test" aria-expanded="false" aria-controls="homeOpen">Open an exam</button></div></div>
-      <div class="hk k-worksheet"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="18" height="22" rx="2"/><path d="M9 10l2 2 4-4M9 18l2 2 4-4"/></svg></span><b>Build a worksheet</b><span>Practice and classwork. Checked automatically when students turn it in, or you grade it.</span><div class="hkacts"><button class="hkb" data-new="worksheet">New worksheet</button><button class="hkb hko" data-hopen="worksheet" aria-expanded="false" aria-controls="homeOpen">Open a worksheet</button></div></div>
-      <div class="hk k-project"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h20v16H4z"/><path d="M10 8V5h8v3M4 14h20"/></svg></span><b>Build a project document</b><span>Work over several days: steps with due dates, photos of work, planning, reflection and a rubric.</span><div class="hkacts"><button class="hkb" data-new="project">New project document</button><button class="hkb hko" data-hopen="project" aria-expanded="false" aria-controls="homeOpen">Open a project document</button></div></div>
-    </div>
-    <!-- WHY (new): each card has New and Open. Open shows that kind's saved list and file button here, right under the cards. OLD: each card was one big button that made a new one, and opening was only in Load below. -->
-    <section class="card hopen" id="homeOpen" aria-labelledby="hoH" hidden></section>
-    <div class="homemore" id="homeMore"></div>
-    <!-- WHY (new): one place to load each kind: exams, worksheets and project documents. -->
-    <h2 class="homeh2">Load</h2>
-    <div class="homeld3" id="homeLoad"></div>
+      <div class="hk k-test"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="18" height="22" rx="2"/><path d="M9 9h10M9 14h10M9 19h6"/></svg></span><b>Exam</b><span>Tests with forms, accommodations and secure turn-in.</span><div class="hkacts"><button class="hkb" data-new="test">New exam</button></div></div>
+      <div class="hk k-worksheet"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="18" height="22" rx="2"/><path d="M9 10l2 2 4-4M9 18l2 2 4-4"/></svg></span><b>Worksheet</b><span>Classwork that checks itself, or that you grade.</span><div class="hkacts"><button class="hkb" data-new="worksheet">New worksheet</button></div></div>
+      <div class="hk k-project"><span class="hki" aria-hidden="true"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h20v16H4z"/><path d="M10 8V5h8v3M4 14h20"/></svg></span><b>Project</b><span>Work over several days, with steps, photos and a rubric.</span><div class="hkacts"><button class="hkb" data-new="project">New project</button></div></div>
+    </div></section>
+    <section class="homesec" aria-labelledby="resH"><h2 id="resH" class="homeh2">Resources</h2>
+    <div class="card resrow"><div class="restext"><b id="resWH">Writing tool</b><span class="sub" style="margin:0">A simple writing page for students, with read aloud, speech to text and word prediction. Saves as a Word file for Google Docs.</span></div><button class="btn" data-res="wdl">Download for students</button><button class="btn ghost" data-res="wopen">Open it here</button></div></section>
   </div>
 </section>
 <section id="build" class="view" aria-label="Build" hidden>
@@ -536,19 +644,27 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
   <!-- WHY (layout v2, from Steven's mockup): one action row. "Build test" makes every selected test at once, and a
        results row appears under it. The earlier side panel and the "Build test" / "Print tests" pop-out panels are gone;
        the previous markup is in git history (commit c669b90). -->
-  <div class="actbar"><div class="actin" role="toolbar" aria-label="Test actions">
+  <!-- WHY (layout v3, from Steven's mockup): top row New / Open / Upload / Download, then Build across the page, then a
+       status bar that opens the built files. Save and Review are hidden for now, not deleted: they'll come back later.
+       OLD: one row of New, Load, Save, Download, Review, Build and the status box, stuck to the top of the screen. -->
+  <div class="actbar"><div class="actin">
+    <div class="actrow" role="toolbar" aria-label="Test actions">
     <button class="act" id="newBtn">New test</button>
-    <button class="act" id="loadBtn" aria-expanded="false" aria-controls="loadP">Load test</button><!-- WHY (new): open a file or a saved test -->
-    <button class="act" id="saveT" title="Saves it in this browser. Find it again under Load.">Save test</button>
+    <button class="act" id="loadBtn" aria-expanded="false" aria-controls="loadP">Open test</button><!-- OLD: Load test -->
+    <button class="act" id="upBtn">Upload test file</button><!-- WHY (new): opens a test file from the computer -->
+    <button class="act" id="saveT" hidden title="Saves it in this browser. Find it again under Load.">Save test</button><!-- hidden for now (layout v3) -->
     <button class="act" id="dlT" title="Downloads your teacher copy, with the answer key. Keep it private. Use it as a backup or on another computer.">Download test file</button><!-- OLD: Save test downloaded the teacher copy. WHY: Save saves in the browser; downloading is its own button -->
-    <button class="act" id="revBtn">Review student version</button>
+    <button class="act" id="revBtn" hidden>Review student version</button><!-- hidden for now (layout v3) -->
+    </div>
     <button class="act act-main" id="buildBtn">Build test</button>
-    <p class="bstat" id="buildStat" role="status">Not built yet</p><!-- WHY (diagram v3): shows whether the built files match the test -->
+    <button class="bstat" id="buildStat" aria-expanded="false" aria-controls="builtRow" disabled>Test not built</button><!-- OLD: <p class="bstat" role="status">Not built yet</p>  WHY: it's the button that shows the built files now -->
   </div></div>
   <div class="wrap bwrap">
     <section class="card actp" id="loadP" hidden aria-labelledby="loadH"><div class="seth"><h2 id="loadH" tabindex="-1">Load a test</h2><button class="tool" id="loadDone">Done</button></div><div id="loadIn"></div></section>
     <section class="card builtrow" id="builtRow" hidden aria-labelledby="builtH"></section>
     <div class="main">
+      <!-- WHY (restyle): the builder is three labeled zones, Setup / Forms and options / Questions -->
+      <section class="zone" data-zone="setup" aria-labelledby="zSetupH"><h2 class="zh" id="zSetupH"><button class="zbtn" data-zone="setup" aria-expanded="false"><svg class="zchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Setup</span></button><span class="zinfo" id="zSetupI"></span></h2>
       <div class="card meta">
         <h2 class="ovh" id="ovH">Exam overview</h2>
         <label for="tTitle" id="tTitleL">Exam title</label>
@@ -559,25 +675,45 @@ textarea.grow{resize:none;overflow:hidden;line-height:1.5;white-space:pre-wrap;o
           <div class="two"><label>Due date<input type="date" id="tDue"></label></div>
           <label>Materials (one per line)<textarea id="tMat" rows="3"></textarea></label>
         </div>
-        <details class="glossbox rubbox" id="rubBox" hidden open><summary>Rubric <span class="sub" id="rubCount" style="margin:0"></span></summary><div id="rubEd"></div></details>
+        <details class="glossbox rubbox" id="rubBox" hidden><summary>Rubric <span class="sub" id="rubCount" style="margin:0"></span></summary><div id="rubEd"></div></details>
         <fieldset class="modef" id="modeF"><legend>How students use it</legend>
           <label class="chk"><input type="radio" name="tMode" value="test"> <span id="modeT">Test: students turn in a file. They never see answers or a score.</span></label>
           <label class="chk"><input type="radio" name="tMode" value="practice"> <span id="modeP">Practice: students check their own answers at the end.</span></label>
         </fieldset>
         <p class="sum" id="sum"></p>
         <p class="note" id="sampleNote" hidden>Sample test to try things out. Edit it, or choose New test.</p>
-      </div>
+        <!-- WHY (layout v3): the exam type checkboxes and the forms sit in the overview box. Both follow the form being edited. -->
+        <div id="metaSetup"><!-- (word bank zone) OLD: <div id="glossArea"></div> was here, in Setup --><!-- WHY (new): the word bank's words. (restyle) OLD: exam types and the forms were here too; they moved to Forms and options --></div>
+      </div></section>
       <!-- WHY (new): exam setup, top to bottom as in the mockup. Each box is drawn by renderSetup(); an options box only
            shows when its exam type is checked. -->
       <!-- WHY (diagram v3): versions moved to the top, right under the overview; every box starts closed (OLD: each had "open"). -->
-      <div id="examSetup">
-        <section class="card verbar" id="verBar" aria-labelledby="verH"></section>
-        <details class="optbox" id="outF"><summary><span class="optt">Exam types</span><span class="sub" style="margin:0">Check all that apply</span><span class="sub edfor" style="margin:0"></span></summary><div class="optin" id="typesBox"></div></details>
-        <details class="optbox" id="paperBox"><summary><span class="optt">Paper exam options</span><span class="sub edfor" style="margin:0"></span></summary><div class="optin" id="paperOpts"></div></details>
-        <details class="optbox" id="digBox"><summary><span class="optt">Digital exam options</span><span class="sub edfor" style="margin:0"></span></summary><div class="optin" id="digOpts"></div></details>
-        <details class="optbox" id="accBox"><summary><span class="optt">Additional accommodations</span><span class="sub edfor" style="margin:0"></span></summary><div class="optin" id="accOpts"></div></details>
-      </div>
-      <div id="list"></div>
+      <!-- WHY (new): the word bank is its own zone, between Setup and Forms and options (OLD: it came after Forms and options) -->
+      <section class="zone" data-zone="wb" aria-labelledby="zWBH"><h2 class="zh" id="zWBH"><button class="zbtn" data-zone="wb" aria-expanded="false"><svg class="zchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Word bank</span></button><span class="zinfo" id="glossCount"></span><span class="zinfo" id="wbOff"></span></h2><div id="glossArea" class="card zcard"></div></section>
+      <section class="zone" data-zone="forms" aria-labelledby="zFormsH"><h2 class="zh" id="zFormsH"><button class="zbtn" data-zone="forms" aria-expanded="false"><svg class="zchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Forms and options</span></button><span class="zinfo" id="zFormsI"></span></h2>
+      <div id="examSetup" class="card zcard">
+        <section class="verbar" id="verBar" aria-labelledby="verH"></section><div id="typesRow"></div><!-- WHY (restyle): pick a form, then its exam types and options -->
+        <!-- WHY (layout v3): one row of tabs, and only one options menu open at a time, with a Close button.
+             OLD: four fold-open boxes (Exam types, Paper exam options, Digital exam options, Additional accommodations). -->
+        <div class="opttabs" role="group" aria-label="Options">
+          <button class="otab" data-otab="opts" aria-expanded="false" aria-controls="optP">Options</button>
+          <button class="otab" data-otab="paper" aria-expanded="false" aria-controls="optP">Paper exam</button>
+          <button class="otab" data-otab="dig" aria-expanded="false" aria-controls="optP">Digital exam</button>
+          <button class="otab" data-otab="acc" aria-expanded="false" aria-controls="optP">Additional accommodations</button>
+        </div>
+        <section class="card optpanel" id="optP" hidden aria-labelledby="optPH">
+          <div class="seth"><h2 id="optPH" tabindex="-1"></h2><span class="sub edfor" style="margin:0"></span></div>
+          <div class="optin" id="typesBox" data-pane="opts"></div>
+          <div class="optin" id="paperOpts" data-pane="paper"></div>
+          <div class="optin" id="digOpts" data-pane="dig"></div>
+          <div class="optin" id="accOpts" data-pane="acc"></div>
+          <button class="btn ghost bclose" data-otab="close">Close</button>
+        </section>
+      </div></section>
+      <section class="zone" data-zone="q" aria-labelledby="zQH"><h2 class="zh" id="zQH"><button class="zbtn" data-zone="q" aria-expanded="false"><svg class="zchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Questions</span></button><span class="zinfo" id="zQI"></span></h2>
+      <div id="list"></div></section>
+      <!-- WHY (new): the recycle bin, last, closed at first -->
+      <section class="zone" data-zone="bin" aria-labelledby="zBinH"><h2 class="zh" id="zBinH"><button class="zbtn" data-zone="bin" aria-expanded="false"><svg class="zchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><span>Recycle bin</span></button><span class="zinfo" id="binI"></span></h2><div id="binArea" class="card zcard"></div></section>
       <!-- Worksheets and projects keep the dropdown add bar. Exams add questions inside each section instead. -->
       <div class="addbar" id="addBar">
         <label><span id="addH">Add a question</span><select id="addSel"></select></label>
@@ -23708,6 +23844,7 @@ v
 <script id="tbMain">
 {
 /* Test Builder — MIT License. Copyright (c) 2026 Steven Calaway */
+const APPNAME='Educational Resources Tool';/* WHY (new): the app's name in one place. The <title> and #brandT at the top of the file also say it. OLD name: Test Builder */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10);
@@ -23874,7 +24011,7 @@ function deriveTest(t,v,out,medium){medium=medium==='paper'?'paper':'digital';co
   /* OLD: if(c.out==='study'||(c.out==='exam'&&medium==='digital'&&a.studyD)){
      WHY: the printed exam carries it too for "Include study guide: Paper"; each section's part prints after its questions. */
   if(c.out==='study'||(c.out==='exam'&&((medium==='digital'&&a.studyD)||(medium==='paper'&&a.studyP)))){c.sguide=sgFor(t,vid);if(c.out==='exam')c.sgWords=(t.glossary||[]).filter(g=>g.t.trim())}/* sgWords: the study guide's word bank inside the exam, even when the exam's own word bank is off */
-  c.items.forEach(i=>{delete i.sg});delete c.pracs;
+  c.items.forEach(i=>{delete i.sg});delete c.pracs;delete c.bin;/* (new) the recycle bin holds deleted questions with their answers, so never in a student copy */
   if(c.out==='study'){c.items=[];c.instructions=''}/* (new) and no test directions.  WHY (new): the study guide shows concepts only, so its copy carries no questions or answer keys at all */
   /* OLD: const wb=medium==='paper'?a.glossP:a.gloss;  WHY (new): the study guide always has the word bank, with definitions */
   const wb=c.out==='study'||(medium==='paper'?a.glossP:a.gloss);a.gloss=wb;if(!wb)c.glossary=[];delete c.glossOn;
@@ -23894,7 +24031,7 @@ function sgFor(t,vid){const G=[],v=(t.versions||[]).find(x=>x.id===vid),out=new 
 const sgHas=t=>!!(t&&t.sguide&&t.sguide.length);
 function normTr(o){const out={};if(!o||typeof o!=='object')return out;for(const [lg,m] of Object.entries(o)){if(!/^[a-z]{2,3}(-[A-Za-z]{2,4})?$/.test(lg)||!m||typeof m!=='object')continue;out[lg]={};for(const [k,v] of Object.entries(m)){if(v&&typeof v==='object'&&typeof v.t==='string')out[lg][k]={t:v.t,en:String(v.en||'')}}}return out}
 function normalize(t){
-  if(!t||typeof t!=='object'||!Array.isArray(t.items))throw new Error('This file is not a test from Test Builder.');
+  if(!t||typeof t!=='object'||!Array.isArray(t.items))throw new Error('This file is not a file from '+APPNAME+'.');
   /* WHY: added keys:normKeys(t.keys) so the lock/unlock keys survive opening and saving. OLD started: const out={format:'test-builder',version:1,vid:... */
   /* WHY (layout v2): the standard version's settings all live in acc now. Older files kept talk to type, translation,
      word bank and "mix up" in separate fields; carry those over when acc doesn't have them yet. */
@@ -23913,7 +24050,7 @@ function normalize(t){
   const out={format:'test-builder',version:1,keys:normKeys(t.keys),vid:String(t.vid||''),vname:String(t.vname||''),acc:normAcc(la),versions:(Array.isArray(t.versions)?t.versions:[]).map(v=>({id:String(v&&v.id||uid()),name:String(v&&v.name||'Version'),desc:String(v&&v.desc||''),excl:(Array.isArray(v&&v.excl)?v.excl:[]).map(String),acc:normAcc(Object.assign({},stdTy,v&&v.acc))})/* OLD: acc:normAcc(v&&v.acc)  WHY: a version without its own exam types starts with Standard's */),
     ovr:typeof t.ovr==='string'?t.ovr:'',/* WHY (new): keep the teacher-code check in student copies */
     /* OLD (diagram v3): colors:normCol(...) for the whole test.  WHY: colors are per version now (acc.colors). */
-    subject:String(t.subject||''),media:{paper:!(t.media&&t.media.paper===false),digital:!(t.media&&t.media.digital===false)},pgrade:t.pgrade==='teacher'?'teacher':'self',alts:[],pracs:[],/* WHY (new): practice questions */tid:typeof t.tid==='string'&&t.tid?t.tid:'i'+fnv((t.items||[]).map(i=>i&&i.id).join(',')),kind:['worksheet','project'].includes(t.kind)?t.kind:'test',due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',materials:String(t.materials||''),rubric:normRub(t.rubric),outs:normOuts(t),seed:typeof t.seed==='string'?t.seed:'',shuffle:!!t.shuffle,mix:t.mix&&typeof t.mix==='object'?{c:!!t.mix.c,x:!!t.mix.x}:null,/* WHY (new): keep the mixing settings when a file is opened */glossOn:t.glossOn!=null?!!t.glossOn:Array.isArray(t.glossary)&&t.glossary.length>0,out:['exam','practice','study'].includes(t.out)?t.out:'',mode:t.mode==='practice'?'practice':t.mode==='study'?'study':'test',title:String(t.title||'Untitled'),instructions:String(t.instructions||''),dictation:t.dictation!==false,allowTr:t.allowTr!==false,tr:normTr(t.tr),keyIncluded:t.keyIncluded!==false,glossary:(Array.isArray(t.glossary)?t.glossary:[]).map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})),wpWords:String(t.wpWords||''),sgWords:Array.isArray(t.sgWords)?t.sgWords.map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})):undefined,sguide:Array.isArray(t.sguide)?t.sguide.map(g=>({h:String(g&&g.h||''),sid:String(g&&g.sid||''),list:(Array.isArray(g&&g.list)?g.list:[]).map(x=>({c:String(x&&x.c||''),k:String(x&&x.k||''),x:String(x&&x.x||''),w:String(x&&x.w||'')}))})).filter(g=>g.list.length):undefined/* WHY (new): a study guide built into a student copy *//* WHY (new): the teacher's own words for word prediction. Not secret: students see them as suggestions */,items:[]};
+    subject:String(t.subject||''),media:{paper:!(t.media&&t.media.paper===false),digital:!(t.media&&t.media.digital===false)},pgrade:t.pgrade==='teacher'?'teacher':'self',alts:[],pracs:[],/* WHY (new): practice questions */bin:Array.isArray(t.bin)?t.bin.filter(x=>x&&x.kind&&x.data&&x.id).slice(-50):[],/* WHY (new): the recycle bin (teacher copy only) */tid:typeof t.tid==='string'&&t.tid?t.tid:'i'+fnv((t.items||[]).map(i=>i&&i.id).join(',')),kind:['worksheet','project'].includes(t.kind)?t.kind:'test',due:/^\d{4}-\d{2}-\d{2}$/.test(t.due||'')?t.due:'',materials:String(t.materials||''),rubric:normRub(t.rubric),outs:normOuts(t),seed:typeof t.seed==='string'?t.seed:'',shuffle:!!t.shuffle,mix:t.mix&&typeof t.mix==='object'?{c:!!t.mix.c,x:!!t.mix.x}:null,/* WHY (new): keep the mixing settings when a file is opened */glossOn:t.glossOn!=null?!!t.glossOn:Array.isArray(t.glossary)&&t.glossary.length>0,out:['exam','practice','study'].includes(t.out)?t.out:'',mode:t.mode==='practice'?'practice':t.mode==='study'?'study':'test',title:String(t.title||'Untitled'),instructions:String(t.instructions||''),dictation:t.dictation!==false,allowTr:t.allowTr!==false,tr:normTr(t.tr),keyIncluded:t.keyIncluded!==false,glossary:(Array.isArray(t.glossary)?t.glossary:[]).map(g=>Object.assign({t:String(g&&g.t||''),d:String(g&&g.d||'')},g&&(g.src==='dict'||g.src==='ai')?{src:g.src}:{})),/* OLD: ...map(g=>({t,d}))  WHY (new): src marks a definition filled in from the dictionary or written by AI */wpWords:String(t.wpWords||''),sgWords:Array.isArray(t.sgWords)?t.sgWords.map(g=>({t:String(g&&g.t||''),d:String(g&&g.d||'')})):undefined,sguide:Array.isArray(t.sguide)?t.sguide.map(g=>({h:String(g&&g.h||''),sid:String(g&&g.sid||''),list:(Array.isArray(g&&g.list)?g.list:[]).map(x=>({c:String(x&&x.c||''),k:String(x&&x.k||''),x:String(x&&x.x||''),w:String(x&&x.w||'')}))})).filter(g=>g.list.length):undefined/* WHY (new): a study guide built into a student copy *//* WHY (new): the teacher's own words for word prediction. Not secret: students see them as suggestions */,items:[]};
   /* WHY: the per-question cleanup is now a function, so alternate questions (t.alts) get the same cleanup.
      OLD: for(const r of t.items){ if(!r||!TYPES[r.type])continue; const b=blank(r.type); ... out.items.push(b); } */
   const normItem=r=>{
@@ -24395,25 +24532,46 @@ function openTest(t,where){if(!t)return;libSave(test);test=t;editV='';BUILT=null
 const KNAME={test:['exam','exams'],worksheet:['worksheet','worksheets'],project:['project document','project documents']};
 function loaderHTML(where,kind){const L=libList().filter(x=>!kind||(x.kind||'test')===kind),nm=KNAME[kind]||['test','tests'],when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};
   return `<div class="ldbox" data-where="${where}"><div class="acts" style="margin:0 0 10px"><button class="btn" data-ld="file" style="width:auto">Open ${/^[aeiou]/.test(nm[0])?'an':'a'} ${nm[0]} file</button></div>
-  ${L.length?`<h3 class="vh3" style="margin-top:4px">Saved in this browser</h3><ul class="verlist ldlist">${L.map(x=>{const cur=test&&x.tid===test.tid;return `<li${cur?' class="cur"':''}><span><b>${esc(x.title)}</b><small>${esc([x.subject,x.n+' '+(x.kind==='project'?'part':'question')+(x.n===1?'':'s'),'saved '+when(x.saved)].filter(Boolean).join(' · '))}${cur?' · <b>open now</b>':''}</small></span>${cur?'':`<button class="small gbtn" data-ld="open" data-tid="${esc(x.tid)}">Load</button>`}<button class="small gbtn" data-ld="del" data-tid="${esc(x.tid)}" aria-label="Remove ${esc(x.title)} from saved ${nm[1]}">Remove</button></li>`}).join('')}</ul>
+  ${L.length?`<h3 class="vh3" style="margin-top:4px">Saved in this browser</h3><ul class="verlist ldlist">${L.map(x=>{const cur=test&&x.tid===test.tid;return `<li${cur?' class="cur"':''}><span><b>${esc(x.title)}</b><small>${esc([x.subject,x.n+' '+(x.kind==='project'?'part':'question')+(x.n===1?'':'s'),'saved '+when(x.saved)].filter(Boolean).join(' · '))}${cur?' · <b>open now</b>':''}</small></span><button class="small gbtn" data-ld="open" data-tid="${esc(x.tid)}">Open</button><button class="ib" data-ld="del" data-tid="${esc(x.tid)}" aria-label="Delete ${esc(x.title)}" title="Delete">${IC.del}</button></li>`}).join('')}</ul>
   <p class="sub">Saved ${nm[1]} stay in this browser only. Download test file gives you a teacher copy file you can keep and open on any computer.</p>`:`<p class="sub">No saved ${nm[1]} yet. ${nm[1][0].toUpperCase()+nm[1].slice(1)} you work on are saved here automatically.</p>`}</div>`}
 function refreshLoaders(){const lp=$('#loadIn');if(lp&&!$('#loadP').hidden)lp.innerHTML=loaderHTML('build',test.kind);if(!$('#grade').hidden&&G.load)renderGrade();if(!$('#home').hidden)renderHome()}
 function hideLoaders(){const p=$('#loadP');if(p){p.hidden=true;$('#loadBtn').setAttribute('aria-expanded','false')}G.load=false}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ld]');if(!b)return;const box=b.closest('[data-where]'),where=box?box.dataset.where:'build';
   if(b.dataset.ld==='file'){openFor=where;$('#fileIn').click();return}
+  if(b.dataset.ld==='open'&&test&&b.dataset.tid===test.tid){hideLoaders();if(where==='grade')renderGrade();else showTab('build');return}/* WHY (new): Open works on the one already open, too. It just goes to it. */
   if(b.dataset.ld==='open'){const t=libGet(b.dataset.tid);if(!t){toast("That saved test couldn't be opened.");return}openTest(t,where);return}
-  if(b.dataset.ld==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to remove';return}libDel(b.dataset.tid);refreshLoaders();say('Removed from saved tests.')}});
+  /* OLD: if(b.dataset.ld==='del'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to remove';return}libDel(b.dataset.tid);refreshLoaders();say('Removed from saved tests.')}
+     WHY: the trash can turns its row into "Are you sure?" with Yes and No. */
+  const tid=b.dataset.tid,li=b.closest('li');
+  if(b.dataset.ld==='del'){const nm=li.querySelector('b').textContent;li.dataset.html=li.innerHTML;li.innerHTML=`<div class="ldsure" role="group" aria-label="Delete ${esc(nm)}?"><b>Are you sure? This deletes ${esc(nm)} from this browser.</b><button class="small gbtn" data-ld="yes" data-tid="${esc(tid)}">Yes, delete it</button><button class="small gbtn" data-ld="no" data-tid="${esc(tid)}">No, keep it</button></div>`;li.querySelector('[data-ld=no]').focus();return}
+  if(b.dataset.ld==='no'){li.innerHTML=li.dataset.html;const t=li.querySelector('[data-ld=del]');t&&t.focus();return}
+  if(b.dataset.ld==='yes'){libDel(tid);
+    /* the one that's open: put the sample in its place, or it would save itself again with the next edit */
+    if(test&&tid===test.tid){clearTimeout(saveT);saveT=null;store.del('tb-draft');test=Object.assign(normalize(sample()),{sample:true});editV='';BUILT=null;builtState='';renderBuilt();hideLoaders();if(where!=='build'||$('#home').hidden)showTab('home')}
+    refreshLoaders();say('Deleted.')}});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const s=e.target.closest&&e.target.closest('.ldsure');if(s){const n=s.querySelector('[data-ld=no]');n&&n.click();e.preventDefault()}});
 
 let test=null;
 try{const d=store.get('tb-draft');test=d?normalize(d):Object.assign(normalize(sample()),{sample:true});if(d&&d.sample)test.sample=true}catch(e){test=Object.assign(normalize(sample()),{sample:true})}
 const byId=(id,t=test)=>t.items.find(i=>i.id===id)||(t.alts||[]).find(i=>i.id===id)||(t.pracs||[]).find(i=>i.id===id);/* OLD (before practice questions): ...||(t.alts||[]).find(i=>i.id===id); *//* OLD: ...t.items.find(i=>i.id===id);  WHY: also find alternate questions */
 let saveT;
-function saveDraft(){clearTimeout(saveT);saveT=setTimeout(()=>keepDraft(),300);summary();ensureKeys();ensureSeed();staleBuilt()}
+/* WHY (new): undo and redo for the builder. Every change saves a copy of the test from before it (up to 40).
+   Typing in a box counts as one step until you pause. Ctrl+Z / Ctrl+Y outside a text box; inside one, the box's own undo. */
+var UNDO={tid:null,last:'',stack:[],redo:[],busy:false,tm:0};
+function undoTrack(){if(!test||UNDO.tid!==test.tid)return;const ae=document.activeElement,typing=!!ae&&ae.matches&&ae.matches('input[type=text],input:not([type]),input[type=number],textarea');
+  if(!UNDO.busy){const cur=JSON.stringify(test);if(cur===UNDO.last)return;UNDO.stack.push(UNDO.last);if(UNDO.stack.length>40)UNDO.stack.shift();UNDO.redo=[];if(!typing){UNDO.last=cur;return}UNDO.busy=true}
+  clearTimeout(UNDO.tm);UNDO.tm=setTimeout(()=>{UNDO.busy=false;UNDO.last=JSON.stringify(test)},800)}
+function doUndo(redo){if(!test||UNDO.tid!==test.tid)return;if(UNDO.busy){clearTimeout(UNDO.tm);UNDO.busy=false;UNDO.last=JSON.stringify(test)}
+  const from=redo?UNDO.redo:UNDO.stack,to=redo?UNDO.stack:UNDO.redo;if(!from.length){toast(redo?'Nothing to redo.':'Nothing to undo.');return}
+  const keep={keys:test.keys,seed:test.seed};to.push(JSON.stringify(test));test=JSON.parse(from.pop());if(keep.keys)test.keys=keep.keys;if(keep.seed)test.seed=keep.seed;/* never roll back the unlock keys or the mixing seed */UNDO.last=JSON.stringify(test);LASTT=test;clearTimeout(saveT);keepDraft();staleBuilt();renderBuild();toast(redo?'Redone.':'Undone. Ctrl+Y puts it back.');say(redo?'Redone.':'Undone.')}
+document.addEventListener('keydown',e=>{if($('#build').hidden||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=(e.key||'').toLowerCase();if(k!=='z'&&k!=='y')return;
+  if(e.target.closest&&e.target.closest('input:not([type=checkbox]):not([type=radio]),textarea,select,[contenteditable]'))return;e.preventDefault();doUndo(k==='y'||e.shiftKey)});
+function saveDraft(){clearTimeout(saveT);saveT=setTimeout(()=>keepDraft(),300);undoTrack();/* (new) */summary();ensureKeys();ensureSeed();staleBuilt()}
 /* OLD (last edit): ...ensureKeys();ensureSeed()}   WHY: any change hides the Build results until you build again */
 /* OLD (last edit): ...summary();ensureKeys()}   WHY: also make the mixing seed for tests that don't have one */
 /* OLD: function saveDraft(){clearTimeout(saveT);saveT=setTimeout(()=>store.set('tb-draft',test),300);summary()}
    WHY: any edit is a chance to make keys for a test that doesn't have them yet (new tests, older files). */
-function summary(){
+function summary(){{const zi=$('#zSetupI');if(zi)zi.textContent=test.title||''}
   const qs=test.items.filter(i=>i.type!=='passage');
   const pts=qs.reduce((s,i)=>s+(+i.points||0),0);
   $('#sum').textContent=`${qs.length} question${qs.length===1?'':'s'} · ${pts} point${pts===1?'':'s'}`;
@@ -24441,8 +24599,9 @@ function cardBody(it){
   let b='';
   if(t==='passage'&&it.sec){
     b+=`<label>Section title<input type="text" data-f="title" value="${esc(it.title)}"></label><label>Section instructions <span class="sub" style="display:inline;margin:0">(printed on the test)</span><textarea rows="2" data-f="prompt" placeholder="For example: Choose the best answer for each question.">${esc(it.prompt)}</textarea></label>
-    <label class="chk"><input type="checkbox" data-act="same" ${it.same?'checked':''}> All questions in this section are the same type</label>
-    ${it.same?`<label style="margin-top:6px">Question type for this section<select data-act="stype" style="max-width:340px">${Object.entries(TYPES).filter(([k,v])=>k!=='passage'&&(test.kind==='project'||!v.proj)).map(([k,v])=>`<option value="${k}" ${it.stype===k?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`:''}`+imgBlock(it);
+    <label>Question type for this section<select data-act="stype" style="max-width:340px"><option value="" ${it.same?'':'selected'}>Mixed question types</option>${Object.entries(TYPES).filter(([k,v])=>k!=='passage'&&(test.kind==='project'||!v.proj)).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([k,v])=>`<option value="${k}" ${it.same&&it.stype===k?'selected':''}>${esc(v.name)}</option>`).join('')}</select></label>`+imgBlock(it);
+    /* OLD: a checkbox "All questions in this section are the same type", and only when checked, the type dropdown.
+       WHY: one dropdown is one step. "Mixed question types" is the old unchecked box. */
   }else if(t==='passage'){
     b+=`<label>Heading (optional)<input type="text" data-f="title" value="${esc(it.title)}"></label><label>Text<textarea rows="4" data-f="prompt">${esc(it.prompt)}</textarea></label>`+imgBlock(it);
   }else{
@@ -24501,9 +24660,39 @@ function qBody(it,b){
    WHY: this block replaces the old "Accommodations and options" box, the version editor page and the old exam-type
    checkboxes. The previous code is in git history (commit c669b90). Unchanged pieces kept as they were: the word list
    editor, form letters, the rubric editor and the worksheet/project add bar. */
+/* WHY (new): quicker ways to fill the word bank. Type words separated by commas (each gets an empty definition box),
+   add the terms and matches from matching questions, or copy another saved test's words. Words already in the list
+   are skipped. A typed word that is a matching question's term gets that match as its definition. */
+function wbToolsHTML(){const other=libList().filter(x=>x.tid!==test.tid);
+  return `<div class="wbtools"><label class="wbadd">Add words <span class="sub" style="display:inline;margin:0">separated by commas</span><textarea id="wbAdd" rows="2" placeholder="Evolution, Adaptation, Natural selection"></textarea></label>
+  <div class="wbbtns"><button class="small" data-gl="bulk">Add these words</button><button class="small" data-gl="match">Add words from matching questions</button><button class="small" data-gl="dict" title="Fills in words that have no definition yet. Only the words are sent to the dictionary.">Fill in missing definitions</button>${'LanguageModel' in self?`<label class="chk wbai"><input type="checkbox" data-gl="ai" ${store.get('tb-wbai')?'checked':''}> Use AI to write definitions</label>`:''}${other.length?`<select data-gl="copy" aria-label="Copy words from another test"><option value="">Copy words from another test…</option>${other.map(x=>`<option value="${esc(x.tid)}">${esc(x.title)}</option>`).join('')}</select>`:''}</div></div>`}
+function wbMerge(list,what){const have=new Set(test.glossary.map(g=>normT(g.t))),fromM=new Map(),start=test.glossary.length;let skip=0;
+  for(const it of test.items.concat(test.alts||[]))if(it.type==='match')it.pairs.forEach(p=>{if(p.l.trim()&&p.r.trim()&&!fromM.has(normT(p.l)))fromM.set(normT(p.l),p.r.trim())});
+  for(const g of list){const t=String(g.t||'').trim();if(!t)continue;if(have.has(normT(t))){skip++;continue}have.add(normT(t));test.glossary.push({t,d:String(g.d||'').trim()||fromM.get(normT(t))||''})}
+  const k=test.glossary.length-start;if(k){test.sample=false;saveDraft()}renderGloss();
+  const msg=(k?`Added ${k} word${k===1?'':'s'}${what?' '+what:''}.`:'No new words to add.')+(skip?` ${skip} ${skip===1?'was':'were'} already in the word bank.`:'');toast(msg);say(msg);
+  if(k){const box=$('#glossEd').querySelectorAll('[data-gl=d]')[start];box&&box.focus()}return k}
+/* WHY (new): fills in empty definitions. Definitions you wrote are never changed; words it can't find stay empty.
+   - With "Use AI to write definitions" checked, and Chrome's built-in AI on this computer: a short definition for the
+     test's subject, written on this computer (nothing is sent). A word the AI can't do goes to the dictionary.
+   - Otherwise: the Free Dictionary (dictionaryapi.dev), no account. Only the words are sent. It takes the first
+     definition, preferring a noun. "Deoxyribonucleic acid (DNA)" is looked up without the part in parentheses. */
+async function wbAI(btn){try{if(!('LanguageModel' in self))return null;const av=await LanguageModel.availability();if(av==='unavailable')return null;
+  const subj=(test.subject||'').trim()||'school';return await LanguageModel.create({initialPrompts:[{role:'system',content:`You write word bank definitions for students. Subject: ${subj}. For each word, write one plain sentence of 20 words or fewer, using the meaning that fits this subject, at a reading level that fits the students. Do not use the word itself in the definition. Reply with only the definition.`}],monitor(m){m.addEventListener('downloadprogress',e=>{if(btn)btn.textContent='Downloading the AI: '+Math.round(e.loaded*100)+'%'})}})}catch(e){return null}}
+async function wbDictOne(w){const r=await fetch('https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(w.toLowerCase()));if(!r.ok)return '';
+  const j=await r.json(),ms=(j||[]).flatMap(e=>e.meanings||[]),m=ms.find(x=>x.partOfSpeech==='noun')||ms[0];return (m&&m.definitions&&m.definitions[0]&&m.definitions[0].definition)||''}
+async function wbDict(btn){const todo=test.glossary.filter(g=>g.t.trim()&&!g.d.trim());if(!todo.length){toast('Every word already has a definition.');return}
+  const orig=btn.textContent;btn.disabled=true;let got=0,miss=[],k=0,net=false;
+  const wantAI=!!store.get('tb-wbai');if(wantAI)btn.textContent='Getting the AI ready…';const ai=wantAI?await wbAI(btn):null;
+  for(const g of todo){btn.textContent=`${ai?'Writing':'Looking up'} ${++k} of ${todo.length}…`;const w=g.t.replace(/\([^)]*\)/g,'').trim();let d='',src='dict';
+    if(ai){try{const s2=ai.clone?await ai.clone():ai;d=String(await s2.prompt(g.t)||'').trim().replace(/^["']|["']$/g,'');if(d)src='ai';if(s2!==ai&&s2.destroy)s2.destroy()}catch(e){d=''}}
+    if(!d){try{d=await wbDictOne(w)}catch(e){net=true;if(!ai)break}}
+    if(d&&!g.d.trim()){g.d=d;g.src=src;got++}else if(!d)miss.push(g.t)}
+  if(ai&&ai.destroy)ai.destroy();btn.disabled=false;btn.textContent=orig;if(got){test.sample=false;saveDraft()}renderGloss();
+  const msg=(net&&!got?"Couldn't reach the dictionary. Check the internet connection and try again.":`Filled in ${got} definition${got===1?'':'s'}.`+(miss.length?` Not found: ${miss.join(', ')}.`:''))+(wantAI&&!ai?" The AI isn't available on this computer, so the dictionary was used.":'');toast(msg);say(msg)}
 function renderGloss(){const ed=$('#glossEd');if(!ed)return;/* OLD started: const g=test.glossary;$('#glossCount')...  WHY: the word list only exists while a word bank is on */
   const g=test.glossary,gc=$('#glossCount');if(gc)gc.textContent=g.length?`(${g.length} word${g.length===1?'':'s'})`:'';
-  ed.innerHTML=`<div class="colh"><span>Word</span><span>Definition</span></div><div class="rows">${g.map((x,i)=>`<div class="mrowb"><input type="text" data-gl="t" data-i="${i}" value="${esc(x.t)}" aria-label="Word ${i+1}"><input type="text" data-gl="d" data-i="${i}" value="${esc(x.d)}" aria-label="Definition of word ${i+1}"><button class="ib" data-gl="del" data-i="${i}" aria-label="Remove word ${i+1}">${IC.x}</button></div>`).join('')}</div><button class="small" data-gl="add">Add a word</button>`;
+  ed.innerHTML=`<div class="colh"><span>Word</span><span>Definition</span></div><div class="rows">${g.map((x,i)=>`<div class="mrowb"><input type="text" data-gl="t" data-i="${i}" value="${esc(x.t)}" aria-label="Word ${i+1}"><span class="wbdef"><input type="text" data-gl="d" data-i="${i}" value="${esc(x.d)}" aria-label="Definition of word ${i+1}"${x.src?` aria-describedby="wbs${i}"`:''}>${x.src?`<small class="wbsrc" id="wbs${i}">${x.src==='ai'?'Written by AI':'From dictionary'}</small>`:''}</span><button class="ib" data-gl="del" data-i="${i}" aria-label="Remove word ${i+1}">${IC.x}</button></div>`).join('')}</div><button class="small" data-gl="add">Add a word</button>`;
 }
 /* Printed student copies say "Form A", "Form B"... instead of the version name. Standard is Form A. Empty when there are no extra versions. */
 const formNo=vid=>{const vs=test.versions||[];if(!vs.length)return '';if(!vid||vid==='std')return 'A';const i=vs.findIndex(v=>v.id===vid);return i<0?'':L(i+1)};
@@ -24538,21 +24727,28 @@ const trLangsHint=()=>{const ls=Object.keys(test.tr||{}).filter(l=>Object.keys(t
 /* WHY (multi-builder): same box for every builder. "nm" is exam / worksheet / project. Worksheets get a grading choice
    (self-checked or teacher graded, which replaces the old "How students use it" buttons). Practice test and study guide
    are exam-only. OLD: exam wording only. */
-function renderTypes(){const a=curAcc(),m={paper:a.paper,digital:a.digital},o={practice:a.practice,study:a.study},k=test.kind,nm=k==='test'?'exam':k==='worksheet'?'worksheet':'project';
+/* OLD (layout v2): renderTypes drew everything into the Exam types box: paper and digital (with descriptions),
+   worksheet grading, practice test and its grading, study guide, a warning and the color scheme. See git (714d395).
+   WHY (layout v3): the four checkboxes go in the overview box. Grading choices and the color scheme go in the Options tab. */
+function renderTypes(){const a=curAcc(),k=test.kind,nm=k==='test'?'exam':k==='worksheet'?'worksheet':'project',Nm=nm[0].toUpperCase()+nm.slice(1),v=curV();
+  const box=(key,lab,tip)=>`<label class="tybox" title="${esc(tip)}"><input type="checkbox" data-ty="${key}" ${a[key]?'checked':''}> ${lab}</label>`;
+  $('#typesRow').innerHTML=`<p class="tyh"><b>${Nm} types</b>${(test.versions||[]).length?` <span class="sub" style="margin:0">for ${esc(vLabel(v))}</span>`:''}</p><div class="tyrow">${box('paper','Paper '+nm,'Printed copies'+(k==='project'?'':', answer keys')+' and, if you want, large print and braille.')}${box('digital','Digital '+nm,'Students work online or on this computer. Turned-in work is locked so only you can open it.')}${k==='test'?box('practice','Practice test','A practice copy, with its own practice questions where you wrote them.')+box('study','Study guide','The concepts to study and the word bank. No questions or answers.'):''}</div>${a.paper||a.digital?'':`<p class="warn" role="status">Check Paper ${nm} or Digital ${nm} so there is something to build.</p>`}`;
   const pgSeg=(lab,s,t2,dis)=>`<span class="seg2" role="radiogroup" aria-label="${lab}"><label><input type="radio" name="o_pg" data-pg="self" ${a.pgrade!=='teacher'?'checked':''} ${dis?'disabled':''}><span>${s}</span></label><label><input type="radio" name="o_pg" data-pg="teacher" ${a.pgrade==='teacher'?'checked':''} ${dis?'disabled':''}><span>${t2}</span></label></span>`;
-  $('#typesBox').innerHTML=`<div class="trow"><label class="chk"><input type="checkbox" data-ty="paper" ${m.paper?'checked':''}> <b>Paper ${nm}</b></label><span class="sub">Printed copies${k==='project'?'':', answer keys'} and, if you want, large print and braille.</span></div>
-  <div class="trow"><label class="chk"><input type="checkbox" data-ty="digital" ${m.digital?'checked':''}> <b>Digital ${nm}</b></label><span class="sub">Students work online or on this computer. Turned-in work is locked so only you can open it.</span></div>
-  ${k==='worksheet'?`<div class="trow"><span class="olab"><b>Grading</b><small style="display:block;font-weight:400;color:var(--muted);font-size:13px">Self-checked: students see what they got right when they turn it in. Written answers still come to you.</small></span>${pgSeg('Worksheet grading','Self-checked','Teacher graded',false)}</div>`:''}
-  ${k!=='test'?'':`<div class="trow"><label class="chk"><input type="checkbox" data-ty="practice" ${o.practice?'checked':''}> <b>Practice test</b></label><span class="seg2" role="radiogroup" aria-label="Practice test is graded by"><label><input type="radio" name="o_pg" data-pg="self" ${a.pgrade!=='teacher'?'checked':''} ${o.practice?'':'disabled'}><span>Self graded</span></label><label><input type="radio" name="o_pg" data-pg="teacher" ${a.pgrade==='teacher'?'checked':''} ${o.practice?'':'disabled'}><span>Teacher graded</span></label></span></div>
-  <div class="trow"><label class="chk"><input type="checkbox" data-ty="study" ${o.study?'checked':''}> <b>Study guide</b></label><span class="sub">The concepts to study, from the Study guide tab under each question, plus the word bank with definitions. No questions or answers.</span><!-- OLD: Each question has a Show answer button. The printed copy has the answers filled in. WHY: the study guide is concepts now --></div>`}
-  ${m.paper||m.digital?'':`<p class="warn" role="status">Check Paper ${nm} or Digital ${nm} so there is something to build.</p>`}
-  ${orow('Color scheme',colCtl('colors',a.colors,true),'Main, secondary and text colors, used on paper and online. Paper: title, section headings and question numbers. Online: buttons and answer boxes. Students who pick dark or high-contrast colors keep their own.')}`}
-  /* WHY (diagram v3): one color scheme row here, for the whole test. OLD: separate color rows in Paper and Digital options. */
+  $('#typesBox').innerHTML=(k==='worksheet'?orow('Grading',pgSeg('Worksheet grading','Self-checked','Teacher graded',false),'Self-checked: students see what they got right when they turn it in. Written answers still come to you.'):'')+
+    (k==='test'?orow('Practice test is graded by',pgSeg('Practice test is graded by','Self graded','Teacher graded',!a.practice),a.practice?'':'Check Practice test above to use this.'):'')+
+    orow('Color scheme',colCtl('colors',a.colors,true),'Main, secondary and text colors, used on paper and online. Paper: title, section headings and question numbers. Online: buttons and answer boxes. Students who pick dark or high-contrast colors keep their own.')}
+/* (layout v2 comment kept) WHY (diagram v3): one color scheme row here, for the whole test. OLD: separate color rows in Paper and Digital options. */
 
 /* ----- paper, digital and accommodation options (for the version being edited) ----- */
+var OTAB='';/* WHY (layout v3): the options tab that's open: opts, paper, dig, acc, or '' for none */
 function renderOpts(){const a=curAcc(),v=curV(),ed=(test.versions||[]).length?'Editing '+vLabel(v):'';
-  document.querySelectorAll('#examSetup .edfor').forEach(x=>{x.textContent=ed});
-  $('#paperBox').hidden=!a.paper;$('#digBox').hidden=!a.digital;/* OLD: test.media.paper / test.media.digital */
+  document.querySelectorAll('#examSetup .edfor').forEach(x=>{x.textContent=ed?'For '+vLabel(v):''});/* OLD: x.textContent=ed */
+  /* OLD: $('#paperBox').hidden=!a.paper;$('#digBox').hidden=!a.digital;
+     WHY (layout v3): the Paper and Digital tabs hide when that type is off. One tab's menu shows at a time (OTAB). */
+  {const k=test.kind,nm=k==='test'?'exam':k==='worksheet'?'worksheet':'project',lab={opts:'Options',paper:'Paper '+nm,dig:'Digital '+nm,acc:'Additional accommodations'},on={opts:1,paper:a.paper,dig:a.digital,acc:1};
+   if(OTAB&&!on[OTAB])OTAB='';
+   document.querySelectorAll('#examSetup .otab').forEach(b=>{const t=b.dataset.otab;b.textContent=lab[t];b.hidden=!on[t];b.setAttribute('aria-expanded',OTAB===t)});
+   $('#optP').hidden=!OTAB;if(OTAB)$('#optPH').textContent=lab[OTAB];document.querySelectorAll('#optP [data-pane]').forEach(p=>{p.hidden=p.dataset.pane!==OTAB})}
   $('#paperOpts').innerHTML=orow('Generate large print version',yn('largePrint',a,'On','Off','Generate large print version'),'Adds an 18 pt copy with a large-print layout.')+
     orow('Generate braille test',yn('braille',a,'On','Off','Generate braille test'),'A braille-ready file for your transcriber. Open it in BrailleBlaster (free from the American Printing House for the Blind) to make UEB braille.')+
     (a.digital?'':orow('Randomize answers',yn('dShuf',a,'Randomize','Keep my order','Randomize answers'),'Each form gets its own order. "All of the above" stays last.'));
@@ -24564,40 +24760,48 @@ function renderOpts(){const a=curAcc(),v=curV(),ed=(test.versions||[]).length?'E
     orow('Word prediction',yn('wpred',a,'On','Off','Word prediction'),"Suggests words as students type written and short answers. This test's own words come first. Never uses words from the answer key.")+/* WHY (new): word prediction, per version */
     (a.wpred?`<div style="padding:0 0 10px"><h3 class="vh3"><label for="wpWordsEd">Extra words for word prediction</label></h3><p class="sub" style="margin:6px 0 10px">Words you want students to see as suggestions, such as names and vocabulary that aren't in the questions. Separate them with spaces, commas or new lines. One list for every version. Students can see these, so don't add answers.</p><textarea id="wpWordsEd" data-wpw="1" rows="3" placeholder="Pangaea, photosynthesis, Wegener">${esc(test.wpWords||'')}</textarea></div>`:'')+/* WHY (new): the teacher's own word list. Kept apart from the word bank (glossary), which has definitions */
     orow('Allow text to speech',yn('tts',a,'Allow','Off','Allow text to speech'),'Read aloud buttons on every question.')+
+    (a.tts?orow('Read each question on open',yn('autoRead',a,'On','Off','Read each question on open'),'Reads each question aloud when the student gets to it.'):'')+/* WHY: moved here from Additional accommodations */
+    (()=>{const gs=a.guideAllow?(a.guide?'on':'allow'):'off';return orow('Reading guide',`<select data-o="guideSel" aria-label="Reading guide" style="width:auto"><option value="allow" ${gs==='allow'?'selected':''}>Allow</option><option value="on" ${gs==='on'?'selected':''}>Allow, and turn it on at the start</option><option value="off" ${gs==='off'?'selected':''}>Off</option></select>`,'A band that helps students keep their place.')})()+/* WHY: moved here from Additional accommodations */
     orow('Allow language translation',yn('translation',a,'Allow','Off','Allow language translation')+(a.translation?`<select data-o="trLang" aria-label="Language the test starts in" style="width:auto;max-width:100%"><option value="">Starts in English</option>${own.map(l=>`<option value="${l}" ${a.trLang===l?'selected':''}>Starts with ${esc(langName(l))} (checked by you)</option>`).join('')}${CHROME_LANGS.filter(l=>!own.includes(l)).map(l=>`<option value="${l}" ${a.trLang===l?'selected':''}>Starts with ${esc(langName(l))} (automatic)</option>`).join('')}</select><button class="small" type="button" data-x="tr">Add or check translations</button>`:''),'Turn off for language tests. '+trLangsHint())+
     orow('Randomize answers',yn('dShuf',a,'Randomize','Keep my order','Randomize answers'),'Online and on paper. Each form gets its own order, and grading puts answers back in your order.')+
     orow('Default text size',`<select data-o="size" aria-label="Digital text size" style="width:auto">${[['','Regular (students can change it)'],['1.15','Large'],['1.4','Larger'],['1.75','Largest']].map(([x,n])=>`<option value="${x}" ${a.size===x?'selected':''}>${n}</option>`).join('')}</select>`)+
     '';/* OLD: orow('Color scheme',colCtl('dColor',...))  WHY: moved to Exam types as one scheme */
-  const gs=a.guideAllow?(a.guide?'on':'allow'):'off';
-  $('#accOpts').innerHTML=orow('Reading guide',`<select data-o="guideSel" aria-label="Reading guide" style="width:auto"><option value="allow" ${gs==='allow'?'selected':''}>Allow</option><option value="on" ${gs==='on'?'selected':''}>Allow, and turn it on at the start</option><option value="off" ${gs==='off'?'selected':''}>Off</option></select>`,'A band that helps students keep their place. Digital test.')+
-    orow('Read each question on open',yn('autoRead',a,'On','Off','Read each question on open'),'Digital test. Needs text to speech allowed.')+
-    orow('Word bank',`<label class="chk"><input type="checkbox" data-o="gloss" ${a.gloss?'checked':''}> Digital</label><label class="chk"><input type="checkbox" data-o="glossP" ${a.glossP?'checked':''}> Paper</label>`,'Digital: students tap a word to see and hear what it means. Paper: the words print at the end.')+
-    ((a.gloss||a.glossP)?`<div id="glossWrap" style="padding:0 0 10px"><h3 class="vh3">Words <span class="sub" id="glossCount" style="margin:0"></span></h3><p class="sub" style="margin:6px 0 10px">One list for every version. Write plain definitions, and don't define words that give away an answer.</p><div id="glossEd"></div></div>`:'')+
-    orow('Include study guide',`<label class="chk"><input type="checkbox" data-o="studyD" ${a.studyD?'checked':''}> Digital</label><label class="chk"><input type="checkbox" data-o="studyP" ${a.studyP?'checked':''}> Paper</label>`,'For students allowed to use one. Built along with this version, even when Study guide is off above.');
+  /* OLD: Additional accommodations started with Reading guide and Read each question on open. WHY: both only work on the
+     digital exam, so they moved to the Digital tab. Hints below updated to match how the word bank and study guide work now. */
+  $('#accOpts').innerHTML=orow('Word bank',`<label class="chk"><input type="checkbox" data-o="gloss" ${a.gloss?'checked':''}> Digital</label><label class="chk"><input type="checkbox" data-o="glossP" ${a.glossP?'checked':''}> Paper</label>`,'Digital: students tap a word to see and hear what it means. Paper: each section lists the words it uses under its heading.')+/* OLD hint: Paper: the words print at the end. */
+    /* OLD: the word list was here, under the Word bank row. WHY: it moved under Exam types (#glossArea); this tab turns it on */
+    orow('Include study guide',`<label class="chk"><input type="checkbox" data-o="studyD" ${a.studyD?'checked':''}> Digital</label><label class="chk"><input type="checkbox" data-o="studyP" ${a.studyP?'checked':''}> Paper</label>`,'For students allowed to use one during the exam. Digital: a Study guide button shows the section the student is on. Paper: each section\'s study guide prints after its questions.'/* OLD: Built along with this version, even when Study guide is off above. */);
+  /* WHY (new): when the word bank is on (digital or paper), its words sit under Exam types in a box that starts closed */
+  {const ga=$('#glossArea');/* OLD: ,was=...open — the inner box is gone *//* OLD: drawn only while the word bank was on (a.gloss||a.glossP). WHY: always there, so you can find it and fill it in first */
+   /* OLD: a <details> "Words (20 words)" box around all of this. WHY: the zone heading hides it now, and shows the count */
+   $('#wbOff').textContent=a.gloss||a.glossP?'':`Off for ${vLabel(v)}. Turn it on in Additional accommodations.`;
+   ga.innerHTML=`<p class="sub" style="margin:0 0 10px">One list for every version. Write plain definitions, and don't define words that give away an answer.</p>${wbToolsHTML()}<div id="glossEd"></div>`}
   renderGloss()}
 
 /* ----- versions ----- */
-function renderVerBar(){const vs=test.versions,v=curV();
-  $('#verBar').innerHTML=`<h2 id="verH">Test versions</h2>
+function renderVerBar(){const vs=test.versions,v=curV();{const zi=$('#zFormsI');if(zi)zi.textContent=`${vs.length+1} form${vs.length?'s':''} · editing ${vLabel(v)}`}
+  $('#verBar').innerHTML=`<h2 id="verH">Forms</h2><!-- OLD: Test versions -->
   <div class="vtabs" role="group" aria-label="Switch to version">
     <button class="vtab" data-ev="" aria-pressed="${!v}">${vs.length?'Form A · ':''}Standard<small>${nQ('std')} questions</small></button>
-    ${vs.map(x=>`<button class="vtab" data-ev="${esc(x.id)}" aria-pressed="${v===x}">Form ${formNo(x.id)} · ${esc(x.name)}<small>${nQ(x.id)} questions${x.desc?' · '+esc(x.desc.length>40?x.desc.slice(0,39)+'…':x.desc):''}</small></button>`).join('')}
+    ${vs.map(x=>`<span class="vpill"><button class="vtab" data-ev="${esc(x.id)}" aria-pressed="${v===x}">Form ${formNo(x.id)} · ${esc(x.name)}<small>${nQ(x.id)} questions${x.desc?' · '+esc(x.desc.length>40?x.desc.slice(0,39)+'…':x.desc):''}</small></button><button class="ib vdel" data-vdel="${esc(x.id)}" aria-label="Delete Form ${formNo(x.id)} · ${esc(x.name)}" title="Delete">${IC.del}</button></span>`).join('')}<!-- OLD: just the form button. WHY (new): a trash can on each form except Standard -->
     <button class="vtab vadd" data-vact="add">+ Add alternate test version</button>
   </div>
-  ${v?`<p class="vnote">You're editing <b>${esc(vLabel(v))}</b>. The options above, and the "Included" boxes and alternate questions below, apply to this version only.</p>
+  ${v?`<p class="vnote">You're editing <b>${esc(vLabel(v))}</b>. The exam types above, the options below, and the "Included" boxes and alternate questions apply to this version only.</p>
   <div class="vedit"><label>Version title<input type="text" data-vf="name" value="${esc(v.name)}"></label><label>Kind of alternate test<textarea rows="2" data-vf="desc" placeholder="For example: IEP, read aloud and shorter test. Or: Form B, to prevent copying.">${esc(v.desc||'')}</textarea></label></div>
   <div class="acts"><button class="btn ghost" data-vact="std" style="width:auto">Back to Standard</button><button class="btn ghost" data-vact="del" style="width:auto">Delete this version</button></div>`
   :`<p class="sub" style="margin:0">${vs.length?'You are editing the Standard version. Pick a version above to edit it.':'Add a version when some students need something different, or to make a second form against copying. Each version has its own options and questions.'}</p>`}`}
 /* WHY (multi-builder): every builder gets the setup boxes now. OLD: only exams (const on=test.kind==='test'...). */
 function renderSetup(){const k=test.kind,nm=k==='test'?'Exam':k==='worksheet'?'Worksheet':'Project',lnm=nm.toLowerCase();
   $('#examSetup').hidden=false;$('#subjWrap').hidden=false;
-  $('#outF .optt').textContent=nm+' types';$('#paperBox .optt').textContent='Paper '+lnm+' options';$('#digBox .optt').textContent='Digital '+lnm+' options';
+  /* OLD: $('#outF .optt').textContent=nm+' types';$('#paperBox .optt')...;$('#digBox .optt')...  WHY (layout v3): the tab names are set in renderOpts */
   renderTypes();renderOpts();renderVerBar()}
 
 /* ----- one listener each for change, input and click across the whole setup area ----- */
-$('#examSetup').addEventListener('change',e=>{const el=e.target;
+$('#build .main').addEventListener('change',e=>{if(!e.target.closest('#examSetup,#metaSetup,#glossArea'))return;/* OLD: $('#examSetup').addEventListener('change',... WHY: types and forms are in the overview box now */const el=e.target;
   /* WHY: exam types and practice grading change only the version being edited. OLD: wrote test.media / test.outs / test.pgrade. */
-  if(el.dataset.ty){const k=el.dataset.ty;curAcc()[k]=el.checked;if(!curV())syncLegacy();test.sample=false;saveDraft();renderSetup();renderList();const f=$(`#examSetup [data-ty="${k}"]`);f&&f.focus();say((el.closest('label').textContent.trim())+(el.checked?' on':' off'));return}
+  if(el.dataset.gl==='ai'){store.set('tb-wbai',el.checked);return}/* WHY (new): the teacher's choice, remembered in this browser */
+  if(el.dataset.gl==='copy'){const t=el.value&&libGet(el.value);el.value='';if(!t){toast("That test couldn't be opened.");return}if(!(t.glossary||[]).length){toast(t.title+' has no word bank words.');return}wbMerge(t.glossary,'from '+t.title);return}/* WHY (new) */
+  if(el.dataset.ty){const k=el.dataset.ty;curAcc()[k]=el.checked;if(!curV())syncLegacy();test.sample=false;saveDraft();renderSetup();renderList();const f=$(`#examSetup [data-ty="${k}"]`);/* (restyle) OLD: #metaSetup *//* OLD: #examSetup */f&&f.focus();say((el.closest('label').textContent.trim())+(el.checked?' on':' off'));return}
   if(el.dataset.pg){curAcc().pgrade=el.dataset.pg;if(!curV())syncLegacy();saveDraft();return}
   const a=curAcc();
   if(el.dataset.o){const k=el.dataset.o;
@@ -24608,36 +24812,52 @@ $('#examSetup').addEventListener('change',e=>{const el=e.target;
   /* WHY (diagram v3): the color scheme belongs to the whole test (test.colors), not one version. OLD wrote a[k] and redrew renderOpts. */
   if(el.dataset.oc){const k=el.dataset.oc,o=a,old=o[k];/* OLD: o=k==='colors'?test:a  WHY: colors are per version now */o[k]=normCol(el.value==='custom'?{k:'custom',m:old.m,s:old.s,t:old.t}:{k:el.value});saveDraft();renderSetup();const f=$(`#examSetup [data-oc="${k}"]`);f&&f.focus();return}
 });
-$('#examSetup').addEventListener('input',e=>{const el=e.target;
+$('#build .main').addEventListener('input',e=>{if(!e.target.closest('#examSetup,#metaSetup,#glossArea'))return;/* OLD: $('#examSetup').addEventListener('input',... WHY: types and forms are in the overview box now */const el=e.target;
   if(el.dataset.vf){const v=curV();if(!v)return;v[el.dataset.vf]=el.dataset.vf==='name'?(el.value||'Version'):el.value;saveDraft();
     const tab=$(`#verBar .vtab[data-ev="${CSS.escape(v.id)}"]`);if(tab&&tab.firstChild)tab.firstChild.textContent=`Form ${formNo(v.id)} · ${v.name}`;return}
   if(el.dataset.ocf){const k=el.dataset.ocf,a=curAcc();a[k]=normCol(Object.assign({},a[k],{k:'custom',[el.dataset.cf]:el.value}));saveDraft();/* OLD: a=curAcc() always */
     const sw=$(`#examSetup [data-sw="${k}"]`);if(sw)sw.innerHTML=`<i style="background:${a[k].m}"></i><i style="background:${a[k].s}"></i><i style="background:${a[k].t}"></i>`;const cw=$(`#examSetup [data-cw="${k}"]`);if(cw)cw.innerHTML=colWarn(a[k]);return}
   if(el.dataset.wpw){test.wpWords=el.value;test.sample=false;saveDraft();return}/* WHY (new): the teacher's word list for word prediction */
-  if(el.dataset.gl==='t'||el.dataset.gl==='d'){test.glossary[+el.dataset.i][el.dataset.gl]=el.value;test.sample=false;saveDraft();const gc=$('#glossCount');if(gc)gc.textContent=`(${test.glossary.length} word${test.glossary.length===1?'':'s'})`}
+  if(el.dataset.gl==='t'||el.dataset.gl==='d'){test.glossary[+el.dataset.i][el.dataset.gl]=el.value;if(el.dataset.gl==='d'&&test.glossary[+el.dataset.i].src){delete test.glossary[+el.dataset.i].src;const m=el.parentNode.querySelector('.wbsrc');m&&m.remove();el.removeAttribute('aria-describedby')}/* WHY (new): your own definition, no label */test.sample=false;saveDraft();const gc=$('#glossCount');if(gc)gc.textContent=`(${test.glossary.length} word${test.glossary.length===1?'':'s'})`}
 });
-$('#examSetup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+$('#build .main').addEventListener('click',e=>{if(!e.target.closest('#examSetup,#metaSetup,#glossArea'))return;const b=e.target.closest('button');if(!b)return;/* OLD: $('#examSetup').addEventListener('click',... */
+  if(b.dataset.otab){const t=b.dataset.otab,was=OTAB;OTAB=t==='close'||OTAB===t?'':t;renderOpts();if(OTAB)$('#optPH').focus();else{const tb=$(`#examSetup .otab[data-otab="${was}"]`);tb&&tb.focus()}return}/* WHY (layout v3): option tabs */
   if(b.dataset.x==='tr'){openTrEd();return}
+  if(b.dataset.gl==='dict'){wbDict(b);return}/* WHY (new) */
+  if(b.dataset.gl==='bulk'){const ta=$('#wbAdd'),list=[];for(const line of ta.value.split(/\r?\n/)){if(line.includes('\t')){const [t,...d]=line.split('\t');list.push({t,d:d.join(' ')})}else line.split(/[,;]/).forEach(t=>list.push({t}))}
+    if(!list.some(x=>x.t.trim())){toast('Type some words first, separated by commas.');ta.focus();return}ta.value='';wbMerge(list);return}/* WHY (new) */
+  if(b.dataset.gl==='match'){const list=[];for(const it of test.items)if(it.type==='match')it.pairs.forEach(p=>list.push({t:p.l,d:p.r}));if(!list.length){toast('There are no matching questions yet.');return}wbMerge(list,'from matching questions');return}/* WHY (new) */
   if(b.dataset.gl==='add'){test.glossary.push({t:'',d:''});saveDraft();renderGloss();const ins=$('#glossEd').querySelectorAll('[data-gl=t]');ins[ins.length-1].focus();return}
   if(b.dataset.gl==='del'){test.glossary.splice(+b.dataset.i,1);saveDraft();renderGloss();const f=$('#glossEd [data-gl=add]');f&&f.focus();return}
   if(b.dataset.ev!=null){editV=b.dataset.ev;renderBuild();const t=$(`#verBar .vtab[data-ev="${CSS.escape(editV)}"]`);t&&t.focus();say('Editing '+vLabel(curV()));return}
   const va=b.dataset.vact;
   if(va==='add'){const n=test.versions.length;const v={id:uid(),name:'Version '+L(n+1),desc:'',excl:[],acc:normAcc(JSON.parse(JSON.stringify(test.acc)))};test.versions.push(v);editV=v.id;test.sample=false;saveDraft();renderBuild();const f=$('#verBar [data-vf=name]');f&&(f.focus(),f.select());return}
   if(va==='std'){editV='';renderBuild();const t=$('#verBar .vtab[data-ev=""]');t&&t.focus();return}
-  if(va==='del'){const v=curV();if(!v)return;const snap=JSON.stringify(test);test.versions=test.versions.filter(x=>x!==v);test.alts=(test.alts||[]).filter(x=>x.altV!==v.id);editV='';saveDraft();renderBuild();toast(v.name+' deleted.',snap);return}
+  /* WHY (new): the trash can on a form turns it into "Delete Form B · Vocab?" with Yes and No */
+  /* OLD: the trash can turned the pill into "Delete Form B · Vocab?" with Yes and No. WHY: undo and the recycle bin make that step unneeded */
+  if(b.dataset.vdel){delForm(b.dataset.vdel);return}
+  if(b.dataset.vno){renderVerBar();const t=$(`#verBar [data-vdel="${CSS.escape(b.dataset.vno)}"]`);t&&t.focus();return}
+  if(b.dataset.vyes){delForm(b.dataset.vyes);return}
+  if(va==='del'){const v=curV();if(v)delForm(v.id);return}/* OLD: deleted the form here. WHY: one way to delete a form, to the recycle bin */
 });
 
 /* ----- sections and adding questions (exams) ----- */
 /* WHY (multi-builder): the common add buttons depend on the builder. Projects get steps, photos and planning/reflection
    prompts (plan and reflect are written responses tagged as a planning or reflection stage). OLD: one COMMON list for exams. */
-const COMMONS={test:['mc','ms','tf','short','long','match'],worksheet:['mc','ms','tf','short','long','match'],project:['steps','photo','plan','reflect','long','short']};
+/* OLD: test and worksheet: ['mc','ms','tf','short','long','match'].  WHY (layout v4): the add menu lists these five, in this order */
+const COMMONS={test:['tf','mc','match','short','long'],worksheet:['tf','mc','match','short','long'],project:['steps','photo','plan','reflect','long','short']};
 const COMMON=COMMONS.test;
 const typeName=k=>k==='plan'?'Planning prompt':k==='reflect'?'Reflection prompt':TYPES[k]?TYPES[k].name:k;
 const typeIc=k=>(TYPES[k==='plan'||k==='reflect'?'long':k]||{}).ic||'';
+/* OLD (layout v2): Add to <section>: six type buttons and a "More question types…" dropdown, the rest in TYPES order.
+   WHY (layout v4): True/False, Multiple Choice, Matching, Short Answer, Essay, then a More question types button that
+   opens the other types in A to Z order. Projects keep their own first buttons. */
+const ADDLAB={tf:'True/False',mc:'Multiple Choice',match:'Matching',short:'Short Answer',long:'Essay'};
 function secAdd(sec){const nm=esc(sec.title||'this section'),k=test.kind,common=COMMONS[k]||COMMONS.test,q=k==='project'?'part':'question';
   if(sec.same&&TYPES[sec.stype])return `<div class="secadd" data-sec="${esc(sec.id)}"><button class="btn gbtn" data-addq="${sec.stype}">+ Add ${esc(TYPES[sec.stype].name.toLowerCase())} ${q}</button><span class="sub" style="margin:0">Every ${q} in ${nm} is ${esc(TYPES[sec.stype].name.toLowerCase())}.</span></div>`;
-  const more=Object.entries(TYPES).filter(([t,v])=>!common.includes(t)&&k!=='passage'&&t!=='passage'&&(k==='project'||!v.proj));
-  return `<div class="secadd" data-sec="${esc(sec.id)}"><span class="lbl">Add to ${nm}:</span>${common.map(t=>`<button class="small" data-addq="${t}">${typeIc(t)}${esc(typeName(t))}</button>`).join('')}<select data-addmore aria-label="More ${q} types for ${nm}"><option value="">More ${q} types…</option>${more.map(([t,v])=>`<option value="${t}">${esc(v.name)}</option>`).join('')}<option value="passage">Reading or text block</option></select></div>`}
+  const lab=t=>k==='project'?typeName(t):(ADDLAB[t]||typeName(t));
+  const more=Object.entries(TYPES).filter(([t,v])=>!common.includes(t)&&!(k==='project'&&t==='long')&&(k==='project'||!v.proj)).map(([t,v])=>[t,t==='passage'?'Reading or text block':v.name]).sort((a,b)=>a[1].localeCompare(b[1]));
+  return `<div class="secadd" data-sec="${esc(sec.id)}"><span class="lbl">Add to ${nm}:</span>${common.map(t=>`<button class="small" data-addq="${t}">${typeIc(t)}${esc(lab(t))}</button>`).join('')}<span class="moreq2"><button class="small" data-more aria-expanded="false">More ${q} types</button><span class="morel" hidden role="group" aria-label="More ${q} types">${more.map(([t,l])=>`<button class="small" data-addq="${t}">${typeIc(t)}${esc(l)}</button>`).join('')}</span></span></div>`}
 /* The first item is always a section, in every builder. Older files get one added (or their first text block becomes it).
    OLD: exams only (if(test.kind!=='test')return). */
 function ensureFirstSection(){const f=test.items[0];
@@ -24666,20 +24886,108 @@ function secCount(i){let c=0;for(let j=i+1;j<test.items.length&&!isSec(test.item
 /* the section an item belongs to, so jumping to a question opens its section */
 function secOf(id){let cur=null;for(const x of test.items){if(isSec(x))cur=x;if(x.id===id)return cur}
   const a=(test.alts||[]).find(x=>x.id===id)||(test.pracs||[]).find(x=>x.id===id);return a?secOf(a.altOf||a.pracOf):null}
+/* OLD (collapsible sections): every section card listed down the page, each with its questions and add bar, and a
+   "+ Add new section" button at the end. See git (714d395).
+   WHY (layout v4, from Steven's mockup): "+ Add new section" on top, a tab for each section, only one section open at a
+   time: its options, a preview button, then its questions. Questions are collapsed until opened. */
+var SECSEL='',PV=false,QOPEN=new Set();/* the open section, preview mode, and the questions that are open */
+/* OLD: pr=String(it.prompt||it.title||'')  WHY: a section's bar shows its title */
+function qwrap(h,it){const shut=!QOPEN.has(it.id),pr=String(isSec(it)?(it.title||''):(it.prompt||it.title||'')).replace(/\s+/g,' ').trim(),sum=`<span class="qsum">${esc(pr.length>240?pr.slice(0,239)+'…':pr)}</span>`;/* OLD: sum=pr?...:''  WHY: always there, so text typed into a new one shows when it closes */
+  if(!isSec(it)&&TYPES[it.type])h=h.replace('<span class="qt">','<span class="qt">'+typeIc(it.stage||it.type));/* WHY (restyle): a type badge with its icon */
+  return h.replace('<article class="q','<article class="q qc'+(shut?' shut':'')).replace('<header class="qh">',`<header class="qh"><button class="ib qtog" data-act="qtog" aria-expanded="${!shut}" aria-label="${shut?'Open':'Close'} this ${isSec(it)?'section':kd(test).q.toLowerCase()}">${IC.down}</button>`).replace('<div class="qa">',sum+'<div class="qa">')}
+function pvSection(secId){const sTT=TT,sT=T;let h='';
+  try{TT=normalize(JSON.parse(JSON.stringify(deriveTest(test,curV(),test.kind==='test'?'exam':null,'digital'))));T={answers:{},crossed:{},flags:{},hl:{},idx:0,name:'',phase:'q'};const N=numbers();let on=false;
+    for(const it of TT.items){if(isSec(it)){on=it.id===secId;continue}if(on)h+=qHTML(it,N[it.id])}}
+  catch(e){h='<p class="err">The preview couldn\'t be shown.</p>'}finally{TT=sTT;T=sT}
+  return `<div class="pvq" inert aria-label="Preview: what students see">${h||'<p class="sub">Nothing in this section for students yet.</p>'}</div>`}
+var LASTT=null;
+/* WHY (new): every zone hides and shows the same way. Setup starts open and the rest closed, each time the builder starts. */
+var ZST={setup:true};/* OLD: store.get('tb-zones')||{} (remembered). WHY: the builder always starts with Setup open and the rest closed */
+function applyZones(){document.querySelectorAll('#build .zone[data-zone]').forEach(z=>{const o=!!ZST[z.dataset.zone];z.classList.toggle('zshut',!o);const b=z.querySelector('.zbtn');b&&b.setAttribute('aria-expanded',o)})}
+document.addEventListener('click',e=>{const b=e.target.closest('.zbtn');if(!b)return;const k=b.dataset.zone;ZST[k]=!ZST[k];applyZones();b.focus()});
+/* ---------- Recycle bin (new) ----------
+   WHY: deleted forms, sections and questions wait here, so they can be put back later, even after closing the browser.
+   It's saved in the teacher copy (test.bin, last 50) and removed from every student copy. Put back returns a question to
+   its own section (after the question it followed) and a section to where it was. */
+function binAdd(kind,label,data){test.bin=(test.bin||[]).concat({id:uid(),kind,label,when:new Date().toISOString(),data:JSON.parse(JSON.stringify(data))}).slice(-50)}
+function binItems(i,len){const blk=test.items.slice(i,i+len),ids=blk.map(x=>x.id),first=blk[0],excl={};
+  (test.versions||[]).forEach(v=>{const e=v.excl.filter(x=>ids.includes(x));if(e.length)excl[v.id]=e});
+  let si=-1;for(let j=i;j>=0;j--)if(isSec(test.items[j])){si=j;break}
+  const num=test.items.slice(0,i).filter(x=>x.type!=='passage').length+1,secNo=test.items.slice(0,i+1).filter(isSec).length;
+  const label=isSec(first)?`Section ${secNo}${first.title?' · '+first.title:''}`:`${first.type==='passage'?'Text block':kd(test).q+' '+num}${first.prompt?' · '+String(first.prompt).replace(/\s+/g,' ').slice(0,60):''}`;
+  binAdd(isSec(first)?'section':'question',label,{items:blk,alts:(test.alts||[]).filter(x=>ids.includes(x.altOf)),pracs:(test.pracs||[]).filter(x=>ids.includes(x.pracOf)),excl,afterId:i>0?test.items[i-1].id:null,secId:!isSec(first)&&si>=0?test.items[si].id:null})}
+function delForm(vid){const x=test.versions.find(y=>y.id===vid);if(!x)return;const snap=JSON.stringify(test),nm=vLabel(x);
+  binAdd('form',nm,{idx:test.versions.indexOf(x),version:x,alts:(test.alts||[]).filter(y=>y.altV===x.id)});
+  test.versions=test.versions.filter(y=>y!==x);test.alts=(test.alts||[]).filter(y=>y.altV!==x.id);if(editV===x.id)editV='';saveDraft();renderBuild();toast(nm+' moved to the recycle bin.',snap);const t=$('#verBar .vtab[data-ev=""]');t&&t.focus()}
+function binRestore(id){const e=(test.bin||[]).find(x=>x.id===id);if(!e)return;const d=e.data;
+  if(e.kind==='form'){if(!test.versions.some(v=>v.id===d.version.id))test.versions.splice(Math.min(d.idx>=0?d.idx:test.versions.length,test.versions.length),0,d.version);/* back in its old place, so it keeps its letter */test.alts=(test.alts||[]).concat(d.alts||[])}
+  else{const have=new Set(test.items.map(x=>x.id)),items=d.items.filter(x=>!have.has(x.id));let at=test.items.length;const ai=test.items.findIndex(x=>x.id===d.afterId);
+    if(e.kind==='section'){if(ai>=0){at=test.items.length;for(let j=ai+1;j<test.items.length;j++)if(isSec(test.items[j])){at=j;break}}}
+    else{const si=test.items.findIndex(x=>x.id===d.secId);if(ai>=0&&(test.items[ai].id===d.secId||(secOf(test.items[ai].id)||{}).id===d.secId))at=ai+1;else if(si>=0)at=secEnd(si)}
+    test.items.splice(at,0,...items);const ids=items.map(x=>x.id);
+    test.alts=(test.alts||[]).concat((d.alts||[]).filter(x=>ids.includes(x.altOf)));test.pracs=(test.pracs||[]).concat((d.pracs||[]).filter(x=>ids.includes(x.pracOf)));
+    for(const [vid,ex] of Object.entries(d.excl||{})){const v=test.versions.find(y=>y.id===vid);if(v)v.excl=[...new Set(v.excl.concat(ex.filter(x=>ids.includes(x))))]}}
+  test.bin=test.bin.filter(x=>x!==e);test.sample=false;saveDraft();renderBuild(e.kind==='form'?null:(d.items[0]&&d.items[0].id));toast(e.label+' is back.');say(e.label+' is back.')}
+function renderBin(){const B=test.bin||[],z=$('#binArea'),inf=$('#binI');if(!z)return;if(inf)inf.textContent=B.length?`${B.length} item${B.length===1?'':'s'}`:'Empty';
+  const kl={form:'Form',section:'Section',question:kd(test).q},when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([], {month:'short',day:'numeric'})+', '+d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};
+  z.innerHTML=B.length?`<ul class="verlist binlist">${B.slice().reverse().map(x=>`<li><span><b>${esc(x.label)}</b><small>${esc(kl[x.kind]||'')}${x.kind==='section'?` · ${x.data.items.length-1} ${kd(test).q.toLowerCase()}${x.data.items.length===2?'':'s'}`:''} · deleted ${esc(when(x.when))}</small></span><button class="small gbtn" data-binput="${esc(x.id)}">Put back</button><button class="ib" data-binx="${esc(x.id)}" aria-label="Delete forever: ${esc(x.label)}" title="Delete forever">${IC.x}</button></li>`).join('')}</ul><button class="small" data-binempty>Empty the recycle bin</button>`
+    :'<p class="sub" style="margin:0">Nothing here. Forms, sections and questions you delete come here, so you can put them back.</p>'}
+$('#binArea').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.binput){binRestore(b.dataset.binput);return}
+  if(b.dataset.binx){const e2=(test.bin||[]).find(x=>x.id===b.dataset.binx);test.bin=(test.bin||[]).filter(x=>x!==e2);saveDraft();renderBin();toast((e2?e2.label:'It')+' was deleted forever. Ctrl+Z brings it back.');const f=$('#binArea button');f&&f.focus();return}
+  if(b.dataset.binempty!=null){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to empty the recycle bin';return}test.bin=[];saveDraft();renderBin();toast('The recycle bin is empty. Ctrl+Z brings it all back.')}});
 function renderList(){
-  /* OLD: worksheets and projects drew a flat list here and returned.  WHY (multi-builder): every builder uses sections now. */
-  ensureFirstSection();const v=curV();let n=0,s=0,cur=null,h='';
-  /* WHY (new): a collapsed section shows only its header. Its questions and add bar are skipped, but the numbering still counts them. */
-  const shut=()=>!!cur&&SECC.has(cur.id);
-  test.items.forEach((it,i)=>{
-    /* OLD: if(isSec(it)){if(cur)h+=secAdd(cur);cur=it;h+=card(it,0,{secNo:++s,first:i===0,v});return} */
-    if(isSec(it)){if(cur&&!shut())h+=secAdd(cur);cur=it;h+=card(it,0,{secNo:++s,first:i===0,v,shut:shut(),cnt:secCount(i)});return}
-    const num=it.type==='passage'?0:++n,alt=v&&(test.alts||[]).find(a=>a.altOf===it.id&&a.altV===v.id);
-    if(shut())return;
-    h+=card(it,num,{v,hasAlt:!!alt});if(alt)h+=card(alt,num,{v,alt:true})});
-  /* OLD: if(cur)h+=secAdd(cur); */
-  if(cur&&!shut())h+=secAdd(cur);
-  $('#list').innerHTML=h+`<button class="btn ghost addsec" data-addsec style="width:auto">+ Add new section</button>`}
+  if(LASTT!==test){LASTT=test;QOPEN.clear();SECSEL='';PV=false}/* WHY: a test you open starts on its first section, everything closed */
+  ensureFirstSection();const v=curV(),secs=test.items.filter(isSec),qw=kd(test).q.toLowerCase();if(!secs.some(x=>x.id===SECSEL))SECSEL=secs[0].id;
+  const si=test.items.findIndex(x=>x.id===SECSEL),sec=test.items[si],end=secEnd(si);let n=0;const num={};test.items.forEach(x=>{if(x.type!=='passage')num[x.id]=++n});
+  /* OLD: "+ Add new section" came before the tabs. WHY: under the section tabs, above the open section */
+  let h=`<div class="sectabs" role="group" aria-label="Sections">${secs.map((x,i)=>{const j=test.items.indexOf(x),c=secCount(j);return `<span class="secpill${v&&v.excl.includes(x.id)?' vout':''}"><button class="sectab" data-secsel="${esc(x.id)}" aria-pressed="${x.id===SECSEL}"><span class="secno">Section ${i+1}</span>${esc(x.title||'')}<small>${c} ${qw}${c===1?'':'s'}</small></button>${i?`<button class="ib secdel" data-secdel="${esc(x.id)}" aria-label="${v?'Leave out of this form':'Delete'}: Section ${i+1}${x.title?' · '+esc(x.title):''}" title="${v?'Leave out of this form':'Delete'}">${IC.del}</button>`:''}</span>`}/* OLD: just the tab button. WHY (new): a trash can in each tab except Section 1 */).join('')}</div><button class="btn ghost addsec" data-addsec>+ Add new section</button>`;
+  h+=qwrap(card(sec,0,{secNo:secs.indexOf(sec)+1,first:si===0,v,cnt:secCount(si)}).replace(/<button class="ib sect"[\s\S]*?<\/button>/,''),sec);/* OLD: h+=card(...)  WHY: the section options collapse too, closed at first */
+  /* OLD: one "Turn on preview mode" button (digital view).  WHY: a paper preview and a digital preview, for whichever
+     types this form makes. Click the pressed one again to go back to editing. */
+  {const a=curAcc();if(PV==='paper'&&!a.paper||PV==='digital'&&!a.digital)PV=false;
+   h+=`<div class="pvbtns" role="group" aria-label="Preview">${a.paper?`<button class="btn ghost pvtog" data-pvtog="paper" aria-pressed="${PV==='paper'}">${PV==='paper'?'Turn off paper preview':'Paper preview'}</button>`:''}${a.digital?`<button class="btn ghost pvtog" data-pvtog="digital" aria-pressed="${PV==='digital'}">${PV==='digital'?'Turn off digital preview':'Digital preview'}</button>`:''}</div>`}
+  /* OLD: the preview was added on its own. WHY (new): a bar with a Close preview button on top of it */
+  if(PV)h+=`<div class="pvwrap"><div class="pvbar"><b>${PV==='paper'?'Paper':'Digital'} preview</b><button class="btn ghost pvclose" data-pvtog="${PV}">Close preview</button></div>${PV==='digital'?pvSection(sec.id):`<div class="pvq" id="pvpdf" aria-live="polite"><p class="sub">Making the paper preview…</p></div>`}</div>`;
+  else{for(let j=si+1;j<end;j++){const it=test.items[j],alt=v&&(test.alts||[]).find(a=>a.altOf===it.id&&a.altV===v.id);h+=qwrap(card(it,num[it.id]||0,{v,hasAlt:!!alt}),it);if(alt)h+=qwrap(card(alt,num[it.id],{v,alt:true}),alt)}
+    h+=secAdd(sec)}
+  $('#list').innerHTML=h;if(PV==='paper')pvPaper(sec.id);
+  {const nq=Object.keys(num).length,zi=$('#zQI');if(zi)zi.textContent=`${secs.length} section${secs.length===1?'':'s'} · ${nq} ${qw}${nq===1?'':'s'}`}}
+/* WHY (new): the paper preview. The open section, printed the way this form prints it, with the same question numbers. */
+var PVURL='';
+async function pvPaper(secId){const box=$('#pvpdf');if(!box)return;
+  if(!window.jspdf){box.innerHTML='<p class="sub">The PDF maker is still loading. Try again in a moment.</p>';return}
+  try{const t=deriveTest(test,curV(),test.kind==='test'?'exam':null,'paper'),i=t.items.findIndex(x=>x.id===secId);
+    if(i<0){box.innerHTML='<p class="sub">This section isn\'t in this form.</p>';return}
+    let e=i+1;while(e<t.items.length&&!isSec(t.items[e]))e++;
+    t.glossary=t.glossary.length?(glossSecs(t).by.get(i)||[]):[];t.numStart=t.items.slice(0,i).filter(x=>x.type!=='passage').length;t.items=t.items.slice(i,e);if(t.rubric)t.rubric=Object.assign({},t.rubric,{rows:[]});
+    const b=await pdfBlob(false,t,false);if(!b||!box.isConnected)return;if(PVURL)URL.revokeObjectURL(PVURL);PVURL=URL.createObjectURL(b);
+    box.innerHTML=`<iframe class="pvpdf" src="${PVURL}#toolbar=0&amp;view=FitH" title="Paper preview of this section"></iframe>`}
+  catch(err){box.innerHTML='<p class="err">The paper preview couldn\'t be made.</p>'}}
+/* OLD: QOPEN.has(id)?QOPEN.delete(id):QOPEN.add(id)  WHY: one open at a time. Opening one closes the others. */
+/* WHY (new): clicking anywhere outside the preview closes it (after that click has done its own job) */
+document.addEventListener('click',e=>{if(!PV||$('#build').hidden||e.target.closest('.pvwrap,.pvbtns'))return;setTimeout(()=>{if(PV){PV=false;renderList()}},0)});
+function toggleQ(id){if(QOPEN.has(id))QOPEN.delete(id);else{QOPEN.clear();QOPEN.add(id)}renderList();const t=document.querySelector(`.q[data-id="${CSS.escape(id)}"] [data-act=qtog]`);t&&t.focus()}
+$('#list').addEventListener('click',e=>{const b=e.target.closest('[data-secsel],[data-pvtog],[data-more],[data-secdel],[data-secyes],[data-secno]');/* (new) the section trash can */
+  if(!b){const hd=e.target.closest('.q.qc>.qh');if(hd&&!e.target.closest('button,input,label,select,textarea,a'))toggleQ(hd.parentNode.dataset.id);return}
+  /* WHY (new): the trash can in a section tab, with "Are you sure?" Deletes the section and its questions (in a form other than Standard: leaves them out of that form). Undo is in the message. */
+  if(b.dataset.secdel){const p=b.closest('.secpill'),id=b.dataset.secdel,i=test.items.findIndex(x=>x.id===id),sec=test.items[i],c=secCount(i),v=curV(),nm=`Section ${test.items.filter(isSec).indexOf(sec)+1}${sec.title?' · '+sec.title:''}`;
+    p.innerHTML=`<span class="vsure" role="group" aria-label="${esc(nm)}"><b>${v?'Leave':'Delete'} ${esc(nm)} and its ${c} ${kd(test).q.toLowerCase()}${c===1?'':'s'}${v?' out of '+esc(vLabel(v)):''}?</b><button class="small gbtn" data-secyes="${esc(id)}">Yes</button><button class="small gbtn" data-secno="${esc(id)}">No</button></span>`;p.querySelector('[data-secno]').focus();return}
+  if(b.dataset.secno){renderList();const t=$(`#list [data-secdel="${CSS.escape(b.dataset.secno)}"]`);t&&t.focus();return}
+  if(b.dataset.secyes){const i=test.items.findIndex(x=>x.id===b.dataset.secyes);if(i<1)return;const sec=test.items[i],ids=test.items.slice(i,secEnd(i)).map(x=>x.id),v=curV(),snap=JSON.stringify(test);
+    if(v){const s2=new Set(v.excl);ids.forEach(x=>s2.add(x));v.excl=[...s2];toast('Left out of '+vLabel(v)+'. Standard still has it.',snap)}
+    else{binItems(i,ids.length);/* (new) */test.items.splice(i,ids.length);test.alts=(test.alts||[]).filter(x=>!ids.includes(x.altOf));test.pracs=(test.pracs||[]).filter(x=>!ids.includes(x.pracOf));test.versions.forEach(x=>{x.excl=x.excl.filter(y=>!ids.includes(y))});toast('Section moved to the recycle bin.',snap)}/* OLD: 'Section deleted.' */
+    if(SECSEL===sec.id&&!v)SECSEL='';test.sample=false;saveDraft();renderList();renderBin();/* (new) */const t=$('#list .sectab[aria-pressed=true]');t&&t.focus();return}
+  if(b.dataset.secsel!=null){SECSEL=b.dataset.secsel;QOPEN.clear();/* WHY: a section starts closed */renderList();const t=$(`#list [data-secsel="${CSS.escape(SECSEL)}"]`);t&&t.focus();return}
+  if(b.dataset.pvtog!=null){const k=b.dataset.pvtog;PV=PV===k?false:k;renderList();const t=$(`#list [data-pvtog="${k}"]`);t&&t.focus();return}/* OLD: PV=!PV  WHY: paper or digital */
+  if(b.dataset.more!=null){const l=b.nextElementSibling;l.hidden=!l.hidden;b.setAttribute('aria-expanded',!l.hidden);if(!l.hidden)l.querySelector('button').focus()}});
+/* WHY (layout v4): clicking anywhere outside closes the open options menu and any open More question types list */
+function shutQ(){document.querySelectorAll('#list .q.qc:not(.shut)').forEach(c=>{c.classList.add('shut');const t=c.querySelector(':scope>.qh [data-act=qtog]');if(t){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label',t.getAttribute('aria-label').replace(/^Close/,'Open'))}
+    const it=byId(c.dataset.id),sm=c.querySelector(':scope>.qh .qsum');if(it&&sm){const pr=String(isSec(it)?(it.title||''):(it.prompt||it.title||'')).replace(/\s+/g,' ').trim();sm.textContent=pr.length>240?pr.slice(0,239)+'…':pr}});QOPEN.clear()}
+document.addEventListener('pointerdown',e=>{
+  if(OTAB&&!e.target.closest('#optP,.opttabs')){OTAB='';renderOpts()}
+  if(QOPEN.size&&!$('#build').hidden&&!e.target.closest('#list .q.qc:not(.shut)'))shutQ();/* WHY: click anywhere outside the open question or section to close it */
+  document.querySelectorAll('#list .morel:not([hidden])').forEach(l=>{if(!l.parentNode.contains(e.target)){l.hidden=true;l.previousElementSibling.setAttribute('aria-expanded','false')}})});
 
 /* ----- Build test: makes every selected test, then shows a results row ----- */
 let BUILT=null;
@@ -24709,30 +25017,35 @@ async function buildAll(){const btn=$('#buildBtn');if(btn.disabled)return;const 
           if(k!=='study'&&test.kind!=='project'){tick();/* WHY: projects use the rubric, not an answer key */const key=await pdfBlob(true,t,false);if(key)box.paper.push({grp:kn,label:'Print answer key',name:pre+suf+'-answer-key.pdf',data:key,type:'application/pdf',ghost:1})}
           if((k==='exam'||!isT)&&a.braille)box.paper.push(/* OLD (last edit): (a.braille||!isT)  WHY: braille is a choice in every builder */{grp:kn,label:'Braille version'/* OLD: always made a braille file for the exam. WHY: "Generate braille test" switch */,name:pre+'-braille-ready.html',data:brailleHTML(t),type:'text/html',ghost:1,tip:'Open it in BrailleBlaster (free from the American Printing House for the Blind) to make UEB braille.'})}
         if(wantD){tick();const t=deriveTest(test,v,k,'digital'),so=JSON.parse(exportTest(t,t.mode!=='test'));
-          box.digital.push({grp:kn,label:'Page for your website',name:pre+suf+'-website.html',data:studentPageHTML(so,'web'),type:'text/html'},
+          /* OLD order and names: 'Page for your website', then 'File to upload'. WHY (layout v3): upload file first, named for Google Classroom */
+          box.digital.push({grp:kn,label:'Upload to Google Classroom',name:pre+suf+'-upload.html',data:studentPageHTML(so,'file'),type:'text/html'},{grp:kn,label:'Page for your website',name:pre+suf+'-website.html',data:studentPageHTML(so,'web'),type:'text/html'},
             /* REMOVED: 'Copy for Google Sites'. Embedded Sites pages can't download, and turn-in codes are gone. */
-            {grp:kn,label:'File to upload',name:pre+suf+'-upload.html',data:studentPageHTML(so,'file'),type:'text/html'},
+           /* (moved up) File to upload */
             {grp:kn,label:'Student copy (.json)',name:pre+suf+(t.mode==='test'?'-student':'-student-with-answers')+'.json',data:JSON.stringify(so,null,1),type:'application/json',ghost:1,zipOnly:1});
           if(k==='exam'||!isT)box.digital.push({grp:kn,label:'Proctor a student here',proc:vid,ghost:1})}}
       boxes.push(box)}
     let i=0;boxes.forEach(b=>b.paper.concat(b.digital).forEach(f=>{f.id='f'+(i++)}));
-    BUILT={boxes,time:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};renderBuilt();const h=$('#builtH');h&&(window.scrollTo(0,0),h.focus());say('Build finished.');
+    BUILT={boxes,time:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};SHOWF=false;renderBuilt();$('#buildStat').focus();say('Build finished. Choose View files to see them.');/* OLD: renderBuilt();const h=$('#builtH');h&&(window.scrollTo(0,0),h.focus());say('Build finished.');  WHY (layout v3): files show after View */
   }catch(err){toast("Building didn't finish. Try again.");console.error(err)}
   btn.disabled=false;btn.textContent=orig}
 /* WHY (diagram v3): status box next to Build. builtState: '' never built, 'ok' built and current, 'stale' changed since. */
 let builtState='';
-function setBuildStat(){const s=$('#buildStat');if(!s)return;s.className='bstat'+(builtState?' '+builtState:'');
+/* OLD (diagram v3): the status was a box that said "Current test is built" / "...has been changed. Rebuild" / "Not built yet".
+   WHY (layout v3): it's a button. Not built or changed: it says so and can't be clicked. Built: View or Hide the files. */
+var SHOWF=false;
+function setBuildStat(){const s=$('#buildStat');if(!s)return;s.className='bstat'+(builtState?' '+builtState:'');const w0=test.kind==='test'?'test':kd(test).n,W0=w0[0].toUpperCase()+w0.slice(1);
+  s.disabled=builtState!=='ok';s.setAttribute('aria-expanded',builtState==='ok'&&SHOWF);s.textContent=builtState==='ok'?(SHOWF?'Hide '+w0+' files':'View '+w0+' files'):builtState==='stale'?W0+' changed since it was built. Build it again.':W0+' not built';return;
   const w=test.kind==='test'?'test':kd(test).n;s.textContent=builtState==='ok'?'Current '+w+' is built':builtState==='stale'?(w[0].toUpperCase()+w.slice(1))+' has been changed. Rebuild '+w+'.':'Not built yet'/* OLD said "test" in every builder */}
-function renderBuilt(){const r=$('#builtRow');builtState=BUILT?'ok':builtState?'stale':'';setBuildStat();if(!BUILT){r.hidden=true;r.innerHTML='';return}r.hidden=false;
+function renderBuilt(){const r=$('#builtRow');builtState=BUILT?'ok':builtState?'stale':'';if(!BUILT)SHOWF=false;setBuildStat();if(!BUILT||!SHOWF){r.hidden=true;r.innerHTML='';return}r.hidden=false;/* OLD: ...setBuildStat();if(!BUILT){...}r.hidden=false;  WHY: shown only after View test files */
   const grp=list=>{let h='',last=null;for(const f of list){if(f.zipOnly)continue;if(f.grp!==last){h+=`<p class="grp">${esc(f.grp)}</p>`;last=f.grp}h+=`<button class="${f.ghost?'ghost':''}" data-bf="${f.id}"${f.tip?` title="${esc(f.tip)}"`:''}>${esc(f.label)}</button>`}return h};
   const P=BUILT.boxes.filter(x=>x.paper.length),D=BUILT.boxes.filter(x=>x.digital.length);
   r.innerHTML=`<div class="seth"><h2 id="builtH" tabindex="-1">Built at ${esc(BUILT.time)}</h2><button class="tool" data-bf="zip">Download everything (zip)</button></div>
   <p class="sub" style="margin:0">Changing anything in the test hides these until you build again, so an old copy never goes out.</p>
   ${D.length&&teacherCode(test)?`<p class="tcode">Teacher code for a forgotten student PIN: <b>${teacherCode(test)}</b> <span class="sub" style="display:inline;margin:0">Keep it to yourself. It works on every version of this test.</span></p>`:''}
   <div class="bgrid2">
-  ${P.length?`<section aria-label="Print tests"><h3>Print tests</h3><div class="pgrid">${P.map(x=>`<div class="panel"><h2>${esc(x.title)}</h2>${grp(x.paper)}</div>`).join('')}</div></section>`:''}
-  ${D.length?`<section aria-label="Digital test downloads"><h3>Digital test downloads</h3><p class="sub" style="margin:0 0 8px">Website page: upload it and share the link. File to upload: for Google Classroom or email; students open it in Chrome. Either way, students turn in by downloading a submission file.</p><div class="pgrid">${D.map(x=>`<div class="panel"><h2>${esc(x.title)}</h2>${grp(x.digital)}</div>`).join('')}</div></section>`:''}
-  </div>`}
+  ${P.length?`<section aria-label="Print tests"><h3>Print ${test.kind==='test'?'tests':kd(test).n+'s'}</h3><!-- OLD: Print tests --><div class="pgrid">${P.map(x=>`<div class="panel"><h2>${esc(x.title)}</h2>${grp(x.paper)}</div>`).join('')}</div></section>`:''}
+  ${D.length?`<section aria-label="Digital test downloads"><h3>Digital ${test.kind==='test'?'tests':kd(test).n+'s'}</h3><p class="sub" style="margin:0 0 8px">Students turn in by downloading a submission file.</p><!-- OLD: Digital test downloads, with a longer note --><div class="pgrid">${D.map(x=>`<div class="panel"><h2>${esc(x.title)}</h2>${grp(x.digital)}</div>`).join('')}</div></section>`:''}
+  </div><button class="btn ghost bclose" data-bf="close">Close</button>`}
   /* WHY (diagram v3): print on the left, digital downloads on the right. OLD stacked them one under the other. */
 async function zipBuilt(b){const orig=b.textContent;b.disabled=true;b.textContent='Zipping…';
   try{const JSZip=await loadZip(),z=new JSZip(),base=slug(test.title);z.file(base+'-TEACHER.json',exportTest(test,true));
@@ -24741,12 +25054,15 @@ async function zipBuilt(b){const orig=b.textContent;b.disabled=true;b.textConten
     await saveFile(base+'-all.zip',await z.generateAsync({type:'blob'}),'application/zip')}catch(e){toast("Couldn't make the zip file. Check the internet connection and try again.")}
   b.disabled=false;b.textContent=orig}
 $('#builtRow').addEventListener('click',async e=>{const b=e.target.closest('[data-bf]');if(!b||!BUILT)return;
+  if(b.dataset.bf==='close'){SHOWF=false;renderBuilt();$('#buildStat').focus();return}/* WHY (layout v3) */
   if(b.dataset.bf==='zip'){zipBuilt(b);return}
   const f=BUILT.boxes.flatMap(x=>x.paper.concat(x.digital)).find(x=>x.id===b.dataset.bf);if(!f)return;
   if(f.proc){previewVid=f.proc==='std'?null:f.proc;previewOut=test.kind==='test'?'exam':null;clearWork();T=null;showTab('take');setTimeout(()=>{const p=$('#take [data-act="proStart"]');p&&p.focus()/* OLD: focused the exit-code box */},50);return}
   /* REMOVED: the Google Sites copy-to-clipboard branch (that option is gone). */
   saveFile(f.name,f.data,f.type)});
 $('#buildBtn').addEventListener('click',buildAll);
+$('#buildStat').addEventListener('click',()=>{if(!BUILT)return;SHOWF=!SHOWF;renderBuilt();if(SHOWF){const h=$('#builtH');h&&h.focus()}});/* WHY (layout v3) */
+$('#upBtn').addEventListener('click',()=>{openFor='build';$('#fileIn').click()});/* WHY (layout v3): Upload test file */
 /* WHY (new): Load test opens a panel under the action bar: open a file, or pick a saved test. */
 $('#loadBtn').addEventListener('click',()=>{const p=$('#loadP'),open=p.hidden;p.hidden=!open;$('#loadBtn').setAttribute('aria-expanded',open);if(open){$('#loadIn').innerHTML=loaderHTML('build',test.kind);window.scrollTo(0,0);$('#loadH').focus()}});
 $('#loadDone').addEventListener('click',()=>{hideLoaders();$('#loadBtn').focus()});
@@ -24759,7 +25075,7 @@ function applyKind(){const K=kd(test),k=test.kind;
   $('#modeT').textContent=k==='worksheet'?'I grade it: students turn it in and don\'t see answers or a score.':'Test: students turn in a file. They never see answers or a score.';
   $('#modeP').textContent=k==='worksheet'?'Checked automatically: when students turn it in, they see what they got right. Written answers come to you to grade.':'Practice: students check their own answers at the end.';
   {const nm=k==='test'?'Exam':K.N;document.querySelector('#tabs [data-tab=build]').textContent=nm+' builder';document.querySelector('#tabs [data-tab=grade]').textContent=nm+' checker';
-   $('#addSec').textContent=k==='project'?'+ Add section or reading':'+ Add new section';$('#revBtn').textContent=k==='test'?'Review student version':'Review as a student';$('#buildBtn').textContent='Build '+(k==='test'?'test':K.n);$('#saveT').textContent='Save '+(k==='test'?'test':K.n);$('#dlT').textContent='Download '+(k==='test'?'test':K.n)+' file'/* WHY (new): Save/Download name what's being built */}
+   $('#addSec').textContent=k==='project'?'+ Add section or reading':'+ Add new section';$('#revBtn').textContent=k==='test'?'Review student version':'Review as a student';$('#buildBtn').textContent='Build '+(k==='test'?'test':K.n);$('#saveT').textContent='Save '+(k==='test'?'test':K.n);$('#dlT').textContent='Download '+(k==='test'?'test':K.n)+' file';{const w=k==='test'?'test':K.n;$('#newBtn').textContent='New '+w;$('#loadBtn').textContent='Open '+w;$('#upBtn').textContent='Upload '+w+' file';$('#loadH').textContent='Open a '+w;$('#zQH span').textContent=k==='project'?'Parts':'Questions'/* OLD: $('#zQH').textContent=... (the heading is a button now) */}setBuildStat();/* WHY (layout v3): also the status wording for this kind *//* WHY (new): Save/Download name what's being built */}
   $('#tDue').value=test.due||'';$('#tMat').value=test.materials||'';renderRub();renderAdds()}
 function renderRub(){if(test.kind!=='project')return;const R=test.rubric;$('#rubCount').textContent=`(${R.rows.length} row${R.rows.length===1?'':'s'}, ${rubMax(R)} points)`;
   $('#rubEd').innerHTML=`<p class="sub" style="margin:6px 0 10px">Students see this rubric while they work. You score each row in Grade. Points come from the level you choose.</p><div class="rubwrap"><table class="rubt"><thead><tr><th scope="col">Criteria</th>${R.levels.map((l,j)=>`<th scope="col"><input type="text" data-rl="n" data-j="${j}" value="${esc(l.n)}" aria-label="Level ${j+1} name"><label class="rpts">Points <input type="number" min="0" step="0.5" data-rl="p" data-j="${j}" value="${esc(l.p)}" aria-label="Level ${j+1} points"></label></th>`).join('')}<th scope="col"><span class="sr-only">Remove</span></th></tr></thead><tbody>${R.rows.map((r,i)=>`<tr><td><textarea rows="3" data-rr="c" data-i="${i}" aria-label="Criteria ${i+1}">${esc(r.c)}</textarea></td>${R.levels.map((l,j)=>`<td><textarea rows="3" data-rr="d" data-i="${i}" data-j="${j}" aria-label="Criteria ${i+1}, ${esc(l.n||'level '+(j+1))}">${esc(r.d[j]||'')}</textarea></td>`).join('')}<td><button class="ib" data-rb="del" data-i="${i}" aria-label="Remove criteria ${i+1}">${IC.del}</button></td></tr>`).join('')}</tbody></table></div>${R.rows.length?'':'<p class="sub">No rows yet.</p>'}<div class="acts"><button class="small" data-rb="add">Add a row</button><button class="small" data-rb="addl">Add a level</button><button class="small" data-rb="dell" ${R.levels.length<=2?'disabled':''}>Remove the last level</button></div>`}
@@ -24772,12 +25088,14 @@ $('#rubEd').addEventListener('click',e=>{const b=e.target.closest('[data-rb]');i
 $('#tDue').addEventListener('input',e=>{test.due=e.target.value;saveDraft()});
 $('#tMat').addEventListener('input',e=>{test.materials=e.target.value;saveDraft()});
 function renderBuild(focusId){
+  if(test&&UNDO.tid!==test.tid)UNDO={tid:test.tid,last:JSON.stringify(test),stack:[],redo:[],busy:false,tm:0};else if(test&&!UNDO.busy)UNDO.last=JSON.stringify(test);/* WHY (new): a different test starts a fresh undo list */
   applyKind();if(editV&&!curV())editV='';
   $('#tTitle').value=test.title;$('#tSubj').value=test.subject||'';$('#tInstr').value=test.instructions;document.querySelectorAll('[name=tMode]').forEach(r=>{r.checked=r.value===test.mode});
   /* WHY (new): jumping to a question inside a collapsed section opens that section first */
-  if(focusId){const sc=secOf(focusId);if(sc)SECC.delete(sc.id)}
-  renderSetup();renderList();summary();
-  if(focusId){const el=document.querySelector(`.q[data-id="${CSS.escape(focusId)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const f=el.querySelector('textarea,input[type=text]');f&&f.focus({preventScroll:true})}}
+  if(focusId&&!ZST.q){ZST.q=true;applyZones()}/* WHY: a new or found question needs its zone open */
+  if(focusId){const sc=secOf(focusId);if(sc)SECSEL=sc.id;PV=false;QOPEN.clear();QOPEN.add(focusId)}/* WHY: a new section or question opens (and only it). Clicking anywhere outside it closes it. *//* OLD: if(sc)SECC.delete(sc.id)  WHY (layout v4): open its section tab and the question */
+  renderSetup();renderList();summary();renderBin();/* (new) */
+  if(focusId){const el=document.querySelector(`.q[data-id="${CSS.escape(focusId)}"]`);if(el){el.scrollIntoView({block:'center',behavior:'smooth'});const f=el.classList.contains('shut')?el.querySelector('[data-act=qtog]'):el.querySelector('textarea,input[type=text]');/* OLD: always the first text box. WHY: a closed one gets its open button */f&&f.focus({preventScroll:true})}}
 }
 function renderAdds(){const k=test.kind;let main,more;
   if(k==='project'){main=[['passage',TYPES.passage,'Section or reading'],['steps',TYPES.steps],['photo',TYPES.photo],['plan',TYPES.long,'Planning prompt'],['reflect',TYPES.long,'Reflection prompt'],['long',TYPES.long],['short',TYPES.short]];
@@ -24838,7 +25156,7 @@ $('#list').addEventListener('change',e=>{
      WHY: a section's box now includes or leaves out the whole section, its questions too. Before, only the heading went. */
   if(a==='vinc'){const v=curV();if(!v)return;const ix=test.items.indexOf(it),ids=isSec(it)?test.items.slice(ix,secEnd(ix)).map(x=>x.id):[it.id];const s2=new Set(v.excl);ids.forEach(x=>el.checked?s2.delete(x):s2.add(x));v.excl=[...s2];saveDraft();renderBuild();refocus();say(el.checked?'Included in this version':'Left out of this version');return}
   if(a==='same'){it.same=el.checked;saveDraft();renderBuild();refocus();return}
-  if(a==='stype'){it.stype=el.value;saveDraft();renderBuild();refocus();return}
+  if(a==='stype'){if(el.value){it.same=true;it.stype=el.value}else it.same=false;saveDraft();renderBuild();refocus();return}/* OLD: it.stype=el.value  WHY: '' = mixed */
   if(XT[it.type]&&XT[it.type].change){const r=XT[it.type].change(it,el,a,i);if(r){test.sample=false;saveDraft();if(r===2){renderBuild();const f=document.querySelector(`.q[data-id="${CSS.escape(it.id)}"] [data-act="${a}"]${el.dataset.i!=null?`[data-i="${el.dataset.i}"]`:''}`);f&&f.focus({preventScroll:true})}return}}
   if(a==='key'){if(it.type==='mc')it.answer=i;else{const s=new Set(it.answers);el.checked?s.add(i):s.delete(i);it.answers=[...s].sort((x,y)=>x-y)}saveDraft()}
   if(a==='tf'){it.answer=el.value==='true';saveDraft()}
@@ -24871,6 +25189,7 @@ $('#list').addEventListener('click',e=>{
   const id=q.dataset.id,idx=test.items.findIndex(x=>x.id===id),it=test.items[idx]||byId(id),a=b.dataset.act,i=+b.dataset.i;
   if(!it)return;const snap=JSON.stringify(test);
   /* WHY (new): collapse or open a section. Only the list redraws, then focus returns to the same button. */
+  if(a==='qtog'){toggleQ(id);return}/* WHY (layout v4): open or close a question */
   if(a==='sect'){SECC.has(id)?SECC.delete(id):SECC.add(id);renderList();const nb=document.querySelector(`.q[data-id="${CSS.escape(id)}"] [data-act="sect"]`);nb&&nb.focus();return}
   /* WHY (new): alternate questions for the version being edited */
   if(a==='addalt'){const v=curV();if(!v)return;const c=JSON.parse(JSON.stringify(it));c.id=uid();c.altOf=it.id;c.altV=v.id;test.alts=test.alts||[];test.alts.push(c);test.sample=false;saveDraft();renderBuild(c.id);return}
@@ -24894,8 +25213,9 @@ $('#list').addEventListener('click',e=>{
   else if(a==='del'){const v=curV(),ids=isSec(it)?test.items.slice(idx,secEnd(idx)).map(x=>x.id):[id],nq=ids.filter(x=>byId(x).type!=='passage').length,qw=kd(test).q.toLowerCase();
     if(v){const s2=new Set(v.excl);ids.forEach(x=>s2.add(x));v.excl=[...s2];toast((isSec(it)?`Section and its ${nq} ${qw}${nq===1?'':'s'} left out of `:'Left out of ')+vLabel(v)+'. Standard still has '+(isSec(it)?'them':'it')+'.',snap)}
     else{if(idx===0){toast("The first section can't be removed. You can rename it.");return}
+      binItems(idx,ids.length);/* WHY (new): to the recycle bin */
       test.items.splice(idx,ids.length);test.alts=(test.alts||[]).filter(x=>!ids.includes(x.altOf));test.pracs=(test.pracs||[]).filter(x=>!ids.includes(x.pracOf));test.versions.forEach(x=>{x.excl=x.excl.filter(y=>!ids.includes(y))});
-      toast(isSec(it)?`Section and its ${nq} ${qw}${nq===1?'':'s'} deleted.`:'Question deleted.',snap)}}
+      toast(isSec(it)?`Section and its ${nq} ${qw}${nq===1?'':'s'} moved to the recycle bin.`:`${kd(test).q} moved to the recycle bin.`,snap)}}/* OLD: "...deleted." */
   else if(a==='addc'){it.choices.push('')}
   else if(a==='delc'){if(it.choices.length<=2){toast('Keep at least two choices.');return}it.choices.splice(i,1);if(it.cimg)it.cimg.splice(i,1);
     if(it.type==='mc'){if(it.answer===i)it.answer=null;else if(it.answer>i)it.answer--}
@@ -24912,7 +25232,7 @@ $('#list').addEventListener('click',e=>{
   else if(a==='noimg'){it.img=null}
   else return;
   /* WHY (new): a question moved into a collapsed section would vanish, so that section opens */
-  if((a==='up'||a==='down')&&!isSec(it)){const sc=secOf(id);if(sc)SECC.delete(sc.id)}
+  if((a==='up'||a==='down')&&!isSec(it)){const sc=secOf(id);if(sc)SECSEL=sc.id}/* OLD: SECC.delete(sc.id)  WHY (layout v4): follow it into its new section */
   test.sample=false;saveDraft();renderBuild();
   const back=document.querySelector(`.q[data-id="${CSS.escape(id)}"] [data-act="${a}"]`);back&&back.focus({preventScroll:a!=='up'&&a!=='down'});
   if(a==='up'||a==='down'){const el=document.querySelector(`.q[data-id="${CSS.escape(id)}"]`);el&&el.scrollIntoView({block:'nearest'})}
@@ -25038,10 +25358,16 @@ $('#fileIn').addEventListener('change',async e=>{
    OLD: outs:{exam:false,...},instructions:'' */
 function newDoc(kind){libSave(test);BUILT=null;builtState='';renderBuilt();/* WHY (new): keep the test you were on, and clear the build status */const snap=JSON.stringify(test),K=KN[kind];editV='';test=normalize({format:'test-builder',version:1,kind,tid:uid(),mode:kind==='worksheet'?'practice':'test',outs:{exam:kind==='test',practice:false,study:false},title:'Untitled '+(kind==='test'?'exam':K.n),instructions:kind==='test'?'Read each question carefully and answer every question. If you are not sure, make your best guess. When you finish, check your work before you turn it in.':'',dictation:true,allowTr:true,tr:{},versions:[],keyIncluded:true,glossary:[],items:[],rubric:kind==='project'?{levels:RLEV(),rows:[{c:'',d:[]},{c:'',d:[]}]}:null});
   saveDraft();showTab('build');$('#tTitle').focus();$('#tTitle').select();toast('Started a new '+K.n+'.',test.sample?null:snap)}
-function renderHome(){const has=test&&!test.sample&&(test.items.length||test.title);$('#homeMore').innerHTML=`${has?`<button class="btn" data-home="keep">Keep working on: ${esc(test.title||'Untitled')} <span class="sub" style="margin:0;color:inherit">(${KNAME[test.kind]?KNAME[test.kind][0]:'exam'})</span></button>`:''}${test&&test.sample?'<button class="btn ghost" data-home="keep">Try the sample exam</button>':''}`;
-  $('#homeLoad').innerHTML=[['test','Load an exam'],['worksheet','Load a worksheet'],['project','Load a project document']].map(([k,h])=>`<section class="card" aria-label="${h}"><h3>${h}</h3>${loaderHTML('build',k)}</section>`).join('');if(HOK)homeOpenDraw()}/* (new) refresh the Open panel too */
+/* OLD: function renderHome(){const has=...;$('#homeMore').innerHTML=...one Keep working button for the open test...;$('#homeLoad').innerHTML=...three "Load an exam" boxes...
+   WHY (new): under each card, Keep working on the newest of that kind, then that kind's saved list. */
+/* OLD (home v2): renderHome filled a Keep working button and a saved list under each card. See git.
+   WHY (home v3): one Recent list, newest first, all kinds together. Click a row to open it; the trash can asks first. */
+var HALL=false;
+function renderHome(){const L=libList(),kl={test:'Exam',worksheet:'Worksheet',project:'Project'},when=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString([], {month:'short',day:'numeric'})},show=HALL?L:L.slice(0,5);
+  $('#homeRecent').innerHTML=L.length?`<ul class="reclist" data-where="build">${show.map(x=>{const k=x.kind||'test';return `<li class="recrow${test&&x.tid===test.tid?' cur':''}"><button class="recopen" data-ld="open" data-tid="${esc(x.tid)}"><span class="kdot kd-${k}" aria-hidden="true"></span><span class="rectx"><b>${esc(x.title||'Untitled')}</b><small>${esc([kl[k],x.subject,x.n+' '+(k==='project'?'part':'question')+(x.n===1?'':'s'),'saved '+when(x.saved)].filter(Boolean).join(' · '))}</small></span></button><button class="ib" data-ld="del" data-tid="${esc(x.tid)}" aria-label="Delete ${esc(x.title||'Untitled')}" title="Delete">${IC.del}</button></li>`}).join('')}</ul>${L.length>5?`<button class="small" data-home="all" aria-expanded="${HALL}">${HALL?'Show fewer':'Show all '+L.length}</button>`:''}<p class="sub" style="margin:8px 0 0">These are saved in this browser only. To keep a copy, use Download in the builder.</p>`
+    :`<p class="sub" style="margin:0">Nothing yet. Make something new below, or open a file.${test&&test.sample?' <button class="small" data-home="keep">Try the sample exam</button>':''}</p>`}
 /* OLD: one "Load a test" section listing everything.  WHY: a separate place to load exams, worksheets and project documents. */
-$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-new],[data-home]');if(!b)return;if(b.dataset.new){newDoc(b.dataset.new);return}if(b.dataset.home==='keep')showTab('build');if(b.dataset.home==='open'){openFor='build';$('#fileIn').click()}});
+$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-new],[data-home]');if(!b)return;if(b.dataset.new){newDoc(b.dataset.new);return}if(b.dataset.home==='keep'){const tid=b.dataset.tid;if(!tid||tid===test.tid){showTab('build');return}const t=libGet(tid);if(t)openTest(t,'build');else toast("That one couldn't be opened.");return}/* OLD: if(b.dataset.home==='keep')showTab('build');  WHY: each column's button opens its own exam, worksheet or project */if(b.dataset.home==='open'){openFor='build';$('#fileIn').click()}if(b.dataset.home==='all'){HALL=!HALL;renderHome();const t=$('#homeRecent [data-home=all]');t&&t.focus()}/* (new) Show all */});
 /* WHY (new): the Open button in each home card. No saved ones of that kind: straight to the file picker.
    Otherwise this panel lists them (the same list as Load below) with the file button. Pressing Open again closes it. */
 var HOK='';/* var: renderHome can run before this line */
@@ -25058,8 +25384,8 @@ $('#homeBack').addEventListener('click',()=>{if(proctor||studentMode)return;show
 /* WHY (new): the header follows where you are. Home: the app name, no builder buttons. A builder or the checker: that
    builder's name, its Builder/Checker buttons and "← Home". Students and proctoring keep their own header. */
 function setHeader(name){if(proctor||studentMode)return;const home=name==='home',k=test&&test.kind||'test';
-  $('#brandT').textContent=home?'Test Builder V0.1':(k==='test'?'Exam':k==='worksheet'?'Worksheet':'Project')+' Builder V0.1';
-  $('#tabs').hidden=home;$('#homeBack').hidden=home;
+  $('#brandT').textContent=home?APPNAME+' V0.1':/* OLD: 'Test Builder V0.1' */(k==='test'?'Exam':k==='worksheet'?'Worksheet':'Project')+' Builder V0.1';
+  $('#tabs').hidden=home;$('#homeBack').hidden=home;document.body.dataset.kind=home?'':k;/* WHY (restyle): each builder has its home-card color */
   const nm=k==='test'?'Exam':kd(test).N;document.querySelector('#tabs [data-tab=build]').textContent=nm+' builder';document.querySelector('#tabs [data-tab=grade]').textContent=nm+' checker'}
 $('#newBtn').addEventListener('click',()=>{showTab('home');return;const snap=JSON.stringify(test);test={format:'test-builder',version:1,tid:uid(),mode:'test',title:'Untitled test',instructions:'',dictation:true,allowTr:true,tr:{},versions:[],keyIncluded:true,glossary:[],items:[]};saveDraft();renderBuild();$('#tTitle').focus();$('#tTitle').select();toast('Started a new test.',snap)});
 
@@ -25260,7 +25586,7 @@ async function pdfBlob(key,t,large){const study=t.mode==='study';if(study)key=tr
   /* OLD: else{P.font();P.y+=4;P.need(lh*1.6);const yy=P.y+fs;d.text('Name',M,yy);d.line(M+36,yy+2,M+250,yy+2);d.text('Date',M+266,yy);d.line(M+296,yy+2,M+400,yy+2);d.text('Period',M+414,yy);d.line(M+454,yy+2,W-M,yy+2);P.y+=lh*1.6} */
   if(t.kind==='project'&&!key){if(t.due){P.font('bold');P.lines(['Due: '+fmtDue(t.due)],M);P.font()}const mt=(t.materials||'').split('\n').map(x=>x.trim()).filter(Boolean);if(mt.length){P.font('bold');P.lines(['Materials'],M);P.font();mt.forEach(m=>P.lines(P.wrap('-  '+m,CW-12),M+8))}P.y+=lh*.3}
   if(t.instructions&&!study){P.font(P.ital);P.lines(P.wrap(t.instructions,CW),M)}/* (new) a study guide skips the test's directions. OLD: if(t.instructions){ */ /* OLD: P.font('italic');  WHY: bold instead of italics in large print */
-  P.y+=lh*.6;let n=0;
+  P.y+=lh*.6;let n=t.numStart||0;/* OLD: let n=0  WHY: a section preview keeps its real question numbers */
   if(study){pdfStudy(P,t);P.foot(t.title+(form?' - Form '+form:''));return d.output('blob')}/* WHY (new): the study guide is concepts and the word bank, not the questions */
   /* WHY: the loop body is now drawItem(P,it,num), so the same drawing code can run into a measuring doc first.
      OLD: for(const it of t.items){ ...body... }   (body lines unchanged except where marked) */
@@ -25670,7 +25996,7 @@ function wpSounds(p,lists){if(p.length<3)return [];
 /* Work out the sound codes for the word list a bit at a time, so the first misspelling isn't slow on a Chromebook. */
 function wpWarm(){const L=WP.common||[];let i=0;const step=()=>{const end=Math.min(L.length,i+250);for(;i<end;i++)wpFormCodes(L[i].l);if(i<L.length)setTimeout(step,0)};setTimeout(step,0)}
 const wpOn=()=>!!(TT&&TT.acc&&TT.acc.wpred&&T&&T.phase==='q');
-const wpBoxOK=el=>!!el&&el.matches&&el.matches('#take textarea.ans,#take input.ans[type=text]')&&!el.matches('#sName,#sTcode,.numin');
+const wpBoxOK=el=>!!el&&el.matches&&el.matches('#take textarea.ans,#take input.ans[type=text]')&&!el.matches('#sName,#sTcode,.numin,#wTitle');/* (new) #wTitle: no suggestions in the Writing tool's title */
 function wpPart(el){const v=el.value.slice(0,el.selectionStart);const m=v.replace(/’/g,"'").match(/[A-Za-z][A-Za-z']*$/);return m?{s:m[0],at:el.selectionStart-m[0].length}:null}
 function wpHide(){if(WP.bar){WP.bar.remove();WP.bar=null}clearTimeout(WP.sayT);WP.lastN=-1}
 function wpUpdate(el,deep){clearTimeout(WP.soundT);WP.needSound=false;if(!wpOn()||!wpBoxOK(el)||WP.hidden){wpHide();return}
@@ -25750,6 +26076,7 @@ $('#take').addEventListener('mouseover',e=>{const b=e.target.closest&&e.target.c
 $('#take').addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('.wpbar button'))wpRead(e.target)});
 function renderTake(focus){
   stopSpeak();stopDict();closeGloss(false);if(T){T.sel=null;ensureT()}applyPrefs();const tk=$('#take');
+  if(TT&&TT.mode==='writer'){renderWriter(focus);return}/* WHY (new): the Writing tool uses the same page and tools */
   if(!TT){tk.innerHTML=`<div class="wrap tk"><div class="card"><h1>${studentMode?'Open your work':'Nothing open'}</h1><p>${studentMode?'Download the file your teacher gave you, then open it here.':'Open a file to begin.'}</p><button class="btn" data-act="openTake">Open a test file</button></div></div>`;return}
   const N=numbers(),qs=qItems(),done=qs.filter(x=>answered(x)).length;let h=`<div class="wrap tk${T.phase==='q'?' wide':''}">`;
   /* WHY (new): read aloud on the start, review and turned-in screens too, not only on questions. */
@@ -26377,7 +26704,7 @@ function showTab(name){
   $('#home').hidden=name!=='home';$('#build').hidden=name!=='build';$('#take').hidden=name!=='take';$('#grade').hidden=name!=='grade';
   setHeader(name);/* WHY (new): header matches the screen */
   if(name==='home'){if(saveT){clearTimeout(saveT);saveT=null;keepDraft()}renderHome();/* WHY: save any just-made edit first, so the lists are up to date */const f=$('#homeH');f&&f.focus&&f.setAttribute('tabindex','-1');}
-  if(name==='build')renderBuild();
+  if(name==='build'){ZST={setup:true};applyZones();renderBuild()}/* OLD: if(name==='build')renderBuild();  WHY: Setup open, the rest closed, each time the builder starts */
   if(name!=='take'){closeNotes(false);closeGloss(false)}guideShow();applyTheme();
   if(name==='grade'){gLoad();renderGrade()}
   if(name==='take'&&!studentMode){const pv=(test.versions||[]).find(v=>v.id===previewVid)||null;if(!pv)previewVid=null;const t=normalize(JSON.parse(JSON.stringify(deriveTest(test,pv,previewOut))));if(t.out)previewOut=t.out;if(!TT||sig(TT)!==sig(t)||JSON.stringify(TT)!==JSON.stringify(t)){if(!(T&&T.key===sig(t)))T=null;startTake(t)}else renderTake()}
@@ -26394,12 +26721,80 @@ window.addEventListener('beforeunload',e=>{if(proctor||(studentMode&&T&&T.phase=
 /* OLD: only while proctoring.  WHY: also ask before a student leaves a turned-in test whose file hasn't downloaded. */
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');b&&showTab(b.dataset.tab)});
 applyKind();
+/* ---------- Writing tool (new) ----------
+   WHY: a simple, accessible place for students to write. It runs on the same page and code as a student test, so it has
+   the same read aloud, speech to text, word prediction, reading guide and settings. Its writing saves on this computer
+   (tb-writer) and downloads as a Word file, which opens in Google Docs. "Download for students" on the home screen makes
+   a copy of this page that opens straight into it. */
+const WKEY='tb-writer';let WS=null;
+const wSave=()=>store.set(WKEY,WS);
+function startWriter(){WS=Object.assign({title:'',text:'',letters:false,wpred:true,spell:true},store.get(WKEY)||{});
+  TT=normalize({format:'test-builder',version:1,title:'Writing tool',items:[],acc:{wpred:WS.wpred,spell:WS.spell}});TT.mode='writer';
+  T={key:'writer',answers:{},crossed:{},flags:{},hl:{},idx:0,name:'',phase:'q'};
+  for(const v of ['home','build','grade'])$('#'+v).hidden=true;$('#take').hidden=false;$('#tabs').hidden=true;
+  if(!studentMode){$('#brandT').textContent='Writing tool';$('#homeBack').hidden=false;document.body.dataset.kind=''}
+  renderTake('#wDoc')}
+function renderWriter(focus){const tk=$('#take'),w=WS,wc=(w.text.match(/\S+/g)||[]).length;
+  const chk=(id,k,l)=>`<label class="chk"><input type="checkbox" id="${id}" data-w="${k}" ${w[k]?'checked':''}> ${l}</label>`;
+  tk.innerHTML=`<div class="wrap tk wide"><div class="tkbar"><div class="tkrow"><h1 class="qtitle">Writing tool</h1><span class="qprog" id="wCount">${wc} word${wc===1?'':'s'}</span></div>
+  <div class="tools" role="group" aria-label="Writing tools">${canSpeak()?`<button class="tool" data-act="wread">${IC.spk}<span>Read my writing</span></button><button class="tool" data-act="wsel">${IC.spk}<span>Read what I selected</span></button>`:''}${canDictate()?`<button class="tool" data-act="mic" data-for="wDoc">${IC.mic}<span>Speak to type</span></button>`:''}<button class="tool" data-act="wguide" aria-pressed="${!!prefs.guideOn}">${IC.guide}<span>Reading guide</span></button><button class="tool" data-act="settings" aria-expanded="${ui.set}" aria-controls="setp">${IC.gear}<span>Settings</span></button><span class="micst" aria-live="polite"></span></div>
+  <div class="wopts">${canSpeak()?chk('wLetters','letters','Read letters as I type'):''}${chk('wPred','wpred','Word prediction')}${chk('wSpell','spell','Spell check')}</div></div>
+  ${ui.set?settingsHTML():''}
+  <label for="wTitle">Title</label><input type="text" id="wTitle" class="ans" value="${esc(w.title)}" autocomplete="off">
+  <label for="wDoc" style="margin-top:14px">Your writing</label><textarea id="wDoc" class="ans grow wdoc" rows="14" spellcheck="${w.spell}">${esc(w.text)}</textarea>
+  <div class="acts" style="margin-top:14px"><button class="btn" data-act="wdocx">Download as a Word file</button><button class="btn ghost" data-act="wclear">Start over</button></div>
+  <p class="sub">Your writing saves on this computer as you type. To put it in Google Docs, download the Word file, then upload it to Google Drive or Google Classroom.</p>
+  ${hasTranslator()?`<details class="wtr"><summary>Translate my writing</summary><div class="wtrin"><label for="wTrLang" class="sr-only">Language</label><select id="wTrLang" style="width:auto">${CHROME_LANGS.map(l=>`<option value="${l}" ${l===prefs.trLang?'selected':''}>${esc(langName(l))}</option>`).join('')}</select><button class="btn gbtn" data-act="wtr">Translate</button><div id="wTrOut" aria-live="polite"></div></div></details>`:''}</div>`;
+  WP.bar=null;WP.box=null;if(wpOn())wpLoad();initWidgets(tk);guideShow();sndStatus();
+  if(focus){const el=tk.querySelector(focus);el&&el.focus()}}
+/* reads one typed letter: letters as capitals, so the voice says the letter's name */
+function wSay(ch){if(!canSpeak()||!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(ch===' '?'space':/^[a-z]$/i.test(ch)?ch.toUpperCase():ch);const v=pickVoice();if(v)try{u.voice=v}catch(e){}u.rate=Math.max(1,+prefs.speed||1);speechSynthesis.speak(u)}catch(e){}}
+/* a Word file (.docx): a zip with three small XML parts, stored without compression */
+function crc32(u){let crc=-1;for(let i=0;i<u.length;i++){let c=(crc^u[i])&255;for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1;crc=(crc>>>8)^c}return (crc^-1)>>>0}
+function zipStore(files,type){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of files){const nm=enc.encode(f.name),d=enc.encode(f.data),crc=crc32(d),h=new DataView(new ArrayBuffer(30)),c=new DataView(new ArrayBuffer(46));
+    h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(12,0x21,true);h.setUint32(14,crc,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nm.length,true);
+    c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(14,0x21,true);c.setUint32(16,crc,true);c.setUint32(20,d.length,true);c.setUint32(24,d.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+    parts.push(new Uint8Array(h.buffer),nm,d);cen.push(new Uint8Array(c.buffer),nm);off+=30+nm.length+d.length}
+  const sz=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,sz,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type})}
+function docxBlob(title,text){const x=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+  const para=(t,big)=>`<w:p><w:r><w:rPr>${big?'<w:b/><w:sz w:val="40"/>':'<w:sz w:val="24"/>'}</w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r></w:p>`;
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${title.trim()?para(title.trim(),1):''}${text.split(/\r?\n/).map(l=>para(l)).join('')}<w:sectPr/></w:body></w:document>`;
+  return zipStore([{name:'[Content_Types].xml',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'},
+    {name:'_rels/.rels',data:'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'},
+    {name:'word/document.xml',data:doc}],'application/vnd.openxmlformats-officedocument.wordprocessingml.document')}
+async function wTranslate(b){const out=$('#wTrOut'),lg=$('#wTrLang').value,txt=WS.text.trim();if(!txt){out.textContent='Write something first.';return}
+  b.disabled=true;out.textContent='Translating…';
+  try{const opts={sourceLanguage:'en',targetLanguage:lg};if(await Translator.availability(opts)==='unavailable'){out.textContent="This language isn't available on this computer.";b.disabled=false;return}
+    const tr=await Translator.create({...opts,monitor(m){m.addEventListener('downloadprogress',ev=>{out.textContent=`Getting ${langName(lg)} ready: ${Math.round(ev.loaded*100)}%`})}});
+    const ps=[];for(const p of txt.split(/\n+/))if(p.trim())ps.push(await tr.translate(p));
+    out.innerHTML=`<div class="wtrtext" lang="${lg}" dir="auto">${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</div>${canSpeak()?`<button class="tool" data-act="wtrread">${IC.spk}<span>Read the translation</span></button>`:''}`;prefs.trLang=lg;store.set('tb-prefs',prefs)}
+  catch(e){out.textContent="The translation didn't work. Try again."}b.disabled=false}
+$('#take').addEventListener('click',e=>{if(!TT||TT.mode!=='writer')return;const b=e.target.closest('button[data-act]');if(!b)return;const a=b.dataset.act,ta=$('#wDoc');
+  if(a==='wread'||a==='wsel'){if(b.classList.contains('on')){stopSpeak();return}const v=(a==='wsel'?ta.value.slice(ta.selectionStart,ta.selectionEnd):ta.value).trim();if(!v){say(a==='wsel'?'Select some words first.':'Nothing is written yet.');return}ta.dataset.say=v;useTool('Read aloud');speak([ta],b,a==='wsel'?'Read what I selected':'Read my writing');return}
+  if(a==='wtrread'){if(b.classList.contains('on')){stopSpeak();return}speak([...document.querySelectorAll('#wTrOut .wtrtext p')],b,'Read the translation');return}
+  if(a==='wguide'){prefs.guideOn=!prefs.guideOn;store.set('tb-prefs',prefs);b.setAttribute('aria-pressed',!!prefs.guideOn);guideShow();say(prefs.guideOn?'Reading guide on.':'Reading guide off.');return}
+  if(a==='wdocx'){saveFile(slug(WS.title||'my-writing')+'.docx',docxBlob(WS.title,WS.text),'application/vnd.openxmlformats-officedocument.wordprocessingml.document');return}
+  if(a==='wclear'){if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Click again to clear everything';return}WS.title='';WS.text='';wSave();renderTake('#wTitle');say('Cleared.');return}
+  if(a==='wtr'){wTranslate(b);return}});
+$('#take').addEventListener('input',e=>{if(!TT||TT.mode!=='writer')return;const el=e.target;
+  if(el.id==='wTitle'){WS.title=el.value;wSave();return}
+  if(el.id==='wDoc'){WS.text=el.value;wSave();const wc=(el.value.match(/\S+/g)||[]).length,c=$('#wCount');if(c)c.textContent=wc+' word'+(wc===1?'':'s');
+    if(WS.letters&&e.inputType==='insertText'&&e.data&&e.data.length===1)wSay(e.data)}});
+$('#take').addEventListener('change',e=>{if(!TT||TT.mode!=='writer')return;const el=e.target,k=el.dataset.w;if(!k)return;WS[k]=el.checked;wSave();
+  if(k==='wpred'){TT.acc.wpred=el.checked;if(!el.checked)wpHide();else wpLoad()}
+  if(k==='spell'){TT.acc.spell=el.checked;const d=$('#wDoc');d.spellcheck=el.checked;d.setAttribute('spellcheck',el.checked)}
+  say(el.closest('label').textContent.trim()+(el.checked?' on':' off'))});
+$('#home').addEventListener('click',e=>{const b=e.target.closest('[data-res]');if(!b)return;
+  if(b.dataset.res==='wdl')saveFile('writing-tool.html',studentPageHTML({title:'Writing tool'},'writer'),'text/html');else startWriter()});
+applyZones();
 const src=new URLSearchParams(location.search).get('test'),pageEl=document.getElementById('tbStudent');
 if(!pageEl&&!src){ensureKeys();ensureSeed();libSave(test)}/* WHY (new): put the test you already had into the saved-tests list *//* OLD: if(!pageEl&&!src)ensureKeys(); */  /* WHY (new): give an existing test its keys when you open the builder. Student pages skip this. */var pageKind=pageEl?pageEl.dataset.kind||'web':'';
 let pageTest=null;try{pageTest=pageEl?JSON.parse(pageEl.textContent):null}catch(e){}
 {const pr=!pageEl&&!src&&store.get('tb-proc',true);if(pr&&(pr.on||pr.pin)){/* OLD: if(pr&&pr.pin)  WHY: proctoring has no made-up code now, so a reload must still bring it back */previewVid=pr.vid||null;previewOut=pr.out||null;procOn(pr.pin,true)}}
 if(pageEl&&!src){studentMode=true;$('#tabs').hidden=true;$('#build').hidden=true;$('#grade').hidden=true;$('#take').hidden=false;
-  if(pageTest&&Array.isArray(pageTest.items))startTake(normalize(pageTest));else{TT=null;renderTake()}}
+  if(pageKind==='writer')startWriter();/* WHY (new): the downloaded Writing tool */else if(pageTest&&Array.isArray(pageTest.items))startTake(normalize(pageTest));else{TT=null;renderTake()}}
 else if(src){studentMode=true;$('#tabs').hidden=true;$('#build').hidden=true;$('#grade').hidden=true;$('#take').hidden=false;$('#take').innerHTML='<div class="wrap tk"><p>Loading the test…</p></div>';
   fetch(src).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>startTake(normalize(j))).catch(()=>{TT=null;renderTake()});}
 else if(!proctor)showTab(location.hash==='#build'?'build':location.hash==='#take'?'take':location.hash==='#grade'?'grade':'home');
